@@ -60,6 +60,7 @@ def db_migrate() -> None:
     cfg.ensure_data_dirs()
     alembic_ini = Path(__file__).resolve().parents[2] / "alembic.ini"
     alembic_cfg = Config(str(alembic_ini))
+    alembic_cfg.set_main_option("script_location", str(alembic_ini.parent / "alembic"))
     alembic_cfg.set_main_option("sqlalchemy.url", cfg.db_url)
     command.upgrade(alembic_cfg, "head")
     typer.echo(f"Migrated {cfg.db_path} to head")

@@ -91,7 +91,8 @@ def test_import_and_idempotent_reimport(db_session: Session, tmp_settings: Setti
 
 
 def test_import_legacy_workspace_reads_real_files(db_session: Session, tmp_path: Path) -> None:
-    legacy_src = REPO_ROOT / "auravibe" / "postqueue_2026-11-23_ondemand.json"
+    legacy_base = REPO_ROOT / "legacy" if (REPO_ROOT / "legacy" / "auravibe").exists() else REPO_ROOT
+    legacy_src = legacy_base / "auravibe" / "postqueue_2026-11-23_ondemand.json"
     if not legacy_src.exists():
         return
 
@@ -104,11 +105,11 @@ def test_import_legacy_workspace_reads_real_files(db_session: Session, tmp_path:
         "live_metrics_cache.json",
         "thread_replies_live.json",
     ):
-        src = REPO_ROOT / "auravibe" / fname
+        src = legacy_base / "auravibe" / fname
         if src.exists():
             shutil.copy2(src, fake_root / "auravibe" / fname)
     for root_f in ("auravibe_config.json", "used_ids.txt"):
-        src = REPO_ROOT / root_f
+        src = legacy_base / root_f
         if src.exists():
             shutil.copy2(src, fake_root / root_f)
 

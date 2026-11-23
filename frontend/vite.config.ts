@@ -15,7 +15,7 @@ const proxyConfig = {
 };
 
 export default defineConfig({
-  base: "/app/",
+  base: "/",
   plugins: [react()],
   server: {
     port: 5173,

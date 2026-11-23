@@ -114,12 +114,13 @@ def test_candidate_filter_rules() -> None:
 
 def test_golden_parity_against_legacy_server_on_2026_11_23_batch() -> None:
     """Assert exact scoring parity between new scoring.py and legacy dashboard/server.py."""
-    queue_file = REPO_ROOT / "auravibe" / "postqueue_2026-11-23_ondemand.json"
+    legacy_base = REPO_ROOT / "legacy" if (REPO_ROOT / "legacy" / "auravibe").exists() else REPO_ROOT
+    queue_file = legacy_base / "auravibe" / "postqueue_2026-11-23_ondemand.json"
     if not queue_file.exists():
         return
 
-    if str(REPO_ROOT) not in sys.path:
-        sys.path.insert(0, str(REPO_ROOT))
+    if str(legacy_base) not in sys.path:
+        sys.path.insert(0, str(legacy_base))
     from dashboard import server as legacy_server
 
     raw = json.loads(queue_file.read_text(encoding="utf-8"))

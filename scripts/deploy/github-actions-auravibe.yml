@@ -1,0 +1,39 @@
+# .github/workflows/auravibe.yml
+# Drafts only. Never post from CI: there is no human approval in the hook,
+# and a compromised repo would be able to tweet as you.
+name: AuraVibe draft
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: morning, midday, evening, late, weekend, thebuzter, on-demand
+        required: true
+        default: on-demand
+  # Optional scheduled triggers (disabled by default comments):
+  # schedule:
+  #   - cron: '30 11 * * *'  # 12:30 Lagos (WAT is UTC+1; update if DST ever applies — Nigeria has no DST)
+  #   - cron: '0 17 * * *'   # 18:00 Lagos
+permissions:
+  contents: write
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Collect candidates
+        env:
+          X_BEARER_TOKEN: ${{ secrets.X_BEARER_TOKEN }}
+        run: |
+          python playbook/collect_candidates_api.py --section all --hours 1.5 --accounts playbook/seed_accounts.json --out candidates.json
+          python playbook/extract_used_ids.py auravibe /workspace/thebuzter -o used_ids.txt || true
+          python playbook/score_candidates.py candidates.json --used-ids used_ids.txt --out scored.json
+      - name: Upload scored candidates
+        uses: actions/upload-artifact@v4
+        with:
+          name: auravibe-scored
+          path: scored.json
+      # Stop here. An agent or a person drafts the report from scored.json
+      # locally, with approval, using the system prompt in this folder.

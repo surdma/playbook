@@ -59,23 +59,23 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(browser.router, prefix=api_prefix)
     app.include_router(settings_routes.router, prefix=api_prefix)
 
-    # Serve React build at /app during Phases 1-4 (promoted to / in Phase 5)
+    # Serve React build at / (and keep /app redirecting cleanly to /)
     frontend_dist = REPO_ROOT / "frontend" / "dist"
     assets_dir = frontend_dist / "assets"
     if assets_dir.exists():
-        app.mount("/app/assets", StaticFiles(directory=str(assets_dir)), name="app-assets")
+        app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="frontend-assets")
 
     if (frontend_dist / "index.html").exists():
         index_html: Path = frontend_dist / "index.html"
 
         @app.get("/", include_in_schema=False)
-        def redirect_root_to_app() -> RedirectResponse:
-            return RedirectResponse(url="/app")
+        def serve_root_spa() -> FileResponse:
+            return FileResponse(index_html)
 
         @app.get("/app", include_in_schema=False)
         @app.get("/app/{full_path:path}", include_in_schema=False)
-        def serve_react_app(full_path: str = "") -> FileResponse:
-            return FileResponse(index_html)
+        def redirect_app_to_root(full_path: str = "") -> RedirectResponse:
+            return RedirectResponse(url="/")
     else:
         @app.get("/", include_in_schema=False)
         def redirect_root_to_docs() -> RedirectResponse:
