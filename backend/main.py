@@ -1,5 +1,5 @@
-"""Default ASGI entrypoint for `uv run fastapi dev` and `uv run fastapi run`."""
+"""Root ASGI shim for `uv run fastapi dev` / `uv run fastapi run`."""
 
-from src.api.app import create_app
+from src.main import app
 
-app = create_app()
+__all__ = ["app"]

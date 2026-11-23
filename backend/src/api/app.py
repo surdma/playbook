@@ -6,7 +6,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from src.api.errors import register_exception_handlers
@@ -36,6 +36,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         allow_origins=[
             "http://127.0.0.1:5173",
             "http://localhost:5173",
+            "http://127.0.0.1:8000",
+            "http://localhost:8000",
             "http://127.0.0.1:8765",
             "http://localhost:8765",
         ],
@@ -70,10 +72,18 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     if (frontend_dist / "index.html").exists():
         index_html: Path = frontend_dist / "index.html"
 
+        @app.get("/", include_in_schema=False)
+        def redirect_root_to_app() -> RedirectResponse:
+            return RedirectResponse(url="/app")
+
         @app.get("/app", include_in_schema=False)
         @app.get("/app/{full_path:path}", include_in_schema=False)
         def serve_react_app(full_path: str = "") -> FileResponse:
             return FileResponse(index_html)
+    else:
+        @app.get("/", include_in_schema=False)
+        def redirect_root_to_docs() -> RedirectResponse:
+            return RedirectResponse(url="/docs")
 
     return app
 
