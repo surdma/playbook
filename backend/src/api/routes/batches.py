@@ -1,0 +1,90 @@
+"""Batch and enriched items read routes."""
+
+from __future__ import annotations
+
+from fastapi import APIRouter, Depends, Query
+from pydantic import BaseModel
+from sqlalchemy.orm import Session
+
+from src.api.deps import get_app_settings, get_db
+from src.config import Settings
+from src.db.models import BatchORM
+from src.domain.exceptions import BatchNotFoundError
+from src.domain.schemas import BatchDetailDTO, BatchSummaryDTO, EnrichedItemDTO, LikeTargetDTO
+from src.repositories.batches import BatchRepository
+from src.services.enrichment import enrich_items
+
+router = APIRouter(prefix="/batches", tags=["batches"])
+
+
+class BatchItemsResponse(BaseModel):
+    batch_id: int
+    queue: list[EnrichedItemDTO]
+    spares: list[EnrichedItemDTO]
+
+
+def _to_summary(batch: BatchORM) -> BatchSummaryDTO:
+    queue_items = [i for i in batch.items if not i.kind.startswith("spare_")]
+    spares = [i for i in batch.items if i.kind.startswith("spare_")]
+    return BatchSummaryDTO(
+        id=batch.id,
+        run=batch.run,
+        date=batch.date,
+        slot=batch.slot,
+        window=batch.window,
+        account=batch.account,
+        user_id=batch.user_id,
+        status=batch.status,
+        note=batch.note,
+        goal=batch.goal,
+        imported_from=batch.imported_from,
+        created_at=batch.created_at,
+        queue_count=len(queue_items),
+        sent_count=sum(1 for i in queue_items if i.item_status == "sent"),
+        skipped_count=sum(1 for i in queue_items if i.item_status == "skipped"),
+        spares_count=len(spares),
+        likes_count=len(batch.likes),
+    )
+
+
+@router.get("", response_model=list[BatchSummaryDTO])
+def list_batches(db: Session = Depends(get_db)) -> list[BatchSummaryDTO]:
+    batches = BatchRepository(db).list_all()
+    return [_to_summary(b) for b in batches]
+
+
+@router.get("/{batch_id}", response_model=BatchDetailDTO)
+def get_batch(batch_id: int, db: Session = Depends(get_db)) -> BatchDetailDTO:
+    batch = BatchRepository(db).get(batch_id)
+    if batch is None:
+        raise BatchNotFoundError(f"Batch #{batch_id} not found")
+    summary = _to_summary(batch)
+    return BatchDetailDTO(
+        **summary.model_dump(),
+        report_md=batch.report_md,
+        likes=[LikeTargetDTO.model_validate(like) for like in batch.likes],
+    )
+
+
+@router.get("/{batch_id}/items", response_model=BatchItemsResponse)
+def get_batch_items(
+    batch_id: int,
+    include_spares: bool = Query(default=True),
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_app_settings),
+) -> BatchItemsResponse:
+    batch = BatchRepository(db).get(batch_id)
+    if batch is None:
+        raise BatchNotFoundError(f"Batch #{batch_id} not found")
+
+    raw_queue = [i for i in batch.items if not i.kind.startswith("spare_")]
+    raw_spares = [i for i in batch.items if i.kind.startswith("spare_")] if include_spares else []
+
+    enriched_queue = enrich_items(db, raw_queue, settings=settings)
+    enriched_spares = enrich_items(db, raw_spares, settings=settings) if raw_spares else []
+
+    return BatchItemsResponse(
+        batch_id=batch.id,
+        queue=enriched_queue,
+        spares=enriched_spares,
+    )

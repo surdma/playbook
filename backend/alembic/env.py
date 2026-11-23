@@ -3,7 +3,6 @@ from __future__ import annotations
 from logging.config import fileConfig
 
 from alembic import context
-
 from src.config import get_settings
 from src.db import models  # noqa: F401
 from src.db.base import Base, create_db_engine

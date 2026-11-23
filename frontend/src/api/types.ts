@@ -1,0 +1,182 @@
+export type ItemKind =
+  | "reply"
+  | "quote"
+  | "original"
+  | "repost"
+  | "spare_reply"
+  | "spare_quote";
+
+export type ItemStatus = "unsent" | "sent" | "skipped";
+export type LikeStatus = "unsent" | "done";
+export type GradeTone = "prime" | "strong" | "moderate" | "stale";
+
+export interface DraftVariant {
+  label: string;
+  angle: string;
+  text: string;
+  tap_link: string;
+}
+
+export interface AuthorIntel {
+  display_name: string;
+  handle: string;
+  cohort: string;
+  feed_source: string | null;
+  prior_engaged: boolean;
+  followers: number | null;
+}
+
+export interface SourceTweet {
+  text: string | null;
+  posted_at_lagos: string | null;
+  posted_at_utc: string | null;
+  url: string | null;
+}
+
+export interface ThreadIntel {
+  views: string;
+  views_num: number | null;
+  likes: string;
+  likes_num: number | null;
+  replies: string;
+  replies_num: number | null;
+  retweets: string;
+  retweets_num: number | null;
+  age_min: number | null;
+  age_when_found_min: number | null;
+  synced_at_utc: string | null;
+  views_per_min: string;
+  views_per_min_num: number | null;
+  engagement_rate: string;
+  saturation_label: string;
+  freshness_label: string;
+  quality_score: number;
+  grade: string;
+  grade_tone: GradeTone;
+  freshness_score: number;
+  openness_score: number;
+  traction_score: number;
+  verdict: string;
+}
+
+export interface GrowthComponents {
+  reach: number;
+  opportunity: number;
+  freshness: number;
+  momentum: number;
+  fit: number;
+}
+
+export interface GrowthPriority {
+  score: number;
+  grade: string;
+  tone: GradeTone;
+  base: number;
+  risk: number;
+  risk_flags: string[];
+  bot_safety: string;
+  components: GrowthComponents;
+  why: string;
+}
+
+export interface EnrichedItem {
+  id: number;
+  batch_id: number;
+  n: number;
+  kind: ItemKind;
+  section: string | null;
+  send_at: string | null;
+  tweet_id: string | null;
+  thread_url: string | null;
+  author_handle: string;
+  author_followers: number | null;
+  posted_at_lagos: string | null;
+  posted_at_utc: string | null;
+  age_when_found_min: number | null;
+  age_note: string | null;
+  flag_over_45: boolean;
+  context: string | null;
+  text: string;
+  item_status: ItemStatus;
+  tap_link: string;
+  verified_on_x: boolean;
+  verified_url: string | null;
+  author_intel: AuthorIntel;
+  source_tweet: SourceTweet | null;
+  thread_intel: ThreadIntel | null;
+  draft_variants: DraftVariant[];
+  growth: GrowthPriority | null;
+}
+
+export interface LikeTarget {
+  id: number;
+  batch_id: number;
+  tweet_id: string;
+  handle: string;
+  why: string | null;
+  tap_link: string;
+  status: LikeStatus;
+}
+
+export interface BatchSummary {
+  id: number;
+  run: string;
+  date: string;
+  slot: string;
+  window: string | null;
+  account: string;
+  user_id: string;
+  status: string;
+  note: string | null;
+  goal: string | null;
+  imported_from: string | null;
+  created_at: string;
+  queue_count: number;
+  sent_count: number;
+  skipped_count: number;
+  spares_count: number;
+  likes_count: number;
+}
+
+export interface BatchDetail extends BatchSummary {
+  report_md: string | null;
+  likes: LikeTarget[];
+}
+
+export interface BatchItemsResponse {
+  batch_id: number;
+  queue: EnrichedItem[];
+  spares: EnrichedItem[];
+}
+
+export interface AppSettings {
+  account: string;
+  user_id: string;
+  mode: string;
+  niche_lock: boolean;
+  browser: {
+    tool: string;
+    session: string;
+    auto_connect: boolean;
+    pin_tab: boolean;
+    tab_hint: string;
+    target_url: string;
+    isolated_browser_allowed: boolean;
+  };
+  headless_mode: boolean;
+  autonomous_mode: boolean;
+  autonomous_controls: {
+    auto_reply: boolean;
+    auto_quote: boolean;
+    auto_like: boolean;
+    auto_original: boolean;
+    stagger_minutes: number;
+  };
+}
+
+export interface HealthResponse {
+  status: string;
+  version: string;
+  used_ids_count: number;
+  server_time_utc: string;
+}

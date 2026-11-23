@@ -150,6 +150,25 @@ def batch_show(batch_id: int = typer.Argument(..., help="Batch ID")) -> None:
             typer.echo(f"#{item.n:<2} [{item.item_status:<7}] @{item.author_handle:<18} growth={g_str}")
 
 
+@app.command("serve")
+def serve(
+    host: str | None = typer.Option(None, "--host", help="Bind host (default from config)"),
+    port: int | None = typer.Option(None, "--port", help="Bind port (default from config)"),
+    reload: bool = typer.Option(False, "--reload", help="Auto-reload on code changes"),
+) -> None:
+    """Run the AuraVibe FastAPI server (/api/v1 and /app)."""
+    import uvicorn
+
+    cfg = get_settings()
+    uvicorn.run(
+        "src.api.app:create_app",
+        factory=True,
+        host=host or cfg.host,
+        port=port or cfg.port,
+        reload=reload,
+    )
+
+
 @app.command("score")
 def score_candidates(
     candidates: Path = typer.Argument(..., exists=True, readable=True),
