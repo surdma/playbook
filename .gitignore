@@ -1,9 +1,35 @@
-# Secrets & browser sessions (never commit)
-.env
-x_storage_state.json
-*.auth-state.json
-
 # Python
 __pycache__/
-*.pyc
+*.py[cod]
 .venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+htmlcov/
+.coverage
+coverage.xml
+
+# Runtime data (SQLite, inbox, archives, logs)
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+
+# Node / frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
