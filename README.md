@@ -27,11 +27,11 @@ uv run fastapi dev
 ```
 Open `http://127.0.0.1:8000` (serves the built React dashboard at `/` and OpenAPI docs at `/docs`).
 
-### 2. Frontend (separate dev server with HMR)
+### 2. Frontend (separate dev server with HMR, managed by `pnpm`)
 ```powershell
 cd frontend
-npm install
-npm run dev
+pnpm install
+pnpm run dev
 ```
 Open `http://127.0.0.1:5173` (proxies `/api` to `http://127.0.0.1:8000`).
 
@@ -53,9 +53,9 @@ uv run --directory backend ruff check src tests main.py
 uv run --directory backend mypy src/domain src/services
 uv run --directory backend pytest tests -v
 
-# Frontend
-npm --prefix frontend run typecheck
-npm --prefix frontend run lint
-npm --prefix frontend run test
-npm --prefix frontend run build
+# Frontend (pnpm + Base UI shadcn/ui)
+pnpm --dir frontend run typecheck
+pnpm --dir frontend run lint
+pnpm --dir frontend run test
+pnpm --dir frontend run build
 ```

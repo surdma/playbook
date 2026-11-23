@@ -83,10 +83,10 @@ describe("Composer & Sidebar Runtime Controls (exact 1:1 translation)", () => {
       />
     );
 
-    await user.click(screen.getByLabelText("Autonomous Mode"));
+    await user.click(screen.getByRole("switch", { name: "Autonomous Mode" }));
     expect(onUpdateSettings).toHaveBeenCalledWith({ autonomous_mode: true });
 
-    await user.click(screen.getByLabelText("Headless Snapshot"));
+    await user.click(screen.getByRole("switch", { name: "Headless Snapshot" }));
     expect(onUpdateSettings).toHaveBeenCalledWith({ headless_mode: false });
   });
 });

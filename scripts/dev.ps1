@@ -7,7 +7,7 @@ $backend = Start-Process -FilePath "uv" -ArgumentList "run", "fastapi", "dev" -W
 Write-Host "Starting AuraVibe frontend on http://127.0.0.1:5173 ..." -ForegroundColor Cyan
 try {
     Push-Location "$PSScriptRoot\..\frontend"
-    npm run dev
+    pnpm run dev
 } finally {
     Pop-Location
     if ($backend -and -not $backend.HasExited) {

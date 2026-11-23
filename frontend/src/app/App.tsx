@@ -1,4 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { toast } from "sonner";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Progress } from "@/components/ui/progress";
+import { Toaster } from "@/components/ui/sonner";
 import {
   useBatchDetail,
   useBatches,
@@ -14,18 +19,18 @@ import {
   useUpdateLikeStatus,
   useUpdateSettings,
   useVerifyBatch,
-} from "../api/queries";
+} from "@/api/queries";
 import type {
   IntentBuildPayload,
   ItemStatus,
   LikeStatus,
   SettingsPatchPayload,
-} from "../api/types";
-import { ComposerView } from "../features/composer/ComposerView";
-import { LikesView } from "../features/likes/LikesView";
-import { QueueView } from "../features/queue/QueueView";
-import { ReportView } from "../features/report/ReportView";
-import { SparesView } from "../features/spares/SparesView";
+} from "@/api/types";
+import { ComposerView } from "@/features/composer/ComposerView";
+import { LikesView } from "@/features/likes/LikesView";
+import { QueueView } from "@/features/queue/QueueView";
+import { ReportView } from "@/features/report/ReportView";
+import { SparesView } from "@/features/spares/SparesView";
 import { Sidebar, type NavSection } from "./Sidebar";
 
 const VIEW_META: Record<NavSection, { title: string; showProgress: boolean }> = {
@@ -40,12 +45,9 @@ export function App() {
   const [selectedBatchId, setSelectedBatchId] = useState<number | null>(null);
   const [activeNav, setActiveNav] = useState<NavSection>("queue");
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [toastMsg, setToastMsg] = useState<string>("");
-  const [toastVisible, setToastVisible] = useState(false);
   const [busyItemId, setBusyItemId] = useState<number | null>(null);
   const [busyLikeId, setBusyLikeId] = useState<number | null>(null);
   const [lastSyncUtc, setLastSyncUtc] = useState<string | null>(null);
-  const toastTimerRef = useRef<number | null>(null);
 
   const health = useHealth();
   const batchesQuery = useBatches();
@@ -67,15 +69,10 @@ export function App() {
   const browserExecMutation = useExecuteInBrowser();
 
   const showToast = useCallback((msg: string) => {
-    setToastMsg(msg);
-    setToastVisible(true);
-    if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
-    toastTimerRef.current = window.setTimeout(() => {
-      setToastVisible(false);
-    }, 3000);
+    toast(msg, { duration: 3000 });
   }, []);
 
-  // Auto-check Chrome CDP once on mount (matches legacy index.html behavior)
+  // Auto-check Chrome CDP once on mount
   const didInitCdp = useRef(false);
   useEffect(() => {
     if (!didInitCdp.current) {
@@ -94,15 +91,6 @@ export function App() {
     }, 60_000);
     return () => window.clearInterval(id);
   }, [effectiveBatchId, itemsQuery, batchDetailQuery]);
-
-  // Escape closes mobile drawer
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setMobileOpen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
 
   const handleRefresh = useCallback(async () => {
     await Promise.all([
@@ -253,7 +241,9 @@ export function App() {
     if (!activeBatch) return `${usedCount} used IDs · No active batch`;
     const win = activeBatch.window ? `Window ${activeBatch.window}` : activeBatch.date;
     let syncLabel = "";
-    const ts = lastSyncUtc || queueItems.find((i) => i.thread_intel?.synced_at_utc)?.thread_intel?.synced_at_utc;
+    const ts =
+      lastSyncUtc ||
+      queueItems.find((i) => i.thread_intel?.synced_at_utc)?.thread_intel?.synced_at_utc;
     if (ts) {
       try {
         const t = new Date(ts).toLocaleTimeString("en-GB", {
@@ -280,15 +270,16 @@ export function App() {
       {/* Mobile Top Navbar (visible < lg) */}
       <header className="lg:hidden sticky top-0 z-30 h-14 bg-surface border-b border-line px-4 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="icon"
             onClick={() => setMobileOpen(true)}
             aria-controls="sidebar-drawer"
             aria-label="Open navigation"
-            className="w-9 h-9 rounded-md bg-input border border-lineDefault text-zinc-300 hover:text-zinc-100 inline-flex items-center justify-center cursor-pointer"
+            className="size-9 rounded-md bg-input border-lineDefault text-zinc-300 hover:text-zinc-100 hover:bg-elevated shadow-none"
           >
             <svg
-              className="w-4 h-4"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -299,20 +290,22 @@ export function App() {
               <line x1="4" y1="12" x2="20" y2="12" />
               <line x1="4" y1="17" x2="20" y2="17" />
             </svg>
-          </button>
+          </Button>
           <span className="text-sm font-semibold tracking-tight text-zinc-100">AuraVibe</span>
           <span className="font-mono text-xs text-zinc-500">
             @{settingsQuery.data?.account ?? "surdma"}
           </span>
         </div>
-        <button
+
+        <Button
           type="button"
+          variant="outline"
+          size="icon"
           onClick={handleRefresh}
           aria-label="Refresh batches"
-          className="w-9 h-9 rounded-md bg-input border border-lineDefault text-zinc-400 hover:text-zinc-100 inline-flex items-center justify-center cursor-pointer"
+          className="size-9 rounded-md bg-input border-lineDefault text-zinc-400 hover:text-zinc-100 hover:bg-elevated shadow-none"
         >
           <svg
-            className="w-4 h-4"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -323,7 +316,7 @@ export function App() {
             <path d="M21 12a9 9 0 1 1-2.64-6.36" />
             <polyline points="21 3 21 9 15 9" />
           </svg>
-        </button>
+        </Button>
       </header>
 
       {/* App Shell: Persistent 232px Left Sidebar + Full-Width Fluid Main Workspace */}
@@ -352,19 +345,23 @@ export function App() {
           <div className="w-full">
             {/* Inline Error Alert Banner */}
             {apiError && (
-              <div
-                role="alert"
-                className="mb-3.5 flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-red-500/10 border border-red-500/35 text-xs text-red-300"
+              <Alert
+                variant="destructive"
+                className="mb-3.5 flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-red-500/10 border-red-500/35 text-xs text-red-300"
               >
-                <span>Could not load AuraVibe state ({apiError.message}).</span>
-                <button
+                <AlertDescription className="text-xs text-red-300">
+                  Could not load AuraVibe state ({apiError.message}).
+                </AlertDescription>
+                <Button
                   type="button"
+                  variant="outline"
+                  size="sm"
                   onClick={handleRefresh}
-                  className="h-7 px-3 rounded-md bg-elevated border border-lineStrong text-zinc-100 hover:bg-hover cursor-pointer"
+                  className="h-7 px-3 rounded-md bg-elevated border-lineStrong text-zinc-100 hover:bg-hover hover:text-zinc-100 shadow-none"
                 >
                   Retry
-                </button>
-              </div>
+                </Button>
+              </Alert>
             )}
 
             {/* Workspace Header */}
@@ -383,18 +380,12 @@ export function App() {
                   <div className="font-mono text-xs text-zinc-400 tabular-nums">
                     {stats.sentCount} / {queueItems.length} sent
                   </div>
-                  <div
-                    className="w-full h-1.5 rounded-full bg-line overflow-hidden"
-                    role="progressbar"
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    aria-valuenow={progressPct}
-                  >
-                    <div
-                      className="h-full bg-accent rounded-full transition-all duration-200"
-                      style={{ width: `${progressPct}%` }}
-                    />
-                  </div>
+                  <Progress
+                    value={progressPct}
+                    aria-label="Batch sent progress"
+                    className="w-full h-1.5 bg-line"
+                    indicatorClassName="bg-accent"
+                  />
                 </div>
               )}
             </header>
@@ -461,16 +452,8 @@ export function App() {
         </main>
       </div>
 
-      {/* Toast Notification */}
-      <div
-        role="status"
-        aria-live="polite"
-        className={`fixed bottom-5 right-6 z-50 px-3.5 py-2 rounded-md bg-elevated border border-lineStrong text-xs font-medium text-zinc-100 shadow-2xl shadow-black/60 pointer-events-none transition duration-150 ${
-          toastVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-2"
-        }`}
-      >
-        {toastMsg}
-      </div>
+      {/* shadcn Sonner Toaster */}
+      <Toaster />
     </>
   );
 }

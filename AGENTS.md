@@ -80,7 +80,7 @@ Importing validates all fields, upserts authors/items/variants/likes, writes `us
 cd backend; uv run fastapi dev
 
 # Frontend HMR dev server (proxies /api -> http://127.0.0.1:8000)
-cd frontend; npm run dev
+cd frontend; pnpm run dev
 
 # Or both together:
 .\scripts\dev.ps1
@@ -95,10 +95,11 @@ Whenever designing, extending, or polishing `frontend/`, follow this standing UI
 ### Required Skills
 - **`ui-taste`** — Anti-slop visual craft, single-accent discipline, locked radius scale, full state cycles, and real-state verification.
 - **`ui-ux-pro-max`** — Accessibility (WCAG AA contrast, visible focus rings, keyboard nav, `aria-live` toasts, `prefers-reduced-motion`, ≥44px mobile touch targets).
+- **`shadcn`** — Base UI (`@base-ui/react`, `style: "base-nova"`) `shadcn/ui` primitives in `frontend/src/components/ui/` managed with `pnpm`.
 
 ### Frontend Stack
-- **Vite + React 19 + TypeScript + Tailwind CSS v3** (`frontend/tailwind.config.ts`) + **TanStack Query** + **Lucide React** (1.5px–1.8px stroke icons, zero chrome emojis).
-- Internal accessible primitives (`Button`, `Badge`, `Card`, `Progress`, `Skeleton`, `Toggle`, `Modal`, `Toast`) replace CDN Flowbite widgets while preserving their ARIA and keyboard semantics.
+- **Vite + React 19 + TypeScript + Tailwind CSS v3** (`frontend/tailwind.config.ts`) + **shadcn/ui (Base UI `@base-ui/react`)** + **TanStack Query** + **Lucide React** (1.5px–1.8px stroke icons, zero chrome emojis), managed via **`pnpm`**.
+- Base UI `shadcn/ui` primitives (`Button`, `Badge`, `Card`, `Tabs`, `Switch`, `Checkbox`, `Input`, `Textarea`, `Label`, `Progress`, `Separator`, `Skeleton`, `Alert`, `Avatar`, `Select`, `Sheet`, `Sonner`) replace CDN Flowbite widgets while preserving the exact 1:1 layout and Tailwind styles of `legacy/dashboard/index.html`.
 
 ### Locked Visual Tokens ("Editorial Signal Desk")
 - **One Grey Family (Warm Obsidian):** Canvas `#0C0C0E`, Inset `#101013`, Surface `#131316`, Elevated `#1A1A1F`, Input `#0E0E11`, Hairline Borders `#232329` / `#2B2B33` / `#3A3A45`.

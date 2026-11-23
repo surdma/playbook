@@ -1,3 +1,14 @@
+import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { cn } from "@/lib/utils";
+
 export type PageSize = number | "all";
 
 export interface PaginationMeta {
@@ -69,9 +80,10 @@ export function PaginationBar({
   return (
     <nav
       aria-label={`${noun} pagination`}
-      className={`flex flex-wrap items-center justify-between gap-3 ${
+      className={cn(
+        "flex flex-wrap items-center justify-between gap-3 rounded-[10px] bg-surface border border-line",
         compact ? "px-3 py-2" : "px-4 py-2.5"
-      } rounded-[10px] bg-surface border border-line`}
+      )}
     >
       <div className="flex items-center gap-3">
         <span className="font-mono text-xs text-zinc-400 tabular-nums">
@@ -86,39 +98,58 @@ export function PaginationBar({
         </span>
 
         {!compact && (
-          <label className="inline-flex items-center gap-1.5 text-xs text-zinc-500">
+          <div className="inline-flex items-center gap-1.5 text-xs text-zinc-500">
             <span>Show</span>
-            <select
-              aria-label={`Items per page for ${noun}`}
+            <Select
+              items={sizeOptions.map((opt) => ({
+                label: opt === "all" ? "All" : String(opt),
+                value: String(opt),
+              }))}
               value={String(meta.size)}
-              onChange={(e) =>
-                onSizeChange(e.target.value === "all" ? "all" : parseInt(e.target.value, 10))
-              }
-              className="h-7 pl-2 pr-6 rounded-md bg-input border border-lineDefault hover:border-lineStrong text-xs font-mono text-zinc-200 focus:outline-none focus:ring-1 focus:ring-accent cursor-pointer"
+              onValueChange={(val) => {
+                if (!val) return;
+                onSizeChange(val === "all" ? "all" : parseInt(val, 10));
+              }}
             >
-              {sizeOptions.map((opt) => (
-                <option key={String(opt)} value={String(opt)}>
-                  {opt === "all" ? "All" : opt}
-                </option>
-              ))}
-            </select>
-          </label>
+              <SelectTrigger
+                aria-label={`Items per page for ${noun}`}
+                className="h-7 w-auto min-w-[58px] pl-2 pr-2 rounded-md bg-input border-lineDefault hover:border-lineStrong text-xs font-mono text-zinc-200 focus:ring-accent shadow-none"
+              >
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent className="bg-elevated border-lineDefault text-zinc-100">
+                <SelectGroup>
+                  {sizeOptions.map((opt) => (
+                    <SelectItem
+                      key={String(opt)}
+                      value={String(opt)}
+                      className="text-xs font-mono focus:bg-hover focus:text-zinc-100"
+                    >
+                      {opt === "all" ? "All" : opt}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </div>
         )}
       </div>
 
       <ul className="inline-flex items-center -space-x-px rounded-md overflow-hidden border border-lineDefault">
         <li>
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="sm"
             disabled={meta.page <= 1}
             onClick={() => onPageChange(meta.page - 1)}
             aria-label="Previous page"
-            className={`h-8 ${
+            className={cn(
+              "h-8 rounded-none bg-surface hover:bg-elevated text-xs font-medium text-zinc-300 hover:text-zinc-100 disabled:opacity-35 border-r border-lineDefault gap-1 [&_svg]:size-3.5",
               compact ? "px-2" : "px-2.5"
-            } bg-surface hover:bg-elevated text-xs font-medium text-zinc-300 hover:text-zinc-100 disabled:opacity-35 disabled:pointer-events-none inline-flex items-center gap-1 border-r border-lineDefault transition cursor-pointer`}
+            )}
           >
             <svg
-              className="w-3.5 h-3.5"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -129,7 +160,7 @@ export function PaginationBar({
               <polyline points="15 18 9 12 15 6" />
             </svg>
             {!compact && <span>Prev</span>}
-          </button>
+          </Button>
         </li>
 
         {pageNums.map((p, i) =>
@@ -141,35 +172,40 @@ export function PaginationBar({
             </li>
           ) : (
             <li key={p}>
-              <button
+              <Button
                 type="button"
+                variant="ghost"
+                size="sm"
                 onClick={() => onPageChange(p)}
                 aria-current={p === meta.page ? "page" : undefined}
-                className={`h-8 min-w-[32px] px-2 font-mono text-xs tabular-nums border-r border-lineDefault transition cursor-pointer ${
+                className={cn(
+                  "h-8 min-w-[32px] px-2 rounded-none font-mono text-xs tabular-nums border-r border-lineDefault",
                   p === meta.page
-                    ? "bg-accent/15 text-orange-300 font-semibold"
+                    ? "bg-accent/15 hover:bg-accent/15 text-orange-300 hover:text-orange-300 font-semibold"
                     : "bg-surface text-zinc-400 hover:bg-elevated hover:text-zinc-100"
-                }`}
+                )}
               >
                 {p}
-              </button>
+              </Button>
             </li>
           )
         )}
 
         <li>
-          <button
+          <Button
             type="button"
+            variant="ghost"
+            size="sm"
             disabled={meta.page >= meta.totalPages}
             onClick={() => onPageChange(meta.page + 1)}
             aria-label="Next page"
-            className={`h-8 ${
+            className={cn(
+              "h-8 rounded-none bg-surface hover:bg-elevated text-xs font-medium text-zinc-300 hover:text-zinc-100 disabled:opacity-35 gap-1 [&_svg]:size-3.5",
               compact ? "px-2" : "px-2.5"
-            } bg-surface hover:bg-elevated text-xs font-medium text-zinc-300 hover:text-zinc-100 disabled:opacity-35 disabled:pointer-events-none inline-flex items-center gap-1 transition cursor-pointer`}
+            )}
           >
             {!compact && <span>Next</span>}
             <svg
-              className="w-3.5 h-3.5"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -179,7 +215,7 @@ export function PaginationBar({
             >
               <polyline points="9 18 15 12 9 6" />
             </svg>
-          </button>
+          </Button>
         </li>
       </ul>
     </nav>

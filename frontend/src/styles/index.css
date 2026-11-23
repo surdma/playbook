@@ -3,6 +3,27 @@
 @tailwind utilities;
 
 @layer base {
+  :root,
+  .dark {
+    --background: 240 8% 5%;       /* #0c0c0e canvas */
+    --foreground: 240 5% 96%;      /* zinc-100 */
+    --card: 240 7% 8%;             /* #131316 surface */
+    --card-foreground: 240 5% 96%;
+    --popover: 240 9% 11%;         /* #1a1a1f elevated */
+    --popover-foreground: 240 5% 96%;
+    --primary: 21 90% 48%;         /* #ea580c Signal Vermilion */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 9% 11%;       /* #1a1a1f elevated */
+    --secondary-foreground: 240 5% 90%;
+    --muted: 240 9% 11%;
+    --muted-foreground: 240 5% 65%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 8% 15%;          /* #232329 line */
+    --ring: 21 90% 48%;            /* #ea580c */
+    --radius: 0.5rem;
+  }
+
   html,
   body {
     @apply bg-canvas text-zinc-100 antialiased selection:bg-accent/25 selection:text-zinc-50 min-h-dvh;

@@ -1,12 +1,17 @@
 import { useMemo, useState } from "react";
-import type { EnrichedItem, ItemStatus } from "../../api/types";
-import { PaginationBar, paginateList, type PageSize } from "../../components/PaginationBar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
+import type { EnrichedItem, ItemStatus } from "@/api/types";
+import { PaginationBar, paginateList, type PageSize } from "@/components/PaginationBar";
 import {
   nextSortMode,
   SORT_MODE_LABELS,
   sortQueueItems,
   type SortMode,
-} from "../../lib/growth";
+} from "@/lib/growth";
+import { cn } from "@/lib/utils";
 import { OriginalCard } from "./OriginalCard";
 import { QueueCard } from "./QueueCard";
 
@@ -91,16 +96,16 @@ export function QueueView({
 
   if (isLoading) {
     return (
-      <div className="space-y-3.5" aria-label="Loading queue items">
+      <div className="flex flex-col gap-3.5" aria-label="Loading queue items">
         {[1, 2].map((n) => (
-          <div
+          <Card
             key={n}
-            className="bg-surface border border-line rounded-[10px] p-5 space-y-3 animate-pulse"
+            className="bg-surface border-line rounded-[10px] p-5 flex flex-col gap-3 shadow-none"
           >
-            <div className="h-3.5 w-2/5 bg-elevated rounded" />
-            <div className="h-3 w-4/5 bg-elevated rounded" />
-            <div className="h-20 w-full bg-elevated rounded" />
-          </div>
+            <Skeleton className="h-3.5 w-2/5 bg-elevated rounded" />
+            <Skeleton className="h-3 w-4/5 bg-elevated rounded" />
+            <Skeleton className="h-20 w-full bg-elevated rounded" />
+          </Card>
         ))}
       </div>
     );
@@ -108,21 +113,22 @@ export function QueueView({
 
   if (!hasBatch || items.length === 0) {
     return (
-      <div className="bg-surface border border-dashed border-lineDefault rounded-[10px] p-10 text-center space-y-2">
+      <Card className="bg-surface border-dashed border-lineDefault rounded-[10px] p-10 text-center flex flex-col items-center gap-2 shadow-none">
         <h3 className="text-sm font-semibold text-zinc-100">No AuraVibe batches yet</h3>
         <p className="text-xs text-zinc-500">
           Run an on-demand scout (<code className="font-mono text-zinc-300">start auravibe</code>) and click Refresh.
         </p>
         {onOpenComposer && (
-          <button
+          <Button
             type="button"
+            size="sm"
             onClick={onOpenComposer}
-            className="mt-2 h-8 px-4 rounded-md bg-accent hover:bg-accent-hover text-white text-xs font-semibold cursor-pointer"
+            className="mt-2 h-8 px-4 rounded-md bg-accent hover:bg-accent-hover text-white text-xs font-semibold shadow-none"
           >
             Open Composer
-          </button>
+          </Button>
         )}
-      </div>
+      </Card>
     );
   }
 
@@ -146,20 +152,25 @@ export function QueueView({
               ["skipped", `Skipped (${counts.skipped})`],
             ] as [StatusFilter, string][]
           ).map(([k, lbl]) => (
-            <button
+            <Button
               key={k}
               type="button"
+              variant="ghost"
+              size="sm"
               onClick={() => {
                 setStatusFilter(k);
                 setQueuePage(1);
                 setOrigPage(1);
               }}
-              className={`h-7 px-2.5 rounded text-xs font-medium tabular-nums transition cursor-pointer whitespace-nowrap ${
-                statusFilter === k ? "bg-elevated text-zinc-100" : "text-zinc-400 hover:text-zinc-200"
-              }`}
+              className={cn(
+                "h-7 px-2.5 rounded text-xs font-medium tabular-nums whitespace-nowrap",
+                statusFilter === k
+                  ? "bg-elevated hover:bg-elevated text-zinc-100 hover:text-zinc-100"
+                  : "text-zinc-400 hover:text-zinc-200 hover:bg-transparent"
+              )}
             >
               {lbl}
-            </button>
+            </Button>
           ))}
         </div>
 
@@ -176,47 +187,56 @@ export function QueueView({
                 ["quote", "Quote"],
               ] as [TypeFilter, string][]
             ).map(([k, lbl]) => (
-              <button
+              <Button
                 key={k}
                 type="button"
+                variant="ghost"
+                size="sm"
                 onClick={() => {
                   setTypeFilter(k);
                   setQueuePage(1);
                 }}
-                className={`h-7 px-2.5 rounded text-xs font-medium transition cursor-pointer ${
-                  typeFilter === k ? "bg-elevated text-zinc-100" : "text-zinc-400 hover:text-zinc-200"
-                }`}
+                className={cn(
+                  "h-7 px-2.5 rounded text-xs font-medium",
+                  typeFilter === k
+                    ? "bg-elevated hover:bg-elevated text-zinc-100 hover:text-zinc-100"
+                    : "text-zinc-400 hover:text-zinc-200 hover:bg-transparent"
+                )}
               >
                 {lbl}
-              </button>
+              </Button>
             ))}
           </div>
 
-          <button
+          <Button
             type="button"
+            variant="outline"
+            size="sm"
             onClick={() => {
               setSortMode((prev) => nextSortMode(prev));
               setQueuePage(1);
             }}
-            className="h-[34px] px-3 rounded-md bg-elevated hover:bg-hover border border-lineDefault hover:border-lineStrong text-xs font-medium text-zinc-200 transition cursor-pointer"
+            className="h-[34px] px-3 rounded-md bg-elevated hover:bg-hover border-lineDefault hover:border-lineStrong text-xs font-medium text-zinc-200 hover:text-zinc-200 shadow-none"
           >
             Sort: {SORT_MODE_LABELS[sortMode]}
-          </button>
+          </Button>
 
           {onSyncLive && (
-            <button
+            <Button
               type="button"
+              variant="outline"
+              size="sm"
               disabled={isSyncing}
               onClick={onSyncLive}
               title="Reclaim live tweet metrics & ages now (zero tokens, no browser)"
-              className="h-[34px] px-3 rounded-md bg-elevated hover:bg-hover border border-lineDefault hover:border-lineStrong text-xs font-medium text-zinc-200 inline-flex items-center gap-1.5 transition cursor-pointer disabled:opacity-60"
+              className="h-[34px] px-3 rounded-md bg-elevated hover:bg-hover border-lineDefault hover:border-lineStrong text-xs font-medium text-zinc-200 hover:text-zinc-200 shadow-none gap-1.5 [&_svg]:size-3.5"
             >
               {isSyncing ? (
                 <span className="font-mono text-[11px] text-zinc-300">Syncing…</span>
               ) : (
                 <>
                   <svg
-                    className="w-3.5 h-3.5 text-zinc-400"
+                    className="text-zinc-400"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -230,23 +250,25 @@ export function QueueView({
                   <span>Sync Live</span>
                 </>
               )}
-            </button>
+            </Button>
           )}
 
           {onVerifyOnX && (
-            <button
+            <Button
               type="button"
+              variant="outline"
+              size="sm"
               disabled={isVerifying}
               onClick={onVerifyOnX}
               title="Check @surdma/with_replies via attached Chrome CDP to verify actually sent replies & quotes (zero tokens)"
-              className="h-[34px] px-3 rounded-md bg-elevated hover:bg-hover border border-lineDefault hover:border-lineStrong text-xs font-medium text-zinc-200 inline-flex items-center gap-1.5 transition cursor-pointer disabled:opacity-60"
+              className="h-[34px] px-3 rounded-md bg-elevated hover:bg-hover border-lineDefault hover:border-lineStrong text-xs font-medium text-zinc-200 hover:text-zinc-200 shadow-none gap-1.5 [&_svg]:size-3.5"
             >
               {isVerifying ? (
                 <span className="font-mono text-[11px] text-zinc-300">Checking @surdma…</span>
               ) : (
                 <>
                   <svg
-                    className="w-3.5 h-3.5 text-emerald-400"
+                    className="text-emerald-400"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"
@@ -259,37 +281,39 @@ export function QueueView({
                   <span>Verify Sent on X</span>
                 </>
               )}
-            </button>
+            </Button>
           )}
         </div>
       </div>
 
       {/* 2-Column Queue Layout: Main Replies/Quotes Stream + Sticky Right Originals Aside */}
       <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_336px] 2xl:grid-cols-[minmax(0,1fr)_372px] gap-4 items-start">
-        <div className="min-w-0 space-y-3.5">
+        <div className="min-w-0 flex flex-col gap-3.5">
           {filteredEngagement.length === 0 ? (
-            <div className="bg-surface border border-dashed border-lineDefault rounded-[10px] p-10 text-center space-y-2">
+            <Card className="bg-surface border-dashed border-lineDefault rounded-[10px] p-10 text-center flex flex-col items-center gap-2 shadow-none">
               <h3 className="text-sm font-semibold text-zinc-200">
                 No replies or quotes match this filter
               </h3>
               <p className="text-xs text-zinc-500">
                 Reset filters to view all {engagementItems.length} thread targets.
               </p>
-              <button
+              <Button
                 type="button"
+                variant="outline"
+                size="sm"
                 onClick={() => {
                   setStatusFilter("all");
                   setTypeFilter("all");
                   setQueuePage(1);
                 }}
-                className="mt-2 h-8 px-3.5 rounded-md bg-elevated border border-lineDefault text-xs text-zinc-200 cursor-pointer"
+                className="mt-2 h-8 px-3.5 rounded-md bg-elevated hover:bg-hover border-lineDefault text-xs text-zinc-200 hover:text-zinc-100 shadow-none"
               >
                 Reset filters
-              </button>
-            </div>
+              </Button>
+            </Card>
           ) : (
             <>
-              <div className="space-y-3.5 min-w-0">
+              <div className="flex flex-col gap-3.5 min-w-0">
                 {queuePg.slice.map((item) => (
                   <QueueCard
                     key={item.id}
@@ -319,26 +343,29 @@ export function QueueView({
         </div>
 
         {/* Right Aside: Original Posts Studio */}
-        <aside aria-label="Original posts" className="xl:sticky xl:top-4 space-y-3 min-w-0">
+        <aside aria-label="Original posts" className="xl:sticky xl:top-4 flex flex-col gap-3 min-w-0">
           <div className="flex items-center justify-between px-0.5">
             <div className="flex items-center gap-2">
               <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
                 Original Posts
               </h2>
-              <span className="font-mono text-[10.5px] tabular-nums px-1.5 py-0.5 rounded bg-elevated border border-lineDefault text-zinc-300">
+              <Badge
+                variant="outline"
+                className="font-mono text-[10.5px] tabular-nums px-1.5 py-0.5 rounded bg-elevated border-lineDefault text-zinc-300 font-normal"
+              >
                 {filteredOriginals.length}
-              </span>
+              </Badge>
             </div>
             <span className="font-mono text-[10.5px] text-zinc-500">Send after replies</span>
           </div>
 
           {filteredOriginals.length === 0 ? (
-            <div className="bg-surface border border-dashed border-lineDefault rounded-[10px] p-5 text-center text-xs text-zinc-500">
+            <Card className="bg-surface border-dashed border-lineDefault rounded-[10px] p-5 text-center text-xs text-zinc-500 shadow-none">
               No original posts in this batch.
-            </div>
+            </Card>
           ) : (
             <>
-              <div className="space-y-3">
+              <div className="flex flex-col gap-3">
                 {origPg.slice.map((item) => (
                   <OriginalCard
                     key={item.id}
