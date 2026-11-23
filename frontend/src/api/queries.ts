@@ -1,5 +1,6 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiClient } from "./client";
+import type { ItemStatus } from "./types";
 
 export const queryKeys = {
   health: ["health"] as const,
@@ -44,5 +45,72 @@ export function useSettings() {
   return useQuery({
     queryKey: queryKeys.settings,
     queryFn: apiClient.getSettings,
+  });
+}
+
+export function useUpdateItemStatus(batchId: number | null) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      itemId,
+      status,
+      text,
+    }: {
+      itemId: number;
+      status: ItemStatus;
+      text?: string;
+    }) => apiClient.updateItemStatus(itemId, status, text),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: queryKeys.batches });
+      if (batchId !== null) {
+        qc.invalidateQueries({ queryKey: queryKeys.batchItems(batchId) });
+        qc.invalidateQueries({ queryKey: queryKeys.batch(batchId) });
+      }
+      qc.invalidateQueries({ queryKey: queryKeys.health });
+    },
+  });
+}
+
+export function useSyncBatch(batchId: number | null) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (force: boolean = true) => apiClient.syncBatch(batchId!, force),
+    onSuccess: () => {
+      if (batchId !== null) {
+        qc.invalidateQueries({ queryKey: queryKeys.batchItems(batchId) });
+      }
+    },
+  });
+}
+
+export function useVerifyBatch(batchId: number | null) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => apiClient.verifyBatch(batchId!),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: queryKeys.batches });
+      if (batchId !== null) {
+        qc.invalidateQueries({ queryKey: queryKeys.batchItems(batchId) });
+        qc.invalidateQueries({ queryKey: queryKeys.batch(batchId) });
+      }
+    },
+  });
+}
+
+export function useCheckBrowser() {
+  return useMutation({
+    mutationFn: apiClient.checkBrowser,
+  });
+}
+
+export function useExecuteInBrowser() {
+  return useMutation({
+    mutationFn: ({
+      tapLink,
+      itemId,
+    }: {
+      tapLink: string;
+      itemId?: number;
+    }) => apiClient.executeInBrowser(tapLink, itemId, true),
   });
 }

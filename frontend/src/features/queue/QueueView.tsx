@@ -1,6 +1,6 @@
 import { AlertCircle, ArrowUpDown, Inbox, RefreshCw } from "lucide-react";
 import { useMemo, useState } from "react";
-import type { EnrichedItem } from "../../api/types";
+import type { EnrichedItem, ItemStatus } from "../../api/types";
 import { Button } from "../../components/Button";
 import { Card } from "../../components/Card";
 import { cn } from "../../lib/cn";
@@ -22,6 +22,9 @@ export interface QueueViewProps {
   error: Error | null;
   onRetry: () => void;
   onCopy: (text: string) => void;
+  onUpdateStatus?: (itemId: number, status: ItemStatus, text?: string) => void;
+  onOpenInChrome?: (tapLink: string, itemId: number) => void;
+  busyItemId?: number | null;
   hasBatch: boolean;
 }
 
@@ -31,6 +34,9 @@ export function QueueView({
   error,
   onRetry,
   onCopy,
+  onUpdateStatus,
+  onOpenInChrome,
+  busyItemId = null,
   hasBatch,
 }: QueueViewProps) {
   const [sortMode, setSortMode] = useState<SortMode>("growth");
@@ -170,7 +176,14 @@ export function QueueView({
       ) : (
         <div className="space-y-3.5">
           {filteredAndSorted.map((item) => (
-            <QueueCard key={item.id} item={item} onCopy={onCopy} />
+            <QueueCard
+              key={item.id}
+              item={item}
+              onCopy={onCopy}
+              onUpdateStatus={onUpdateStatus}
+              onOpenInChrome={onOpenInChrome}
+              isBusy={busyItemId === item.id}
+            />
           ))}
         </div>
       )}

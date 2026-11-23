@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from src.api.errors import register_exception_handlers
-from src.api.routes import batches, health
+from src.api.routes import batches, browser, health, items
 from src.api.routes import settings as settings_routes
 from src.config import REPO_ROOT, Settings, get_settings
 from src.db.base import create_db_engine, create_session_factory, init_db
@@ -57,6 +57,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     api_prefix = "/api/v1"
     app.include_router(health.router, prefix=api_prefix)
     app.include_router(batches.router, prefix=api_prefix)
+    app.include_router(items.router, prefix=api_prefix)
+    app.include_router(browser.router, prefix=api_prefix)
     app.include_router(settings_routes.router, prefix=api_prefix)
 
     # Serve React build at /app during Phases 1-4 (promoted to / in Phase 5)

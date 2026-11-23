@@ -169,6 +169,47 @@ def serve(
     )
 
 
+@app.command("sync")
+def sync_cmd(
+    batch_id: int = typer.Argument(..., help="Batch ID to refresh"),
+    verify: bool = typer.Option(False, "--verify", help="Also verify sent replies via attached Chrome CDP"),
+) -> None:
+    """Refresh live X metrics into metric_snapshots and optionally verify replies on X."""
+    from src.services.live_sync import sync_batch_metrics, verify_batch_on_x_cdp
+
+    session_factory, cfg = _session_factory()
+    try:
+        with session_factory() as session:
+            sync_res = sync_batch_metrics(session, batch_id, settings=cfg, force=True)
+            out: dict[str, Any] = {"sync": sync_res}
+            if verify:
+                out["verify"] = verify_batch_on_x_cdp(session, batch_id, settings=cfg)
+        typer.echo(json.dumps(out, indent=2))
+    except AuraVibeError as exc:
+        typer.secho(str(exc), fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=1) from exc
+
+
+@app.command("execute")
+def execute_cmd(
+    tap_link: str = typer.Argument(..., help="Prefilled https://x.com/ intent URL"),
+    same_tab: bool = typer.Option(False, "--same-tab", help="Open in current tab instead of new tab"),
+) -> None:
+    """Explicitly open a prefilled X intent link in @surdma's attached Chrome session."""
+    from src.services.execution import open_intent_in_chrome
+
+    session_factory, cfg = _session_factory()
+    try:
+        with session_factory() as session:
+            res = open_intent_in_chrome(
+                session, tap_link=tap_link, open_in_new_tab=not same_tab, settings=cfg
+            )
+        typer.echo(json.dumps(res, indent=2))
+    except AuraVibeError as exc:
+        typer.secho(str(exc), fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=1) from exc
+
+
 @app.command("score")
 def score_candidates(
     candidates: Path = typer.Argument(..., exists=True, readable=True),

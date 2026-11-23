@@ -3,13 +3,16 @@ import {
   Heart,
   Layers,
   ListChecks,
+  MonitorCheck,
   PenSquare,
   Radio,
+  RefreshCw,
   Settings,
   X,
 } from "lucide-react";
-import type { AppSettings, BatchSummary } from "../api/types";
+import type { AppSettings, BatchSummary, BrowserCheckResponse } from "../api/types";
 import { Badge } from "../components/Badge";
+import { Button } from "../components/Button";
 import { Progress } from "../components/Progress";
 import { cn } from "../lib/cn";
 
@@ -39,6 +42,9 @@ export interface SidebarProps {
   onSelectNav: (nav: NavSection) => void;
   settings?: AppSettings;
   usedIdsCount?: number;
+  browserStatus?: BrowserCheckResponse | null;
+  isCheckingBrowser?: boolean;
+  onCheckBrowser?: () => void;
   mobileOpen: boolean;
   onCloseMobile: () => void;
 }
@@ -51,6 +57,9 @@ export function Sidebar({
   onSelectNav,
   settings,
   usedIdsCount,
+  browserStatus,
+  isCheckingBrowser = false,
+  onCheckBrowser,
   mobileOpen,
   onCloseMobile,
 }: SidebarProps) {
@@ -191,8 +200,44 @@ export function Sidebar({
       </div>
 
       {/* Runtime Footer */}
-      <div className="space-y-2 border-t border-obsidian-border-subtle p-4 text-xs">
+      <div className="space-y-2.5 border-t border-obsidian-border-subtle p-4 text-xs">
         <div className="flex items-center justify-between">
+          <span className="text-zinc-400">Chrome CDP</span>
+          <Badge
+            tone={
+              browserStatus?.attached
+                ? "prime"
+                : browserStatus
+                  ? "stale"
+                  : "neutral"
+            }
+          >
+            <MonitorCheck className="h-3 w-3" strokeWidth={1.7} />
+            <span>
+              {browserStatus?.attached
+                ? "Attached"
+                : browserStatus
+                  ? "Detached"
+                  : "Unchecked"}
+            </span>
+          </Badge>
+        </div>
+        {onCheckBrowser && (
+          <Button
+            variant="secondary"
+            size="sm"
+            className="w-full"
+            disabled={isCheckingBrowser}
+            onClick={onCheckBrowser}
+          >
+            <RefreshCw
+              className={cn("h-3.5 w-3.5", isCheckingBrowser && "animate-spin")}
+              strokeWidth={1.7}
+            />
+            <span>{isCheckingBrowser ? "Checking Chrome..." : "Check Chrome"}</span>
+          </Button>
+        )}
+        <div className="flex items-center justify-between pt-1">
           <span className="text-zinc-400">Mode</span>
           <Badge tone={settings?.autonomous_mode ? "vermilion" : "neutral"}>
             {settings?.autonomous_mode ? "Autonomous" : "Manual"}

@@ -1,15 +1,23 @@
-import { Menu } from "lucide-react";
+import { BadgeCheck, Menu, RefreshCw } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import {
   useBatches,
   useBatchItems,
+  useCheckBrowser,
+  useExecuteInBrowser,
   useHealth,
   useSettings,
+  useSyncBatch,
+  useUpdateItemStatus,
+  useVerifyBatch,
 } from "../api/queries";
+import type { ItemStatus } from "../api/types";
 import { Badge } from "../components/Badge";
+import { Button } from "../components/Button";
 import { Card } from "../components/Card";
 import { ToastStack, type ToastMessage } from "../components/Toast";
 import { QueueView } from "../features/queue/QueueView";
+import { cn } from "../lib/cn";
 import { Sidebar, type NavSection } from "./Sidebar";
 
 export function App() {
@@ -17,6 +25,7 @@ export function App() {
   const [activeNav, setActiveNav] = useState<NavSection>("queue");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
+  const [busyItemId, setBusyItemId] = useState<number | null>(null);
 
   const health = useHealth();
   const batchesQuery = useBatches();
@@ -25,6 +34,12 @@ export function App() {
   const batches = batchesQuery.data ?? [];
   const effectiveBatchId = selectedBatchId ?? batches[0]?.id ?? null;
   const itemsQuery = useBatchItems(effectiveBatchId);
+
+  const updateStatusMutation = useUpdateItemStatus(effectiveBatchId);
+  const syncMutation = useSyncBatch(effectiveBatchId);
+  const verifyMutation = useVerifyBatch(effectiveBatchId);
+  const browserCheckMutation = useCheckBrowser();
+  const browserExecMutation = useExecuteInBrowser();
 
   const pushToast = useCallback((tone: "success" | "error", text: string) => {
     const id = Date.now() + Math.floor(Math.random() * 1000);
@@ -48,6 +63,72 @@ export function App() {
     [pushToast]
   );
 
+  const handleUpdateStatus = useCallback(
+    (itemId: number, status: ItemStatus, text?: string) => {
+      setBusyItemId(itemId);
+      updateStatusMutation.mutate(
+        { itemId, status, text },
+        {
+          onSuccess: () => {
+            pushToast(
+              "success",
+              text !== undefined ? `Saved edit & marked ${status}` : `Marked item ${status}`
+            );
+          },
+          onError: (err) => pushToast("error", err.message),
+          onSettled: () => setBusyItemId(null),
+        }
+      );
+    },
+    [updateStatusMutation, pushToast]
+  );
+
+  const handleOpenInChrome = useCallback(
+    (tapLink: string, itemId: number) => {
+      setBusyItemId(itemId);
+      browserExecMutation.mutate(
+        { tapLink, itemId },
+        {
+          onSuccess: () => pushToast("success", "Opened intent link in attached Chrome"),
+          onError: (err) => pushToast("error", err.message),
+          onSettled: () => setBusyItemId(null),
+        }
+      );
+    },
+    [browserExecMutation, pushToast]
+  );
+
+  const handleSync = () => {
+    if (effectiveBatchId === null) return;
+    syncMutation.mutate(true, {
+      onSuccess: (res) =>
+        pushToast("success", `Synced ${res.refreshed} tweets (${res.failed} failed)`),
+      onError: (err) => pushToast("error", err.message),
+    });
+  };
+
+  const handleVerify = () => {
+    if (effectiveBatchId === null) return;
+    verifyMutation.mutate(undefined, {
+      onSuccess: (res) =>
+        pushToast("success", `Verified ${res.verified_count} posted replies on X`),
+      onError: (err) => pushToast("error", err.message),
+    });
+  };
+
+  const handleCheckBrowser = () => {
+    browserCheckMutation.mutate(undefined, {
+      onSuccess: (res) =>
+        pushToast(
+          res.attached ? "success" : "error",
+          res.attached
+            ? `Chrome attached (${res.title || res.url || "live"})`
+            : res.error || "Chrome CDP not reachable"
+        ),
+      onError: (err) => pushToast("error", err.message),
+    });
+  };
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape" && mobileOpen) setMobileOpen(false);
@@ -68,12 +149,15 @@ export function App() {
         onSelectNav={setActiveNav}
         settings={settingsQuery.data}
         usedIdsCount={health.data?.used_ids_count}
+        browserStatus={browserCheckMutation.data ?? null}
+        isCheckingBrowser={browserCheckMutation.isPending}
+        onCheckBrowser={handleCheckBrowser}
         mobileOpen={mobileOpen}
         onCloseMobile={() => setMobileOpen(false)}
       />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex items-center justify-between gap-3 border-b border-obsidian-border-subtle bg-obsidian-canvas/95 px-4 py-3 backdrop-blur-sm lg:px-6">
+        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-between gap-3 border-b border-obsidian-border-subtle bg-obsidian-canvas/95 px-4 py-3 backdrop-blur-sm lg:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -95,7 +179,32 @@ export function App() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            {effectiveBatchId !== null && (
+              <>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  disabled={syncMutation.isPending}
+                  onClick={handleSync}
+                >
+                  <RefreshCw
+                    className={cn("h-3.5 w-3.5", syncMutation.isPending && "animate-spin")}
+                    strokeWidth={1.7}
+                  />
+                  <span>{syncMutation.isPending ? "Syncing..." : "Sync Metrics"}</span>
+                </Button>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  disabled={verifyMutation.isPending}
+                  onClick={handleVerify}
+                >
+                  <BadgeCheck className="h-3.5 w-3.5" strokeWidth={1.7} />
+                  <span>{verifyMutation.isPending ? "Verifying..." : "Verify on X"}</span>
+                </Button>
+              </>
+            )}
             <Badge tone={health.isSuccess ? "prime" : "neutral"}>
               <span
                 aria-hidden="true"
@@ -117,6 +226,9 @@ export function App() {
                 itemsQuery.refetch();
               }}
               onCopy={handleCopy}
+              onUpdateStatus={handleUpdateStatus}
+              onOpenInChrome={handleOpenInChrome}
+              busyItemId={busyItemId}
               hasBatch={effectiveBatchId !== null}
             />
           ) : (
@@ -125,8 +237,7 @@ export function App() {
                 {activeNav} view scheduled in next phase
               </h2>
               <p className="mt-1 text-xs text-zinc-400">
-                Phase 1 ships the typed API v1 read layer and Queue view parity at /app.
-                Spares, Likes, Report land in Phase 3; Composer and Settings in Phase 4.
+                Spares, Likes, and Report land in Phase 3; Composer and Settings in Phase 4.
               </p>
             </Card>
           )}

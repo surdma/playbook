@@ -241,9 +241,9 @@ describe("QueueView", () => {
 
     // Switch draft variant on item #1
     await user.click(screen.getByRole("tab", { name: "Punchy" }));
-    expect(
-      screen.getByText("nothing validates a blocklist faster than a tor flood")
-    ).toBeInTheDocument();
+    expect(screen.getByLabelText("Draft text for item #1")).toHaveValue(
+      "nothing validates a blocklist faster than a tor flood"
+    );
 
     // Filter to unsent only
     await user.click(screen.getByRole("button", { name: "unsent" }));
@@ -253,5 +253,41 @@ describe("QueueView", () => {
     const sortBtn = screen.getByRole("button", { name: /sort order: growth priority/i });
     await user.click(sortBtn);
     expect(screen.getByText("Sort: Schedule")).toBeInTheDocument();
+  });
+
+  it("wires Mark Sent, Skip, inline edit save, and Open in Chrome callbacks", async () => {
+    const user = userEvent.setup();
+    const onUpdateStatus = vi.fn();
+    const onOpenInChrome = vi.fn();
+    render(
+      <QueueView
+        items={[SAMPLE_ITEMS[0]]}
+        isLoading={false}
+        error={null}
+        onRetry={vi.fn()}
+        onCopy={vi.fn()}
+        onUpdateStatus={onUpdateStatus}
+        onOpenInChrome={onOpenInChrome}
+        hasBatch={true}
+      />
+    );
+
+    // Edit draft text and save
+    const editor = screen.getByLabelText("Draft text for item #1");
+    await user.clear(editor);
+    await user.type(editor, "updated edge blocking reply");
+    await user.click(screen.getByRole("button", { name: /save edit/i }));
+    expect(onUpdateStatus).toHaveBeenCalledWith(1, "unsent", "updated edge blocking reply");
+
+    // Mark sent
+    await user.click(screen.getByRole("button", { name: /mark sent/i }));
+    expect(onUpdateStatus).toHaveBeenCalledWith(1, "sent", "updated edge blocking reply");
+
+    // Open in Chrome
+    await user.click(screen.getByRole("button", { name: /open in chrome/i }));
+    expect(onOpenInChrome).toHaveBeenCalledWith(
+      "https://x.com/intent/post?in_reply_to=1&text=v1",
+      1
+    );
   });
 });

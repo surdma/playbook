@@ -1,16 +1,22 @@
 import {
   AlertTriangle,
+  BadgeCheck,
   Check,
+  CheckCircle2,
   Clock,
   Copy,
   ExternalLink,
   Flame,
+  MonitorPlay,
+  RotateCcw,
+  Save,
   ShieldAlert,
   ShieldCheck,
+  SkipForward,
   Sparkles,
 } from "lucide-react";
 import { useState } from "react";
-import type { EnrichedItem, GradeTone } from "../../api/types";
+import type { EnrichedItem, GradeTone, ItemStatus } from "../../api/types";
 import { Badge } from "../../components/Badge";
 import { Button } from "../../components/Button";
 import { Card } from "../../components/Card";
@@ -27,12 +33,18 @@ function GradeIcon({ tone }: { tone: GradeTone }) {
 export interface QueueCardProps {
   item: EnrichedItem;
   onCopy: (text: string) => void;
+  onUpdateStatus?: (itemId: number, status: ItemStatus, text?: string) => void;
+  onOpenInChrome?: (tapLink: string, itemId: number) => void;
+  isBusy?: boolean;
 }
 
-export function QueueCard({ item, onCopy }: QueueCardProps) {
-  const [variantIdx, setVariantIdx] = useState(0);
-  const [copied, setCopied] = useState(false);
-
+export function QueueCard({
+  item,
+  onCopy,
+  onUpdateStatus,
+  onOpenInChrome,
+  isBusy = false,
+}: QueueCardProps) {
   const variants = item.draft_variants.length
     ? item.draft_variants
     : [
@@ -44,14 +56,24 @@ export function QueueCard({ item, onCopy }: QueueCardProps) {
         },
       ];
 
+  const [variantIdx, setVariantIdx] = useState(0);
+  const [draftText, setDraftText] = useState<string>(variants[0].text);
+  const [copied, setCopied] = useState(false);
+
   const activeVariant = variants[Math.min(variantIdx, variants.length - 1)];
-  const charCount = activeVariant.text.length;
+  const isDirty = draftText.trim() !== activeVariant.text.trim();
+  const charCount = draftText.length;
   const ti = item.thread_intel;
   const growth = item.growth;
   const isSafe = growth?.bot_safety === "Human spacing OK";
 
+  const handleVariantChange = (idx: number) => {
+    setVariantIdx(idx);
+    setDraftText(variants[idx].text);
+  };
+
   const handleCopy = () => {
-    onCopy(activeVariant.text);
+    onCopy(draftText);
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1800);
   };
@@ -69,6 +91,8 @@ export function QueueCard({ item, onCopy }: QueueCardProps) {
       : item.kind === "original"
         ? "Post Original"
         : "Reply on X";
+
+  const effectiveTapLink = activeVariant.tap_link || item.tap_link;
 
   return (
     <Card className="overflow-hidden transition-colors duration-150 hover:border-obsidian-border-default">
@@ -91,6 +115,12 @@ export function QueueCard({ item, onCopy }: QueueCardProps) {
           <Badge tone={statusTone} className="capitalize">
             {item.item_status}
           </Badge>
+          {item.verified_on_x && (
+            <Badge tone="prime">
+              <BadgeCheck className="h-3.5 w-3.5" strokeWidth={1.7} />
+              <span>Verified on X</span>
+            </Badge>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -208,7 +238,7 @@ export function QueueCard({ item, onCopy }: QueueCardProps) {
           )}
         </div>
 
-        {/* Right Pane: Draft Variants + Angle + Actions */}
+        {/* Right Pane: Draft Variants + Editable Draft + Actions */}
         <div className="flex flex-col justify-between gap-3 p-4 lg:col-span-6">
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -225,7 +255,7 @@ export function QueueCard({ item, onCopy }: QueueCardProps) {
                       role="tab"
                       type="button"
                       aria-selected={selected}
-                      onClick={() => setVariantIdx(idx)}
+                      onClick={() => handleVariantChange(idx)}
                       className={cn(
                         "min-h-[32px] rounded-tag px-2.5 py-1 text-xs font-medium transition-colors duration-150 cursor-pointer",
                         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion",
@@ -240,19 +270,51 @@ export function QueueCard({ item, onCopy }: QueueCardProps) {
                 })}
               </div>
 
-              <span
-                className={cn(
-                  "font-mono text-xs tabular-nums",
-                  charCount > 280 ? "text-signal-danger" : "text-zinc-400"
+              <div className="flex items-center gap-2">
+                {isDirty && onUpdateStatus && (
+                  <>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      disabled={isBusy}
+                      onClick={() => setDraftText(activeVariant.text)}
+                      aria-label="Reset draft changes"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.7} />
+                      <span>Reset</span>
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      disabled={isBusy}
+                      onClick={() => onUpdateStatus(item.id, item.item_status, draftText)}
+                    >
+                      <Save className="h-3.5 w-3.5" strokeWidth={1.7} />
+                      <span>Save Edit</span>
+                    </Button>
+                  </>
                 )}
-              >
-                {charCount}/280
-              </span>
+                <span
+                  className={cn(
+                    "font-mono text-xs tabular-nums",
+                    charCount > 280 ? "text-signal-danger" : "text-zinc-400"
+                  )}
+                >
+                  {charCount}/280
+                </span>
+              </div>
             </div>
 
-            <div className="rounded-control border border-obsidian-border-default bg-obsidian-input p-3 text-sm leading-relaxed text-zinc-100 whitespace-pre-wrap">
-              {activeVariant.text}
-            </div>
+            <label className="sr-only" htmlFor={`draft-${item.id}`}>
+              Draft text for item #{item.n}
+            </label>
+            <textarea
+              id={`draft-${item.id}`}
+              rows={3}
+              value={draftText}
+              onChange={(e) => setDraftText(e.target.value)}
+              className="w-full resize-y rounded-control border border-obsidian-border-default bg-obsidian-input p-3 text-sm leading-relaxed text-zinc-100 placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion"
+            />
 
             {item.context && item.source_tweet?.text && (
               <p className="text-xs leading-relaxed text-zinc-400">
@@ -262,29 +324,86 @@ export function QueueCard({ item, onCopy }: QueueCardProps) {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-obsidian-border-subtle pt-3">
-            <Button variant="secondary" size="sm" onClick={handleCopy}>
-              {copied ? (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <Button variant="secondary" size="sm" onClick={handleCopy}>
+                {copied ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-signal-prime" strokeWidth={1.8} />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" strokeWidth={1.7} />
+                    <span>Copy Draft</span>
+                  </>
+                )}
+              </Button>
+
+              {onUpdateStatus && (
                 <>
-                  <Check className="h-3.5 w-3.5 text-signal-prime" strokeWidth={1.8} />
-                  <span>Copied</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3.5 w-3.5" strokeWidth={1.7} />
-                  <span>Copy Draft</span>
+                  <Button
+                    variant={item.item_status === "sent" ? "ghost" : "secondary"}
+                    size="sm"
+                    disabled={isBusy}
+                    onClick={() =>
+                      onUpdateStatus(
+                        item.id,
+                        item.item_status === "sent" ? "unsent" : "sent",
+                        isDirty ? draftText : undefined
+                      )
+                    }
+                  >
+                    <CheckCircle2
+                      className={cn(
+                        "h-3.5 w-3.5",
+                        item.item_status === "sent" ? "text-signal-prime" : ""
+                      )}
+                      strokeWidth={1.7}
+                    />
+                    <span>{item.item_status === "sent" ? "Mark Unsent" : "Mark Sent"}</span>
+                  </Button>
+
+                  <Button
+                    variant={item.item_status === "skipped" ? "ghost" : "danger"}
+                    size="sm"
+                    disabled={isBusy}
+                    onClick={() =>
+                      onUpdateStatus(
+                        item.id,
+                        item.item_status === "skipped" ? "unsent" : "skipped"
+                      )
+                    }
+                  >
+                    <SkipForward className="h-3.5 w-3.5" strokeWidth={1.7} />
+                    <span>{item.item_status === "skipped" ? "Unskip" : "Skip"}</span>
+                  </Button>
                 </>
               )}
-            </Button>
+            </div>
 
-            <a
-              href={activeVariant.tap_link || item.tap_link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-control border border-vermilion bg-vermilion px-3.5 py-1.5 text-xs font-medium text-white transition-colors duration-150 hover:bg-vermilion-hover active:bg-vermilion-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian-canvas"
-            >
-              <span>{primaryCtaLabel}</span>
-              <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.7} />
-            </a>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {onOpenInChrome && (
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  disabled={isBusy}
+                  onClick={() => onOpenInChrome(effectiveTapLink, item.id)}
+                >
+                  <MonitorPlay className="h-3.5 w-3.5" strokeWidth={1.7} />
+                  <span>Open in Chrome</span>
+                </Button>
+              )}
+
+              <a
+                href={effectiveTapLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-control border border-vermilion bg-vermilion px-3.5 py-1.5 text-xs font-medium text-white transition-colors duration-150 hover:bg-vermilion-hover active:bg-vermilion-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian-canvas"
+              >
+                <span>{primaryCtaLabel}</span>
+                <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.7} />
+              </a>
+            </div>
           </div>
         </div>
       </div>

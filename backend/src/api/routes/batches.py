@@ -13,6 +13,7 @@ from src.domain.exceptions import BatchNotFoundError
 from src.domain.schemas import BatchDetailDTO, BatchSummaryDTO, EnrichedItemDTO, LikeTargetDTO
 from src.repositories.batches import BatchRepository
 from src.services.enrichment import enrich_items
+from src.services.live_sync import sync_batch_metrics, verify_batch_on_x_cdp
 
 router = APIRouter(prefix="/batches", tags=["batches"])
 
@@ -21,6 +22,26 @@ class BatchItemsResponse(BaseModel):
     batch_id: int
     queue: list[EnrichedItemDTO]
     spares: list[EnrichedItemDTO]
+
+
+class BatchSyncRequest(BaseModel):
+    force: bool = True
+
+
+class BatchSyncResponse(BaseModel):
+    batch_id: int
+    refreshed: int
+    cached_skipped: int
+    failed: int
+    synced_at_utc: str
+
+
+class BatchVerifyResponse(BaseModel):
+    batch_id: int
+    verified_count: int
+    verified_item_ids: list[int]
+    batch_status: str
+    verified_at_utc: str
 
 
 def _to_summary(batch: BatchORM) -> BatchSummaryDTO:
@@ -88,3 +109,25 @@ def get_batch_items(
         queue=enriched_queue,
         spares=enriched_spares,
     )
+
+
+@router.post("/{batch_id}/sync", response_model=BatchSyncResponse)
+def post_batch_sync(
+    batch_id: int,
+    payload: BatchSyncRequest | None = None,
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_app_settings),
+) -> BatchSyncResponse:
+    force = payload.force if payload is not None else True
+    result = sync_batch_metrics(db, batch_id, settings=settings, force=force)
+    return BatchSyncResponse(**result)
+
+
+@router.post("/{batch_id}/verify", response_model=BatchVerifyResponse)
+def post_batch_verify(
+    batch_id: int,
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_app_settings),
+) -> BatchVerifyResponse:
+    result = verify_batch_on_x_cdp(db, batch_id, settings=settings)
+    return BatchVerifyResponse(**result)

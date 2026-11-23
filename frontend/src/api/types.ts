@@ -180,3 +180,42 @@ export interface HealthResponse {
   used_ids_count: number;
   server_time_utc: string;
 }
+
+export interface ItemStatusUpdateResponse {
+  ok: boolean;
+  item: EnrichedItem;
+  batch_status: string;
+}
+
+export interface BatchSyncResponse {
+  batch_id: number;
+  refreshed: number;
+  cached_skipped: number;
+  failed: number;
+  synced_at_utc: string;
+}
+
+export interface BatchVerifyResponse {
+  batch_id: number;
+  verified_count: number;
+  verified_item_ids: number[];
+  batch_status: string;
+  verified_at_utc: string;
+}
+
+export interface BrowserCheckResponse {
+  attached: boolean;
+  session: string;
+  mode: string;
+  headless_mode: boolean;
+  url: string | null;
+  title: string | null;
+  error: string | null;
+}
+
+export interface BrowserExecuteResponse {
+  ok: boolean;
+  opened: string;
+  headless_mode: boolean;
+  output: string;
+}

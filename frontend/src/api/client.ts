@@ -3,7 +3,13 @@ import type {
   BatchDetail,
   BatchItemsResponse,
   BatchSummary,
+  BatchSyncResponse,
+  BatchVerifyResponse,
+  BrowserCheckResponse,
+  BrowserExecuteResponse,
   HealthResponse,
+  ItemStatus,
+  ItemStatusUpdateResponse,
 } from "./types";
 
 const API_BASE = "/api/v1";
@@ -55,4 +61,31 @@ export const apiClient = {
   getBatchItems: (batchId: number) =>
     request<BatchItemsResponse>(`/batches/${batchId}/items`),
   getSettings: () => request<AppSettings>("/settings"),
+  updateItemStatus: (itemId: number, status: ItemStatus, text?: string) =>
+    request<ItemStatusUpdateResponse>(`/items/${itemId}/status`, {
+      method: "POST",
+      body: JSON.stringify({ status, ...(text !== undefined ? { text } : {}) }),
+    }),
+  syncBatch: (batchId: number, force = true) =>
+    request<BatchSyncResponse>(`/batches/${batchId}/sync`, {
+      method: "POST",
+      body: JSON.stringify({ force }),
+    }),
+  verifyBatch: (batchId: number) =>
+    request<BatchVerifyResponse>(`/batches/${batchId}/verify`, {
+      method: "POST",
+    }),
+  checkBrowser: () =>
+    request<BrowserCheckResponse>("/browser/check", {
+      method: "POST",
+    }),
+  executeInBrowser: (tapLink: string, itemId?: number, openInNewTab = true) =>
+    request<BrowserExecuteResponse>("/browser/execute", {
+      method: "POST",
+      body: JSON.stringify({
+        tap_link: tapLink,
+        open_in_new_tab: openInNewTab,
+        ...(itemId !== undefined ? { item_id: itemId } : {}),
+      }),
+    }),
 };
