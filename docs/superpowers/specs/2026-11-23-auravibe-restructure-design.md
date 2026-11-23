@@ -41,7 +41,8 @@ AuraVibe works, but the code is scattered:
 | Storage | SQLite for everything (queues, drafts, reports, state) |
 | Agent handoff | Aura writes a draft JSON, imports via CLI; no folder watcher |
 | Frontend | Vite + React + TypeScript |
-| Parity | Phased; old dashboard remains until Phase 5 |
+| Parity | Phased; old dashboard remains until Phase 5; growth-scoring parity verified against 2026-11-23 batch before Phase 1 |
+| Inbound mentions | `thebuzter/` (currently `.gitkeep` only) moves to gitignored `data/inbox/mentions/` |
 | Architecture | Concern-based monorepo: `backend/` package + `frontend/` app + `data/` |
 | Version control | `git init` in the project folder; baseline commit first |
 
@@ -53,13 +54,13 @@ auravibe_playbook/
 ├── README.md
 ├── .gitignore  .env.example
 ├── backend/
-│   ├── pyproject.toml
+│   ├── pyproject.toml           # managed with uv (uv.lock)
 │   ├── alembic.ini
 │   ├── alembic/versions/
-│   ├── src/auravibe/
+│   ├── src/
 │   │   ├── config.py
 │   │   ├── logging.py
-│   │   ├── domain/        # schemas.py, constants.py (pure)
+│   │   ├── domain/        # schemas.py, constants.py, exceptions.py (pure)
 │   │   ├── db/            # base.py, models.py
 │   │   ├── repositories/  # all SQL
 │   │   ├── services/      # scoring, enrichment, live_sync, drafting, execution, reporting
@@ -151,28 +152,41 @@ Prefix `/api/v1`, bound to localhost by default:
 
 Errors: domain exceptions map to structured HTTP responses and readable CLI exit codes; validation lists every offending field.
 
-## Frontend
+## Frontend (`ui-taste` + `ui-ux-pro-max` Contract)
 
 ```
 src/
   app/         router, providers, shell/sidebar
   api/         client.ts (generated), queries.ts (TanStack Query)
-  components/  Button, Badge, Card, Tabs, Toggle, Toast, Modal, Progress
+  components/  Button, Badge, Card, Tabs, Toggle, Toast, Modal, Progress, Skeleton
   features/    queue/ likes/ spares/ report/ composer/ settings/
   lib/         format.ts, cn.ts, growth.ts
   styles/      Tailwind entry with locked tokens
 ```
 
-- Warm Obsidian + Signal Vermilion tokens live in `tailwind.config.ts`; no CDN in production.
-- Flowbite JS widgets are replaced by internal primitives with the same accessibility intent; AGENTS.md is amended accordingly.
-- TanStack Query owns server state; no duplicated fetch logic.
+### Visual System ("Editorial Signal Desk")
+- **Grey family (Warm Obsidian only):** Canvas `#0C0C0E`, Inset `#101013`, Surface `#131316`, Elevated `#1A1A1F`, Input `#0E0E11`, Hairline borders `#232329` / `#2B2B33` / `#3A3A45`.
+- **Single locked accent:** Signal Vermilion `#EA580C` (hover `#F97316`, pressed `#C2410C`) — reserved strictly for brand mark, active nav bar, progress fill, Autonomous toggle, and primary X action CTAs.
+- **Semantic status only:** Live/Prime `#22C55E`, Warning/`>45m` `#EAB308`, Danger/Skipped `#EF4444`. Always paired with icon or text label (never color-only).
+- **Typography:** `Inter` (UI sans) + `JetBrains Mono` (`tabular-nums` for scores, timestamps, tweet IDs, char counters).
+- **Shape lock:** Cards `10px`, Controls/Buttons/Inputs `6px`, Tags `4px`, Status dots/Switches `999px`. Zero emojis in UI chrome (consistent 1.5px–1.8px stroke inline SVG icons only).
+- **Tokens & primitives:** Warm Obsidian + Signal Vermilion tokens live in `tailwind.config.ts`; no CDN in production. Flowbite JS widgets are replaced by internal accessible primitives with the same ARIA/keyboard intent; `AGENTS.md` is amended in Phase 5.
+- **State management:** TanStack Query owns server state; no duplicated fetch logic.
+
+### Full State Cycles & Interaction (`ui-taste` + `ui-ux-pro-max`)
+- **Required states on every view:** layout-matched skeleton loaders (`>300ms`), composed empty states with clear recovery action, inline specific error banners with retry, plus distinct hover/pressed/focus/disabled/selected/expanded states.
+- **Accessibility (WCAG AA):** ≥4.5:1 normal text contrast (≥3:1 large text & UI glyphs), visible 2–4px focus rings on all interactive elements, logical tab order & Escape dismissal for modals/drawers, `aria-label` on icon-only controls, `aria-live="polite"` non-focus-stealing toasts (3–5s auto-dismiss), `role="alert"` for inline errors.
+- **Touch & responsive:** persistent `248px` sidebar on desktop (`≥1024px`), collapsible drawer on mobile (`375px`) with zero horizontal scroll and ≥44×44px interactive touch targets.
+- **Motion discipline:** 150–300ms ease-out micro-interactions on `transform`/`opacity` only; no routine page-load choreography; full `prefers-reduced-motion` compliance.
+- **Mechanical anti-slop pre-flight (before Phase 1–4 sign-off):** distinct accent hues = `1`, all radii from the locked scale, chrome emojis = `0`, unmotivated gradients = `0`, one consistent label per action intent.
+- **Visual verification gate:** compare rendered `/app` against the incumbent `dashboard/index.html` baseline at desktop (`1440×900`) and mobile (`375×812`) across Queue, Spares, Likes, Report, Composer, and Settings before removing legacy files in Phase 5.
 
 ## Testing and quality gates
 
-- Unit: growth/quality scoring (fixtures from the 2026-11-23 batch), snowflake, metric parsing, intent encoding, draft validation, send-gap risk.
+- Unit: growth/quality scoring (golden fixtures from the 2026-11-23 batch), snowflake, metric parsing, intent encoding, draft validation, send-gap risk.
 - Integration: import → DB → API round trip, status transitions, settings, legacy import.
 - Contract: OpenAPI snapshot check so generated TS types cannot drift.
-- Frontend: Vitest + Testing Library; one Playwright smoke test on the queue route.
+- Frontend: Vitest + Testing Library (including loading/empty/error states and a11y attributes); Playwright smoke + desktop/mobile visual verification on `/app`.
 - Gates: `ruff`, `mypy` on `domain`/`services`, `pytest`, `tsc --noEmit`, `eslint`, `vitest`.
 
 ## Rollout phases

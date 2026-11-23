@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AuraVibe batch draft",
+  "type": "object",
+  "required": ["run", "date", "window", "account", "user_id", "status", "queue"],
+  "properties": {
+    "run": {"type": "string"},
+    "date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "slot": {"type": "string"},
+    "window": {"type": "string", "description": "Send window in Africa/Lagos, e.g. 10:40-11:20 Africa/Lagos"},
+    "account": {"type": "string", "const": "surdma"},
+    "user_id": {"type": "string", "const": "4143323021"},
+    "status": {"type": "string", "description": "Always start as unsent. Never claim posted unless verified."},
+    "note": {"type": "string"},
+    "goal": {"type": "string"},
+    "queue": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["n", "type", "send_at", "text", "tap_link"],
+        "properties": {
+          "n": {"type": "integer"},
+          "section": {"type": "string"},
+          "type": {"enum": ["reply", "quote", "original", "repost"]},
+          "send_at": {"type": "string", "description": "Africa/Lagos clock time, e.g. 10:40"},
+          "handle": {"type": "string"},
+          "followers": {"type": ["integer", "null"]},
+          "tweet_id": {"type": ["string", "null"]},
+          "thread_url": {"type": ["string", "null"]},
+          "posted_at_lagos": {"type": ["string", "null"]},
+          "posted_at_utc": {"type": ["string", "null"]},
+          "age_when_found_min": {"type": ["integer", "null"]},
+          "age_note": {"type": ["string", "null"]},
+          "flag_over_45": {"type": "boolean"},
+          "context": {"type": "string"},
+          "text": {"type": "string"},
+          "tap_link": {"type": "string"}
+        }
+      }
+    },
+    "spare_replies_and_quotes": {"type": "array"},
+    "likes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["handle", "tweet_id", "tap_link"],
+        "properties": {
+          "handle": {"type": "string"},
+          "tweet_id": {"type": "string"},
+          "why": {"type": "string"},
+          "tap_link": {"type": "string"}
+        }
+      }
+    },
+    "reposts": {"type": "array"}
+  }
+}
