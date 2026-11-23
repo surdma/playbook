@@ -2,6 +2,7 @@ import type {
   AppSettings,
   BatchDetail,
   BatchItemsResponse,
+  BatchReportResponse,
   BatchSummary,
   BatchSyncResponse,
   BatchVerifyResponse,
@@ -10,6 +11,8 @@ import type {
   HealthResponse,
   ItemStatus,
   ItemStatusUpdateResponse,
+  LikeStatus,
+  LikeStatusUpdateResponse,
 } from "./types";
 
 const API_BASE = "/api/v1";
@@ -88,4 +91,11 @@ export const apiClient = {
         ...(itemId !== undefined ? { item_id: itemId } : {}),
       }),
     }),
+  updateLikeStatus: (likeId: number, status: LikeStatus) =>
+    request<LikeStatusUpdateResponse>(`/likes/${likeId}/status`, {
+      method: "POST",
+      body: JSON.stringify({ status }),
+    }),
+  getBatchReport: (batchId: number) =>
+    request<BatchReportResponse>(`/batches/${batchId}/report`),
 };

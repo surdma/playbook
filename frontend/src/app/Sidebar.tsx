@@ -27,9 +27,9 @@ interface NavItemDef {
 
 const NAV_ITEMS: NavItemDef[] = [
   { id: "queue", label: "Queue", icon: ListChecks },
-  { id: "spares", label: "Spares", icon: Layers, phaseNote: "Phase 3" },
-  { id: "likes", label: "Likes", icon: Heart, phaseNote: "Phase 3" },
-  { id: "report", label: "Report", icon: FileText, phaseNote: "Phase 3" },
+  { id: "spares", label: "Spares", icon: Layers },
+  { id: "likes", label: "Likes", icon: Heart },
+  { id: "report", label: "Report", icon: FileText },
   { id: "composer", label: "Composer", icon: PenSquare, phaseNote: "Phase 4" },
   { id: "settings", label: "Settings", icon: Settings, phaseNote: "Phase 4" },
 ];

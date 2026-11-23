@@ -14,8 +14,9 @@ from src.domain.exceptions import (
     BrowserUnavailableError,
     InvalidActionError,
     ItemNotFoundError,
+    LikeTargetNotFoundError,
 )
-from src.domain.schemas import EnrichedItemDTO, ItemStatus
+from src.domain.schemas import EnrichedItemDTO, ItemStatus, LikeStatus, LikeTargetDTO
 from src.repositories.batches import BatchRepository
 from src.repositories.events import EventRepository
 from src.repositories.items import ItemRepository
@@ -167,3 +168,26 @@ def open_intent_in_chrome(
         "headless_mode": bool(app_cfg.get("headless_mode", True)),
         "output": out,
     }
+
+
+def update_like_status(
+    session: Session,
+    like_id: int,
+    *,
+    status: LikeStatus,
+) -> LikeTargetDTO:
+    """Update a like target's status (`unsent` | `done`) and log an audit event."""
+    like = ItemRepository(session).get_like(like_id)
+    if like is None:
+        raise LikeTargetNotFoundError(f"Like target #{like_id} not found")
+    prev_status = like.status
+    like.status = status
+    EventRepository(session).record(
+        action="like_status_updated",
+        batch_id=like.batch_id,
+        from_status=prev_status,
+        to_status=status,
+        detail=f"like_id={like.id} tweet_id={like.tweet_id}",
+    )
+    session.commit()
+    return LikeTargetDTO.model_validate(like)

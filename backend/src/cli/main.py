@@ -150,6 +150,28 @@ def batch_show(batch_id: int = typer.Argument(..., help="Batch ID")) -> None:
             typer.echo(f"#{item.n:<2} [{item.item_status:<7}] @{item.author_handle:<18} growth={g_str}")
 
 
+@batch_app.command("export")
+def batch_export(
+    batch_id: int = typer.Argument(..., help="Batch ID"),
+    out: Path | None = typer.Option(None, "--out", help="Write markdown report to file"),
+) -> None:
+    """Export a batch's Markdown report (stored or synthesized from SQLite)."""
+    from src.services.reporting import get_or_generate_batch_report
+
+    session_factory, cfg = _session_factory()
+    try:
+        with session_factory() as session:
+            md, _generated = get_or_generate_batch_report(session, batch_id, settings=cfg)
+        if out is not None:
+            out.write_text(md, encoding="utf-8")
+            typer.echo(f"Wrote report for batch #{batch_id} to {out}")
+        else:
+            typer.echo(md)
+    except AuraVibeError as exc:
+        typer.secho(str(exc), fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=1) from exc
+
+
 @app.command("serve")
 def serve(
     host: str | None = typer.Option(None, "--host", help="Bind host (default from config)"),

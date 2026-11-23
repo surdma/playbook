@@ -1,12 +1,13 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiClient } from "./client";
-import type { ItemStatus } from "./types";
+import type { ItemStatus, LikeStatus } from "./types";
 
 export const queryKeys = {
   health: ["health"] as const,
   batches: ["batches"] as const,
   batch: (id: number) => ["batches", id] as const,
   batchItems: (id: number) => ["batches", id, "items"] as const,
+  batchReport: (id: number) => ["batches", id, "report"] as const,
   settings: ["settings"] as const,
 };
 
@@ -112,5 +113,27 @@ export function useExecuteInBrowser() {
       tapLink: string;
       itemId?: number;
     }) => apiClient.executeInBrowser(tapLink, itemId, true),
+  });
+}
+
+export function useBatchReport(batchId: number | null) {
+  return useQuery({
+    queryKey: batchId ? queryKeys.batchReport(batchId) : ["batches", "none", "report"],
+    queryFn: () => apiClient.getBatchReport(batchId!),
+    enabled: batchId !== null,
+  });
+}
+
+export function useUpdateLikeStatus(batchId: number | null) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ likeId, status }: { likeId: number; status: LikeStatus }) =>
+      apiClient.updateLikeStatus(likeId, status),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: queryKeys.batches });
+      if (batchId !== null) {
+        qc.invalidateQueries({ queryKey: queryKeys.batch(batchId) });
+      }
+    },
   });
 }

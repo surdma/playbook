@@ -14,6 +14,7 @@ from src.domain.schemas import BatchDetailDTO, BatchSummaryDTO, EnrichedItemDTO,
 from src.repositories.batches import BatchRepository
 from src.services.enrichment import enrich_items
 from src.services.live_sync import sync_batch_metrics, verify_batch_on_x_cdp
+from src.services.reporting import get_or_generate_batch_report
 
 router = APIRouter(prefix="/batches", tags=["batches"])
 
@@ -42,6 +43,12 @@ class BatchVerifyResponse(BaseModel):
     verified_item_ids: list[int]
     batch_status: str
     verified_at_utc: str
+
+
+class BatchReportResponse(BaseModel):
+    batch_id: int
+    report_md: str
+    generated: bool
 
 
 def _to_summary(batch: BatchORM) -> BatchSummaryDTO:
@@ -131,3 +138,13 @@ def post_batch_verify(
 ) -> BatchVerifyResponse:
     result = verify_batch_on_x_cdp(db, batch_id, settings=settings)
     return BatchVerifyResponse(**result)
+
+
+@router.get("/{batch_id}/report", response_model=BatchReportResponse)
+def get_batch_report(
+    batch_id: int,
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_app_settings),
+) -> BatchReportResponse:
+    report_md, generated = get_or_generate_batch_report(db, batch_id, settings=settings)
+    return BatchReportResponse(batch_id=batch_id, report_md=report_md, generated=generated)

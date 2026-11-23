@@ -1,22 +1,28 @@
 import { BadgeCheck, Menu, RefreshCw } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import {
+  useBatchDetail,
   useBatches,
   useBatchItems,
+  useBatchReport,
   useCheckBrowser,
   useExecuteInBrowser,
   useHealth,
   useSettings,
   useSyncBatch,
   useUpdateItemStatus,
+  useUpdateLikeStatus,
   useVerifyBatch,
 } from "../api/queries";
-import type { ItemStatus } from "../api/types";
+import type { ItemStatus, LikeStatus } from "../api/types";
 import { Badge } from "../components/Badge";
 import { Button } from "../components/Button";
 import { Card } from "../components/Card";
 import { ToastStack, type ToastMessage } from "../components/Toast";
+import { LikesView } from "../features/likes/LikesView";
 import { QueueView } from "../features/queue/QueueView";
+import { ReportView } from "../features/report/ReportView";
+import { SparesView } from "../features/spares/SparesView";
 import { cn } from "../lib/cn";
 import { Sidebar, type NavSection } from "./Sidebar";
 
@@ -26,6 +32,7 @@ export function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const [busyItemId, setBusyItemId] = useState<number | null>(null);
+  const [busyLikeId, setBusyLikeId] = useState<number | null>(null);
 
   const health = useHealth();
   const batchesQuery = useBatches();
@@ -33,9 +40,12 @@ export function App() {
 
   const batches = batchesQuery.data ?? [];
   const effectiveBatchId = selectedBatchId ?? batches[0]?.id ?? null;
+  const batchDetailQuery = useBatchDetail(effectiveBatchId);
   const itemsQuery = useBatchItems(effectiveBatchId);
+  const reportQuery = useBatchReport(activeNav === "report" ? effectiveBatchId : null);
 
   const updateStatusMutation = useUpdateItemStatus(effectiveBatchId);
+  const updateLikeMutation = useUpdateLikeStatus(effectiveBatchId);
   const syncMutation = useSyncBatch(effectiveBatchId);
   const verifyMutation = useVerifyBatch(effectiveBatchId);
   const browserCheckMutation = useCheckBrowser();
@@ -53,11 +63,11 @@ export function App() {
     (text: string) => {
       if (navigator.clipboard?.writeText) {
         navigator.clipboard.writeText(text).then(
-          () => pushToast("success", "Draft copied to clipboard"),
+          () => pushToast("success", "Copied to clipboard"),
           () => pushToast("error", "Clipboard write blocked")
         );
       } else {
-        pushToast("success", "Draft selected");
+        pushToast("success", "Copied");
       }
     },
     [pushToast]
@@ -83,9 +93,24 @@ export function App() {
     [updateStatusMutation, pushToast]
   );
 
+  const handleUpdateLike = useCallback(
+    (likeId: number, status: LikeStatus) => {
+      setBusyLikeId(likeId);
+      updateLikeMutation.mutate(
+        { likeId, status },
+        {
+          onSuccess: () => pushToast("success", `Like target marked ${status}`),
+          onError: (err) => pushToast("error", err.message),
+          onSettled: () => setBusyLikeId(null),
+        }
+      );
+    },
+    [updateLikeMutation, pushToast]
+  );
+
   const handleOpenInChrome = useCallback(
-    (tapLink: string, itemId: number) => {
-      setBusyItemId(itemId);
+    (tapLink: string, itemId?: number) => {
+      if (itemId !== undefined) setBusyItemId(itemId);
       browserExecMutation.mutate(
         { tapLink, itemId },
         {
@@ -216,7 +241,7 @@ export function App() {
         </header>
 
         <main className="mx-auto w-full max-w-6xl flex-1 p-4 lg:p-6">
-          {activeNav === "queue" ? (
+          {activeNav === "queue" && (
             <QueueView
               items={itemsQuery.data?.queue ?? []}
               isLoading={batchesQuery.isLoading || (effectiveBatchId !== null && itemsQuery.isLoading)}
@@ -231,13 +256,45 @@ export function App() {
               busyItemId={busyItemId}
               hasBatch={effectiveBatchId !== null}
             />
-          ) : (
+          )}
+
+          {activeNav === "spares" && (
+            <SparesView
+              items={itemsQuery.data?.spares ?? []}
+              isLoading={batchesQuery.isLoading || (effectiveBatchId !== null && itemsQuery.isLoading)}
+              onCopy={handleCopy}
+              onUpdateStatus={handleUpdateStatus}
+              onOpenInChrome={handleOpenInChrome}
+              busyItemId={busyItemId}
+            />
+          )}
+
+          {activeNav === "likes" && (
+            <LikesView
+              likes={batchDetailQuery.data?.likes ?? []}
+              isLoading={batchesQuery.isLoading || (effectiveBatchId !== null && batchDetailQuery.isLoading)}
+              onUpdateLike={handleUpdateLike}
+              onOpenInChrome={(link) => handleOpenInChrome(link)}
+              busyLikeId={busyLikeId}
+            />
+          )}
+
+          {activeNav === "report" && (
+            <ReportView
+              reportMd={reportQuery.data?.report_md ?? batchDetailQuery.data?.report_md}
+              generated={reportQuery.data?.generated}
+              isLoading={reportQuery.isLoading}
+              onCopy={handleCopy}
+            />
+          )}
+
+          {(activeNav === "composer" || activeNav === "settings") && (
             <Card className="p-6">
               <h2 className="text-sm font-semibold text-zinc-100 capitalize">
-                {activeNav} view scheduled in next phase
+                {activeNav} view lands in Phase 4
               </h2>
               <p className="mt-1 text-xs text-zinc-400">
-                Spares, Likes, and Report land in Phase 3; Composer and Settings in Phase 4.
+                Phase 4 ships the ad-hoc Intent Composer and live Settings / Autonomous controls.
               </p>
             </Card>
           )}

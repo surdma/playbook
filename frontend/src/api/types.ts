@@ -219,3 +219,14 @@ export interface BrowserExecuteResponse {
   headless_mode: boolean;
   output: string;
 }
+
+export interface LikeStatusUpdateResponse {
+  ok: boolean;
+  like: LikeTarget;
+}
+
+export interface BatchReportResponse {
+  batch_id: number;
+  report_md: string;
+  generated: boolean;
+}
