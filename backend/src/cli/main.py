@@ -232,6 +232,34 @@ def execute_cmd(
         raise typer.Exit(code=1) from exc
 
 
+@app.command("collect")
+def collect_cmd(
+    source: str = typer.Option("cdp", "--source", help="Collector source: cdp | api | playwright"),
+    out: Path = typer.Option(Path("candidates.json"), "--out", help="Output JSON path"),
+) -> None:
+    """Scout fresh candidate tweets from CDP, X API v2, or Playwright."""
+    from src.collectors.api import collect_api_candidates
+    from src.collectors.cdp import collect_cdp_candidates
+    from src.collectors.playwright import collect_playwright_candidates
+
+    cfg = get_settings()
+    try:
+        if source == "cdp":
+            data = collect_cdp_candidates(settings=cfg)
+        elif source == "api":
+            data = collect_api_candidates()
+        elif source == "playwright":
+            data = collect_playwright_candidates()
+        else:
+            typer.secho(f"Unknown source: {source} (use cdp, api, or playwright)", fg=typer.colors.RED, err=True)
+            raise typer.Exit(code=2)
+        out.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        typer.echo(f"Collected {len(data.get('candidates', []))} candidates via {source} -> {out}")
+    except AuraVibeError as exc:
+        typer.secho(str(exc), fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=1) from exc
+
+
 @app.command("score")
 def score_candidates(
     candidates: Path = typer.Argument(..., exists=True, readable=True),

@@ -9,10 +9,13 @@ import type {
   BrowserCheckResponse,
   BrowserExecuteResponse,
   HealthResponse,
+  IntentBuildPayload,
+  IntentBuildResponse,
   ItemStatus,
   ItemStatusUpdateResponse,
   LikeStatus,
   LikeStatusUpdateResponse,
+  SettingsPatchPayload,
 } from "./types";
 
 const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
@@ -99,4 +102,14 @@ export const apiClient = {
     }),
   getBatchReport: (batchId: number) =>
     request<BatchReportResponse>(`/batches/${batchId}/report`),
+  updateSettings: (patch: SettingsPatchPayload) =>
+    request<AppSettings>("/settings", {
+      method: "PUT",
+      body: JSON.stringify(patch),
+    }),
+  buildIntent: (payload: IntentBuildPayload) =>
+    request<IntentBuildResponse>("/intent/build", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
 };

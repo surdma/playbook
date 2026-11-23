@@ -1,6 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiClient } from "./client";
-import type { ItemStatus, LikeStatus } from "./types";
+import type {
+  IntentBuildPayload,
+  ItemStatus,
+  LikeStatus,
+  SettingsPatchPayload,
+} from "./types";
 
 export const queryKeys = {
   health: ["health"] as const,
@@ -135,5 +140,21 @@ export function useUpdateLikeStatus(batchId: number | null) {
         qc.invalidateQueries({ queryKey: queryKeys.batch(batchId) });
       }
     },
+  });
+}
+
+export function useUpdateSettings() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (patch: SettingsPatchPayload) => apiClient.updateSettings(patch),
+    onSuccess: (updated) => {
+      qc.setQueryData(queryKeys.settings, updated);
+    },
+  });
+}
+
+export function useBuildIntent() {
+  return useMutation({
+    mutationFn: (payload: IntentBuildPayload) => apiClient.buildIntent(payload),
   });
 }

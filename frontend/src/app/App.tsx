@@ -5,6 +5,7 @@ import {
   useBatches,
   useBatchItems,
   useBatchReport,
+  useBuildIntent,
   useCheckBrowser,
   useExecuteInBrowser,
   useHealth,
@@ -12,16 +13,23 @@ import {
   useSyncBatch,
   useUpdateItemStatus,
   useUpdateLikeStatus,
+  useUpdateSettings,
   useVerifyBatch,
 } from "../api/queries";
-import type { ItemStatus, LikeStatus } from "../api/types";
+import type {
+  IntentBuildPayload,
+  ItemStatus,
+  LikeStatus,
+  SettingsPatchPayload,
+} from "../api/types";
 import { Badge } from "../components/Badge";
 import { Button } from "../components/Button";
-import { Card } from "../components/Card";
 import { ToastStack, type ToastMessage } from "../components/Toast";
+import { ComposerView } from "../features/composer/ComposerView";
 import { LikesView } from "../features/likes/LikesView";
 import { QueueView } from "../features/queue/QueueView";
 import { ReportView } from "../features/report/ReportView";
+import { SettingsView } from "../features/settings/SettingsView";
 import { SparesView } from "../features/spares/SparesView";
 import { cn } from "../lib/cn";
 import { Sidebar, type NavSection } from "./Sidebar";
@@ -46,6 +54,8 @@ export function App() {
 
   const updateStatusMutation = useUpdateItemStatus(effectiveBatchId);
   const updateLikeMutation = useUpdateLikeStatus(effectiveBatchId);
+  const updateSettingsMutation = useUpdateSettings();
+  const buildIntentMutation = useBuildIntent();
   const syncMutation = useSyncBatch(effectiveBatchId);
   const verifyMutation = useVerifyBatch(effectiveBatchId);
   const browserCheckMutation = useCheckBrowser();
@@ -106,6 +116,29 @@ export function App() {
       );
     },
     [updateLikeMutation, pushToast]
+  );
+
+  const handleUpdateSettings = useCallback(
+    (patch: SettingsPatchPayload) => {
+      updateSettingsMutation.mutate(patch, {
+        onSuccess: () => pushToast("success", "Settings saved"),
+        onError: (err) => pushToast("error", err.message),
+      });
+    },
+    [updateSettingsMutation, pushToast]
+  );
+
+  const handleBuildIntent = useCallback(
+    (payload: IntentBuildPayload, onDone: (tapLink: string) => void) => {
+      buildIntentMutation.mutate(payload, {
+        onSuccess: (res) => {
+          onDone(res.tap_link);
+          pushToast("success", "Intent link generated");
+        },
+        onError: (err) => pushToast("error", err.message),
+      });
+    },
+    [buildIntentMutation, pushToast]
   );
 
   const handleOpenInChrome = useCallback(
@@ -288,15 +321,22 @@ export function App() {
             />
           )}
 
-          {(activeNav === "composer" || activeNav === "settings") && (
-            <Card className="p-6">
-              <h2 className="text-sm font-semibold text-zinc-100 capitalize">
-                {activeNav} view lands in Phase 4
-              </h2>
-              <p className="mt-1 text-xs text-zinc-400">
-                Phase 4 ships the ad-hoc Intent Composer and live Settings / Autonomous controls.
-              </p>
-            </Card>
+          {activeNav === "composer" && (
+            <ComposerView
+              onBuildIntent={handleBuildIntent}
+              onCopy={handleCopy}
+              onOpenInChrome={(link) => handleOpenInChrome(link)}
+              isBuilding={buildIntentMutation.isPending}
+            />
+          )}
+
+          {activeNav === "settings" && (
+            <SettingsView
+              settings={settingsQuery.data}
+              isLoading={settingsQuery.isLoading}
+              isSaving={updateSettingsMutation.isPending}
+              onUpdate={handleUpdateSettings}
+            />
           )}
         </main>
       </div>

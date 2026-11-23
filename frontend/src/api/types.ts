@@ -230,3 +230,25 @@ export interface BatchReportResponse {
   report_md: string;
   generated: boolean;
 }
+
+export type ComposerIntentType = "reply" | "quote" | "original" | "like" | "repost";
+
+export interface IntentBuildPayload {
+  type: ComposerIntentType;
+  text?: string;
+  tweet_id?: string | null;
+  thread_url?: string | null;
+}
+
+export interface IntentBuildResponse {
+  ok: boolean;
+  tap_link: string;
+}
+
+export interface SettingsPatchPayload {
+  mode?: string;
+  niche_lock?: boolean;
+  headless_mode?: boolean;
+  autonomous_mode?: boolean;
+  autonomous_controls?: Partial<AppSettings["autonomous_controls"]>;
+}

@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from src.api.errors import register_exception_handlers
-from src.api.routes import batches, browser, health, items, likes
+from src.api.routes import batches, browser, health, intent, items, likes
 from src.api.routes import settings as settings_routes
 from src.config import REPO_ROOT, Settings, get_settings
 from src.db.base import create_db_engine, create_session_factory, init_db
@@ -55,6 +55,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.include_router(batches.router, prefix=api_prefix)
     app.include_router(items.router, prefix=api_prefix)
     app.include_router(likes.router, prefix=api_prefix)
+    app.include_router(intent.router, prefix=api_prefix)
     app.include_router(browser.router, prefix=api_prefix)
     app.include_router(settings_routes.router, prefix=api_prefix)
 

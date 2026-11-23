@@ -30,8 +30,8 @@ const NAV_ITEMS: NavItemDef[] = [
   { id: "spares", label: "Spares", icon: Layers },
   { id: "likes", label: "Likes", icon: Heart },
   { id: "report", label: "Report", icon: FileText },
-  { id: "composer", label: "Composer", icon: PenSquare, phaseNote: "Phase 4" },
-  { id: "settings", label: "Settings", icon: Settings, phaseNote: "Phase 4" },
+  { id: "composer", label: "Composer", icon: PenSquare },
+  { id: "settings", label: "Settings", icon: Settings },
 ];
 
 export interface SidebarProps {
