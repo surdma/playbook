@@ -34,6 +34,14 @@ class Settings(BaseSettings):
     account: str = Field(default="surdma")
     user_id: str = Field(default="4143323021")
     log_level: str = Field(default="INFO")
+    cors_origins: str = Field(
+        default=(
+            "http://127.0.0.1:4173,http://localhost:4173,"
+            "http://127.0.0.1:5173,http://localhost:5173,"
+            "http://127.0.0.1:8000,http://localhost:8000,"
+            "http://127.0.0.1:8765,http://localhost:8765"
+        )
+    )
 
     # Legacy root paths (used only by `db import-legacy` before Phase 5 removal)
     legacy_root: Path = Field(default=REPO_ROOT)

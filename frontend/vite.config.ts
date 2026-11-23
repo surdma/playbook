@@ -3,21 +3,27 @@ import { defineConfig } from "vitest/config";
 
 const API_TARGET = process.env.VITE_API_TARGET ?? "http://127.0.0.1:8766";
 
+const proxyConfig = {
+  "/api": {
+    target: API_TARGET,
+    changeOrigin: true,
+  },
+  "/openapi.json": {
+    target: API_TARGET,
+    changeOrigin: true,
+  },
+};
+
 export default defineConfig({
   base: "/app/",
   plugins: [react()],
   server: {
     port: 5173,
-    proxy: {
-      "/api": {
-        target: API_TARGET,
-        changeOrigin: true,
-      },
-      "/openapi.json": {
-        target: API_TARGET,
-        changeOrigin: true,
-      },
-    },
+    proxy: proxyConfig,
+  },
+  preview: {
+    port: 4173,
+    proxy: proxyConfig,
   },
   test: {
     environment: "jsdom",
