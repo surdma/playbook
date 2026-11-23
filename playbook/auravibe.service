@@ -1,0 +1,15 @@
+# systemd oneshot service. Pair with auravibe.timer.
+# Does not post. Instantiates a draft run only.
+[Unit]
+Description=AuraVibe draft run (read-only collection + draft package)
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=auravibe
+WorkingDirectory=/home/USER/auravibe
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=-/home/USER/auravibe/.env
+# .env may contain X_BEARER_TOKEN. Mode 600. Never commit it.
+ExecStart=/home/USER/auravibe/playbook/run_batch.sh midday
+Nice=10

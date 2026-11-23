@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraVibe — @surdma Triage Workbench</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+          },
+          colors: {
+            canvas: '#09090b',
+            rail: '#0d0d10',
+            surface: '#111114',
+            elevated: '#18181c',
+            hover: '#202026',
+            line: '#24242a',
+            lineStrong: '#34343e',
+            accent: {
+              DEFAULT: '#ea580c',
+              hover: '#f97316',
+              pressed: '#c2410c',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    @layer base {
+      html, body {
+        @apply bg-canvas text-zinc-100 antialiased selection:bg-accent/25 selection:text-zinc-50;
+      }
+      ::-webkit-scrollbar { width: 6px; height: 6px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: #27272f; border-radius: 3px; }
+      ::-webkit-scrollbar-thumb:hover { background: #3a3a46; }
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .prose-md h1 { @apply text-xl font-semibold text-zinc-100 tracking-tight mb-3 mt-0; }
+    .prose-md h2 { @apply text-base font-semibold text-zinc-100 tracking-tight mt-6 mb-2.5 pb-1.5 border-b border-line; }
+    .prose-md h3 { @apply text-sm font-semibold text-zinc-200 mt-4 mb-1.5; }
+    .prose-md p { @apply text-sm text-zinc-300 leading-relaxed my-2; }
+    .prose-md ul { @apply list-disc pl-5 my-2 space-y-1 text-sm text-zinc-300; }
+    .prose-md strong { @apply text-zinc-100 font-semibold; }
+    .prose-md a { @apply text-orange-400 hover:underline; }
+    .prose-md code { @apply font-mono text-xs bg-canvas border border-line px-1.5 py-0.5 rounded text-zinc-200; }
+    .prose-md blockquote { @apply border-l-2 border-accent pl-3.5 my-3 text-sm text-zinc-400; }
+    .prose-md hr { @apply border-t border-line my-5; }
+    .prose-md table { @apply w-full text-left border-collapse my-3 text-xs; }
+    .prose-md th { @apply text-[11px] uppercase tracking-wider text-zinc-500 font-semibold py-2 px-2.5 border-b border-line; }
+    .prose-md td { @apply py-2 px-2.5 border-b border-line/60 text-zinc-300; }
+  </style>
+</head>
+<body class="h-dvh overflow-hidden flex flex-col font-sans text-sm">
+
+  <!-- Compact Top Command Bar (54px) -->
+  <header class="h-[54px] shrink-0 bg-surface border-b border-line px-3.5 lg:px-4 flex items-center justify-between gap-3 z-30">
+    <!-- Left: Brand + Batch + Nav Tabs -->
+    <div class="flex items-center gap-3 min-w-0">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <div class="w-8 h-8 rounded-md bg-elevated border border-lineStrong flex items-center justify-center">
+          <svg class="w-4 h-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 9V5a1 1 0 0 1 1-1h4"/><path d="M15 4h4a1 1 0 0 1 1 1v4"/>
+            <path d="M20 15v4a1 1 0 0 1-1 1h-4"/><path d="M9 20H5a1 1 0 0 1-1-1v-4"/>
+            <rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="leading-tight hidden sm:block">
+          <div class="text-sm font-semibold tracking-tight text-zinc-100">AuraVibe</div>
+          <div class="text-[11px] font-mono text-zinc-500">@surdma</div>
+        </div>
+      </div>
+
+      <!-- Batch Selector -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div class="relative">
+          <select id="batchSelect" aria-label="Select AuraVibe batch" onchange="loadSelectedQueue()"
+            class="h-8 appearance-none bg-canvas border border-line hover:border-lineStrong rounded-md pl-2.5 pr-7 text-xs font-medium text-zinc-200 focus:outline-none focus:border-accent/70 cursor-pointer max-w-[185px] truncate">
+          </select>
+          <svg class="w-3.5 h-3.5 text-zinc-500 pointer-events-none absolute right-2 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <button id="refreshBtn" type="button" onclick="loadState(true)" title="Refresh batches" aria-label="Refresh batches"
+          class="w-8 h-8 rounded-md bg-canvas border border-line hover:border-lineStrong hover:bg-elevated text-zinc-400 hover:text-zinc-100 inline-flex items-center justify-center transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
+      </div>
+
+      <div class="h-5 w-px bg-line hidden md:block"></div>
+
+      <!-- Primary Navigation Tabs -->
+      <nav class="flex items-center gap-1 overflow-x-auto" role="tablist" aria-label="Workspace views">
+        <button id="navQueue" role="tab" aria-selected="true" onclick="switchView('queue')"
+          class="nav-tab relative h-[54px] px-2.5 inline-flex items-center gap-1.5 text-[13px] font-medium text-zinc-100 transition cursor-pointer whitespace-nowrap">
+          <span>Queue</span>
+          <span id="countQueue" class="font-mono text-[11px] tabular-nums px-1.5 py-0.5 rounded bg-elevated border border-line text-zinc-300">0</span>
+          <span class="nav-indicator absolute bottom-0 left-2 right-2 h-[2px] bg-accent rounded-t"></span>
+        </button>
+
+        <button id="navLikes" role="tab" aria-selected="false" onclick="switchView('likes')"
+          class="nav-tab relative h-[54px] px-2.5 inline-flex items-center gap-1.5 text-[13px] font-medium text-zinc-400 hover:text-zinc-200 transition cursor-pointer whitespace-nowrap">
+          <span>Likes</span>
+          <span id="countLikes" class="font-mono text-[11px] tabular-nums px-1.5 py-0.5 rounded bg-canvas border border-line text-zinc-400">0</span>
+          <span class="nav-indicator hidden absolute bottom-0 left-2 right-2 h-[2px] bg-accent rounded-t"></span>
+        </button>
+
+        <button id="navSpares" role="tab" aria-selected="false" onclick="switchView('spares')"
+          class="nav-tab relative h-[54px] px-2.5 inline-flex items-center gap-1.5 text-[13px] font-medium text-zinc-400 hover:text-zinc-200 transition cursor-pointer whitespace-nowrap">
+          <span>Spares</span>
+          <span id="countSpares" class="font-mono text-[11px] tabular-nums px-1.5 py-0.5 rounded bg-canvas border border-line text-zinc-400">0</span>
+          <span class="nav-indicator hidden absolute bottom-0 left-2 right-2 h-[2px] bg-accent rounded-t"></span>
+        </button>
+
+        <button id="navReport" role="tab" aria-selected="false" onclick="switchView('report')"
+          class="nav-tab relative h-[54px] px-2.5 inline-flex items-center gap-1.5 text-[13px] font-medium text-zinc-400 hover:text-zinc-200 transition cursor-pointer whitespace-nowrap">
+          <span>Report</span>
+          <span class="nav-indicator hidden absolute bottom-0 left-2 right-2 h-[2px] bg-accent rounded-t"></span>
+        </button>
+
+        <button id="navComposer" role="tab" aria-selected="false" onclick="switchView('composer')"
+          class="nav-tab relative h-[54px] px-2.5 inline-flex items-center gap-1.5 text-[13px] font-medium text-zinc-400 hover:text-zinc-200 transition cursor-pointer whitespace-nowrap">
+          <span>Composer</span>
+          <span class="nav-indicator hidden absolute bottom-0 left-2 right-2 h-[2px] bg-accent rounded-t"></span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Right: Progress + Live CDP + Runtime Popover -->
+    <div class="flex items-center gap-2.5 shrink-0">
+      <!-- Batch Progress -->
+      <div class="hidden xl:flex flex-col items-end gap-1 w-28">
+        <div id="topProgressLabel" class="font-mono text-[11px] tabular-nums text-zinc-400 leading-none">0 / 0 sent</div>
+        <div class="w-full h-1 rounded-full bg-zinc-800 overflow-hidden">
+          <div id="topProgressFill" class="h-full bg-accent rounded-full transition-all duration-200" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- CDP Status Pill -->
+      <button type="button" id="cdpStatusBtn" onclick="checkBrowser()" title="Click to verify Chrome DevTools CDP attachment"
+        class="hidden md:inline-flex items-center gap-2 h-8 px-2.5 rounded-md bg-canvas border border-line hover:border-lineStrong text-xs text-zinc-300 transition cursor-pointer max-w-[205px]">
+        <span id="cdpDot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+        <span id="cdpLabel" class="truncate">Checking CDP…</span>
+      </button>
+
+      <!-- Runtime Popover Trigger -->
+      <div class="relative">
+        <button type="button" id="runtimeBtn" onclick="toggleRuntimePopover()" aria-expanded="false" aria-controls="runtimePopover"
+          class="h-8 px-2.5 rounded-md bg-elevated border border-lineStrong hover:bg-hover text-xs font-medium text-zinc-200 inline-flex items-center gap-1.5 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Runtime</span>
+          <span id="runtimeAutoDot" class="hidden w-1.5 h-1.5 rounded-full bg-accent"></span>
+        </button>
+
+        <!-- Runtime Settings Popover -->
+        <div id="runtimePopover" class="hidden absolute right-0 mt-2 w-80 rounded-lg bg-surface border border-lineStrong shadow-2xl shadow-black/70 p-4 z-50 space-y-3.5">
+          <div class="flex items-center justify-between border-b border-line pb-2.5">
+            <div>
+              <div class="text-xs font-semibold text-zinc-100">Runtime Controls</div>
+              <div id="runtimeMetaText" class="text-[11px] font-mono text-zinc-500 mt-0.5">0 used IDs · auravibe_config.json</div>
+            </div>
+            <button type="button" onclick="checkBrowser()" class="text-[11px] font-medium text-zinc-400 hover:text-zinc-100 px-2 py-1 rounded bg-canvas border border-line cursor-pointer">Verify CDP</button>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Autonomous Mode -->
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <label for="toggleAuto" class="text-xs font-medium text-zinc-200 cursor-pointer">Autonomous Mode</label>
+                <p class="text-[11px] text-zinc-500 leading-snug">Let Aura execute staggered actions on @surdma.</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input type="checkbox" id="toggleAuto" class="sr-only peer" onchange="onAutonomousToggle()" />
+                <div class="w-9 h-5 bg-elevated border border-lineStrong rounded-full peer peer-checked:bg-accent peer-checked:border-accent transition"></div>
+                <div class="absolute left-0.5 top-0.5 w-4 h-4 bg-zinc-400 rounded-full transition peer-checked:translate-x-4 peer-checked:bg-white"></div>
+              </label>
+            </div>
+
+            <!-- Autonomous Sub-controls -->
+            <div id="autoSubpanel" class="hidden rounded-md bg-canvas border border-line p-2.5 space-y-2">
+              <div class="grid grid-cols-2 gap-1.5 text-xs text-zinc-300">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="autoReply" class="accent-orange-600" onchange="saveToggles()" /> Replies</label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="autoQuote" class="accent-orange-600" onchange="saveToggles()" /> Quotes</label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="autoLike" class="accent-orange-600" onchange="saveToggles()" /> Likes</label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="autoOriginal" class="accent-orange-600" onchange="saveToggles()" /> Originals</label>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-line text-xs text-zinc-400">
+                <label for="staggerMin">Stagger interval (min)</label>
+                <input type="number" id="staggerMin" min="5" max="60" value="12" onchange="saveToggles()"
+                  class="w-14 h-6 px-1.5 rounded bg-surface border border-lineStrong font-mono text-xs text-right text-zinc-100 tabular-nums" />
+              </div>
+            </div>
+
+            <!-- Headless -->
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <label for="toggleHeadless" class="text-xs font-medium text-zinc-200 cursor-pointer">Headless Snapshot</label>
+                <p class="text-[11px] text-zinc-500 leading-snug">DOM/a11y snapshot only (token saver).</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input type="checkbox" id="toggleHeadless" class="sr-only peer" onchange="saveToggles()" />
+                <div class="w-9 h-5 bg-elevated border border-lineStrong rounded-full peer peer-checked:bg-zinc-700 transition"></div>
+                <div class="absolute left-0.5 top-0.5 w-4 h-4 bg-zinc-400 rounded-full transition peer-checked:translate-x-4 peer-checked:bg-zinc-100"></div>
+              </label>
+            </div>
+
+            <!-- Niche Lock -->
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <label for="toggleNicheLock" class="text-xs font-medium text-zinc-200 cursor-pointer">Strict Niche Lock</label>
+                <p class="text-[11px] text-zinc-500 leading-snug">Tech, AI, Backend, Crypto & Naija Tech only.</p>
+              </div>
+              <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                <input type="checkbox" id="toggleNicheLock" class="sr-only peer" onchange="saveToggles()" />
+                <div class="w-9 h-5 bg-elevated border border-lineStrong rounded-full peer peer-checked:bg-zinc-700 transition"></div>
+                <div class="absolute left-0.5 top-0.5 w-4 h-4 bg-zinc-400 rounded-full transition peer-checked:translate-x-4 peer-checked:bg-zinc-100"></div>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Inline Error Banner -->
+  <div id="errorBanner" role="alert" class="hidden shrink-0 bg-red-500/10 border-b border-red-500/30 px-4 py-2 flex items-center justify-between gap-3 text-xs text-red-300">
+    <span id="errorText">Unable to reach local AuraVibe API.</span>
+    <button type="button" onclick="loadState(true)" class="px-2.5 py-1 rounded bg-elevated border border-lineStrong text-zinc-200 hover:bg-hover cursor-pointer">Retry</button>
+  </div>
+
+  <!-- Main Full-Viewport Content Area -->
+  <main class="flex-1 min-h-0 overflow-hidden relative">
+
+    <!-- ==================== QUEUE VIEW (Master-Detail Triage Workbench) ==================== -->
+    <section id="viewQueue" class="h-full grid grid-cols-1 lg:grid-cols-[405px_minmax(0,1fr)] xl:grid-cols-[430px_minmax(0,1fr)]">
+      <!-- Left Triage List Pane -->
+      <div id="queueListPane" class="h-full flex flex-col bg-rail border-r border-line min-h-0">
+        <!-- Sticky Filter Strip -->
+        <div class="shrink-0 px-3 py-2.5 border-b border-line space-y-2 bg-rail">
+          <div class="flex items-center justify-between gap-2">
+            <div id="statusFilterGroup" class="inline-flex items-center bg-canvas border border-line rounded-md p-0.5 gap-0.5 overflow-x-auto"></div>
+            <button id="sortToggleBtn" type="button" onclick="toggleSortMode()"
+              class="h-7 px-2.5 rounded-md bg-elevated border border-line hover:border-lineStrong text-[11.5px] font-medium text-zinc-300 hover:text-zinc-100 shrink-0 transition cursor-pointer">
+              Sort: Schedule
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <div id="typeFilterGroup" class="inline-flex items-center gap-1"></div>
+            <span id="batchWindowLabel" class="font-mono text-[10.5px] text-zinc-500 truncate"></span>
+          </div>
+        </div>
+
+        <!-- Dense Queue List -->
+        <div id="queueRowsContainer" class="flex-1 overflow-y-auto divide-y divide-line/70"></div>
+      </div>
+
+      <!-- Right Decision & Execution Inspector -->
+      <div id="queueInspectorPane" class="h-full flex flex-col bg-canvas min-h-0 overflow-hidden">
+        <!-- Populated dynamically by renderInspector() -->
+      </div>
+    </section>
+
+    <!-- ==================== LIKES VIEW ==================== -->
+    <section id="viewLikes" class="hidden h-full overflow-y-auto px-5 py-5">
+      <div class="max-w-5xl mx-auto" id="likesContent"></div>
+    </section>
+
+    <!-- ==================== SPARES VIEW ==================== -->
+    <section id="viewSpares" class="hidden h-full overflow-y-auto px-5 py-5">
+      <div class="max-w-6xl mx-auto" id="sparesContent"></div>
+    </section>
+
+    <!-- ==================== REPORT VIEW ==================== -->
+    <section id="viewReport" class="hidden h-full overflow-y-auto px-5 py-5">
+      <div class="max-w-4xl mx-auto" id="reportContent"></div>
+    </section>
+
+    <!-- ==================== COMPOSER VIEW ==================== -->
+    <section id="viewComposer" class="hidden h-full overflow-y-auto px-5 py-5">
+      <div class="max-w-3xl mx-auto bg-surface border border-line rounded-lg p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-line pb-3">
+          <div>
+            <h1 class="text-base font-semibold text-zinc-100 tracking-tight">Manual X Intent Composer</h1>
+            <p class="text-xs text-zinc-500 mt-0.5">Build a prefilled X intent link and open directly or in your attached @surdma Chrome tab.</p>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-zinc-400 mb-1.5">Action Type</label>
+          <div id="compTypeGroup" class="inline-flex items-center bg-canvas border border-line rounded-md p-0.5 gap-0.5">
+            <button type="button" data-type="reply" onclick="setCompType('reply')" class="comp-type-btn h-7 px-3 rounded text-xs font-medium bg-elevated text-zinc-100 cursor-pointer">Reply</button>
+            <button type="button" data-type="quote" onclick="setCompType('quote')" class="comp-type-btn h-7 px-3 rounded text-xs font-medium text-zinc-400 hover:text-zinc-200 cursor-pointer">Quote</button>
+            <button type="button" data-type="original" onclick="setCompType('original')" class="comp-type-btn h-7 px-3 rounded text-xs font-medium text-zinc-400 hover:text-zinc-200 cursor-pointer">Original</button>
+            <button type="button" data-type="like" onclick="setCompType('like')" class="comp-type-btn h-7 px-3 rounded text-xs font-medium text-zinc-400 hover:text-zinc-200 cursor-pointer">Like</button>
+            <button type="button" data-type="repost" onclick="setCompType('repost')" class="comp-type-btn h-7 px-3 rounded text-xs font-medium text-zinc-400 hover:text-zinc-200 cursor-pointer">Repost</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div id="compTweetIdWrap">
+            <label for="compTweetId" class="block text-xs font-medium text-zinc-400 mb-1">Target Tweet ID</label>
+            <input type="text" id="compTweetId" placeholder="e.g. 2124806688947781738"
+              class="w-full h-9 px-3 rounded-md bg-canvas border border-line focus:border-accent/70 focus:outline-none text-xs font-mono text-zinc-100 placeholder:text-zinc-600" />
+          </div>
+          <div id="compThreadUrlWrap" class="hidden">
+            <label for="compThreadUrl" class="block text-xs font-medium text-zinc-400 mb-1">Target Thread URL</label>
+            <input type="text" id="compThreadUrl" placeholder="https://x.com/handle/status/..."
+              class="w-full h-9 px-3 rounded-md bg-canvas border border-line focus:border-accent/70 focus:outline-none text-xs font-mono text-zinc-100 placeholder:text-zinc-600" />
+          </div>
+        </div>
+
+        <div id="compTextWrap">
+          <label for="compText" class="block text-xs font-medium text-zinc-400 mb-1">Draft Copy (@surdma voice)</label>
+          <div class="relative rounded-md bg-canvas border border-line focus-within:border-accent/70">
+            <textarea id="compText" rows="4" oninput="updateCompCounter()" placeholder="Write a sharp, direct take..."
+              class="w-full bg-transparent px-3.5 pt-3 pb-8 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none resize-y leading-relaxed"></textarea>
+            <div class="absolute bottom-2 right-3 font-mono text-[11px] tabular-nums text-zinc-500" id="compCounter">0 / 280</div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-line">
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="buildManualIntent(false)" class="h-8 px-3.5 rounded-md bg-accent hover:bg-accent-hover text-white text-xs font-semibold transition cursor-pointer">Open on X</button>
+            <button type="button" onclick="buildManualIntent(true)" class="h-8 px-3.5 rounded-md bg-elevated hover:bg-hover border border-lineStrong text-zinc-100 text-xs font-medium transition cursor-pointer">Open in Chrome</button>
+          </div>
+          <button type="button" onclick="clearComposer()" class="h-8 px-2.5 rounded-md text-xs text-zinc-400 hover:text-zinc-100 hover:bg-elevated transition cursor-pointer">Clear</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite"
+    class="fixed bottom-4 right-4 z-50 px-3.5 py-2 rounded-md bg-elevated border border-lineStrong text-xs font-medium text-zinc-100 shadow-2xl shadow-black/70 opacity-0 translate-y-2 pointer-events-none transition duration-150">
+  </div>
+
+  <script>
+    const state = {
+      activeView: "queue",
+      statusFilter: "all",
+      typeFilter: "all",
+      sortByQuality: false,
+      selectedItemN: null,
+      compType: "reply",
+      currentFilename: null,
+      currentQueueData: null,
+      currentReportMd: null,
+      currentReportFilename: null,
+      usedIdsCount: 0,
+      draftEdits: {}, // item.n -> unsaved edited string
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0", "translate-y-2");
+      el.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.classList.add("opacity-0", "translate-y-2");
+        el.classList.remove("opacity-100", "translate-y-0");
+      }, 3000);
+    }
+
+    function setError(msg) {
+      const b = document.getElementById("errorBanner");
+      if (!msg) { b.classList.add("hidden"); return; }
+      document.getElementById("errorText").textContent = msg;
+      b.classList.remove("hidden");
+    }
+
+    function toggleRuntimePopover(force) {
+      const pop = document.getElementById("runtimePopover");
+      const btn = document.getElementById("runtimeBtn");
+      const open = force !== undefined ? force : pop.classList.contains("hidden");
+      pop.classList.toggle("hidden", !open);
+      btn.setAttribute("aria-expanded", String(open));
+    }
+
+    document.addEventListener("click", (e) => {
+      const pop = document.getElementById("runtimePopover");
+      const btn = document.getElementById("runtimeBtn");
+      if (!pop.classList.contains("hidden") && !pop.contains(e.target) && !btn.contains(e.target)) {
+        toggleRuntimePopover(false);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") toggleRuntimePopover(false);
+      if (state.activeView !== "queue") return;
+      const tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
+      if (tag === "textarea" || tag === "input" || tag === "select") return;
+      if (e.key === "ArrowDown" || e.key === "j") { e.preventDefault(); stepSelection(1); }
+      if (e.key === "ArrowUp" || e.key === "k") { e.preventDefault(); stepSelection(-1); }
+    });
+
+    function formatBatchLabel(filename) {
+      const m = filename.match(/^postqueue_(\d{4}-\d{2}-\d{2})_(.+)\.json$/);
+      return m ? `${m[1]} · ${m[2]}` : filename;
+    }
+
+    function switchView(view) {
+      state.activeView = view;
+      ["queue", "likes", "spares", "report", "composer"].forEach((name) => {
+        const cap = name.charAt(0).toUpperCase() + name.slice(1);
+        const sec = document.getElementById("view" + cap);
+        const tab = document.getElementById("nav" + cap);
+        const active = name === view;
+        sec.classList.toggle("hidden", !active);
+        tab.setAttribute("aria-selected", String(active));
+        tab.classList.toggle("text-zinc-100", active);
+        tab.classList.toggle("text-zinc-400", !active);
+        const ind = tab.querySelector(".nav-indicator");
+        if (ind) ind.classList.toggle("hidden", !active);
+      });
+    }
+
+    function getInitials(name, handle) {
+      const clean = String(name || handle || "AV").replace(/^@/, "").trim();
+      const parts = clean.split(/[\s_-]+/).filter(Boolean);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return clean.slice(0, 2).toUpperCase();
+    }
+
+    function scoreBadgeClasses(tone) {
+      if (tone === "prime") return "bg-emerald-500/15 border-emerald-500/35 text-emerald-300";
+      if (tone === "strong") return "bg-elevated border-lineStrong text-zinc-200";
+      if (tone === "moderate") return "bg-amber-500/15 border-amber-500/35 text-amber-300";
+      return "bg-red-500/15 border-red-500/35 text-red-300";
+    }
+
+    function scorePillClasses(tone) {
+      if (tone === "prime") return "bg-emerald-500/12 border-emerald-500/35 text-emerald-300";
+      if (tone === "strong") return "bg-elevated border-lineStrong text-zinc-200";
+      if (tone === "moderate") return "bg-amber-500/12 border-amber-500/35 text-amber-300";
+      return "bg-red-500/12 border-red-500/35 text-red-300";
+    }
+
+    function barFillClass(score) {
+      if (score >= 80) return "bg-emerald-400";
+      if (score >= 55) return "bg-zinc-300";
+      return "bg-amber-400";
+    }
+
+    async function loadState(manual = false) {
+      const btn = document.getElementById("refreshBtn");
+      if (manual) btn.querySelector("svg").classList.add("animate-spin");
+      setError(null);
+      try {
+        const res = await fetch("/api/state");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const cfg = data.config;
+
+        document.getElementById("toggleAuto").checked = !!cfg.autonomous_mode;
+        document.getElementById("toggleHeadless").checked = !!cfg.headless_mode;
+        document.getElementById("toggleNicheLock").checked = !!cfg.niche_lock;
+        document.getElementById("autoReply").checked = !!cfg.autonomous_controls.auto_reply;
+        document.getElementById("autoQuote").checked = !!cfg.autonomous_controls.auto_quote;
+        document.getElementById("autoLike").checked = !!cfg.autonomous_controls.auto_like;
+        document.getElementById("autoOriginal").checked = !!cfg.autonomous_controls.auto_original;
+        document.getElementById("staggerMin").value = cfg.autonomous_controls.stagger_minutes || 12;
+        document.getElementById("autoSubpanel").classList.toggle("hidden", !cfg.autonomous_mode);
+        document.getElementById("runtimeAutoDot").classList.toggle("hidden", !cfg.autonomous_mode);
+
+        state.usedIdsCount = data.used_ids_count || 0;
+        document.getElementById("runtimeMetaText").textContent = `${state.usedIdsCount} used IDs · auravibe_config.json`;
+
+        const sel = document.getElementById("batchSelect");
+        sel.innerHTML = "";
+        if (!data.queues.length) {
+          sel.innerHTML = `<option value="">No batches yet</option>`;
+          state.currentFilename = null;
+          state.currentQueueData = null;
+          renderEmptyAll();
+          return;
+        }
+        data.queues.forEach((q) => {
+          const opt = document.createElement("option");
+          opt.value = q;
+          opt.textContent = formatBatchLabel(q);
+          sel.appendChild(opt);
+        });
+        if (state.currentFilename && data.queues.includes(state.currentFilename)) {
+          sel.value = state.currentFilename;
+        } else {
+          state.currentFilename = data.queues[0];
+          sel.value = state.currentFilename;
+        }
+        await loadSelectedQueue();
+        if (manual) showToast("Synced latest queue state");
+      } catch (err) {
+        setError(`Could not load AuraVibe state (${err.message}).`);
+      } finally {
+        btn.querySelector("svg").classList.remove("animate-spin");
+      }
+    }
+
+    function onAutonomousToggle() {
+      const enabled = document.getElementById("toggleAuto").checked;
+      document.getElementById("autoSubpanel").classList.toggle("hidden", !enabled);
+      document.getElementById("runtimeAutoDot").classList.toggle("hidden", !enabled);
+      saveToggles();
+    }
+
+    async function saveToggles() {
+      const payload = {
+        autonomous_mode: document.getElementById("toggleAuto").checked,
+        headless_mode: document.getElementById("toggleHeadless").checked,
+        niche_lock: document.getElementById("toggleNicheLock").checked,
+        autonomous_controls: {
+          auto_reply: document.getElementById("autoReply").checked,
+          auto_quote: document.getElementById("autoQuote").checked,
+          auto_like: document.getElementById("autoLike").checked,
+          auto_original: document.getElementById("autoOriginal").checked,
+          stagger_minutes: Math.max(5, Math.min(60, parseInt(document.getElementById("staggerMin").value || "12", 10))),
+        },
+      };
+      try {
+        const res = await fetch("/api/config", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error();
+        showToast("Saved runtime settings");
+      } catch {
+        showToast("Failed to save settings");
+      }
+    }
+
+    async function checkBrowser() {
+      const dot = document.getElementById("cdpDot");
+      const label = document.getElementById("cdpLabel");
+      dot.className = "w-2 h-2 rounded-full bg-amber-400 shrink-0";
+      label.textContent = "Checking CDP…";
+      try {
+        const res = await fetch("/api/browser/check", { method: "POST" });
+        const data = await res.json();
+        if (data.attached) {
+          dot.className = "w-2 h-2 rounded-full bg-emerald-400 shrink-0";
+          const title = (data.title || data.url || "Home / X").replace(/^(\(\d+\)\s*)/, "");
+          label.textContent = `CDP Attached · ${title}`;
+        } else {
+          dot.className = "w-2 h-2 rounded-full bg-amber-400 shrink-0";
+          label.textContent = "CDP Detached";
+        }
+      } catch {
+        dot.className = "w-2 h-2 rounded-full bg-red-400 shrink-0";
+        label.textContent = "CDP Unreachable";
+      }
+    }
+
+    async function loadSelectedQueue() {
+      const sel = document.getElementById("batchSelect");
+      if (!sel.value) return renderEmptyAll();
+      state.currentFilename = sel.value;
+      try {
+        const res = await fetch(`/api/queue/${encodeURIComponent(state.currentFilename)}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const payload = await res.json();
+        state.currentQueueData = payload.data;
+        state.currentReportMd = payload.report_md;
+        state.currentReportFilename = payload.report_filename;
+
+        updateHeaderCounts();
+        renderQueueWorkspace();
+        renderLikesView();
+        renderSparesView();
+        renderReportView();
+      } catch (err) {
+        setError(`Failed to load batch ${state.currentFilename} (${err.message}).`);
+      }
+    }
+
+    function updateHeaderCounts() {
+      const d = state.currentQueueData || {};
+      const items = d.queue || [];
+      const likes = d.likes || [];
+      const spares = d.spare_replies_and_quotes || [];
+
+      const sent = items.filter((i) => i.item_status === "sent").length;
+      const pending = items.filter((i) => (i.item_status || "unsent") === "unsent").length;
+      const pendingLikes = likes.filter((l) => l.status !== "done").length;
+
+      document.getElementById("countQueue").textContent = pending;
+      document.getElementById("countLikes").textContent = pendingLikes;
+      document.getElementById("countSpares").textContent = spares.length;
+
+      const pct = items.length ? Math.round((sent / items.length) * 100) : 0;
+      document.getElementById("topProgressLabel").textContent = `${sent} / ${items.length} sent`;
+      document.getElementById("topProgressFill").style.width = `${pct}%`;
+
+      const win = d.window ? d.window.replace("Africa/Lagos", "WAT") : "";
+      document.getElementById("batchWindowLabel").textContent = win;
+    }
+
+    function getFilteredQueue() {
+      const items = (state.currentQueueData && state.currentQueueData.queue) || [];
+      let filtered = items.filter((item) => {
+        const st = item.item_status || "unsent";
+        const tp = item.type || "reply";
+        if (state.statusFilter !== "all" && st !== state.statusFilter) return false;
+        if (state.typeFilter !== "all" && tp !== state.typeFilter) return false;
+        return true;
+      });
+      if (state.sortByQuality) {
+        filtered = [...filtered].sort((a, b) => {
+          const sa = (a.thread_intel && a.thread_intel.quality_score) ?? -1;
+          const sb = (b.thread_intel && b.thread_intel.quality_score) ?? -1;
+          return sb - sa;
+        });
+      }
+      return filtered;
+    }
+
+    function setStatusFilter(val) {
+      state.statusFilter = val;
+      renderQueueWorkspace();
+    }
+
+    function setTypeFilter(val) {
+      state.typeFilter = val;
+      renderQueueWorkspace();
+    }
+
+    function toggleSortMode() {
+      state.sortByQuality = !state.sortByQuality;
+      document.getElementById("sortToggleBtn").textContent = state.sortByQuality ? "Sort: Quality" : "Sort: Schedule";
+      renderQueueWorkspace();
+    }
+
+    function selectItem(n) {
+      state.selectedItemN = n;
+      renderQueueWorkspace();
+    }
+
+    function stepSelection(delta) {
+      const filtered = getFilteredQueue();
+      if (!filtered.length) return;
+      const curIdx = filtered.findIndex((i) => i.n === state.selectedItemN);
+      const nextIdx = curIdx < 0 ? 0 : Math.max(0, Math.min(filtered.length - 1, curIdx + delta));
+      state.selectedItemN = filtered[nextIdx].n;
+      renderQueueWorkspace();
+      const row = document.getElementById(`qrow-${state.selectedItemN}`);
+      if (row) row.scrollIntoView({ block: "nearest" });
+    }
+
+    function renderEmptyAll() {
+      document.getElementById("queueRowsContainer").innerHTML = `
+        <div class="p-6 text-center text-xs text-zinc-500">No batches found yet. Run <code class="font-mono text-zinc-300">start auravibe</code> and click Refresh.</div>`;
+      document.getElementById("queueInspectorPane").innerHTML = `
+        <div class="flex-1 flex items-center justify-center p-8 text-center">
+          <div class="max-w-sm space-y-2">
+            <div class="text-sm font-semibold text-zinc-200">No active queue batch</div>
+            <p class="text-xs text-zinc-500">Generate a batch or use the Manual Composer to build prefilled X intent links.</p>
+            <button type="button" onclick="switchView('composer')" class="mt-2 h-8 px-3.5 rounded-md bg-accent hover:bg-accent-hover text-white text-xs font-semibold cursor-pointer">Open Composer</button>
+          </div>
+        </div>`;
+    }
+
+    function renderQueueWorkspace() {
+      const items = (state.currentQueueData && state.currentQueueData.queue) || [];
+      if (!items.length) return renderEmptyAll();
+
+      const counts = {
+        all: items.length,
+        unsent: items.filter((i) => (i.item_status || "unsent") === "unsent").length,
+        sent: items.filter((i) => i.item_status === "sent").length,
+        skipped: items.filter((i) => i.item_status === "skipped").length,
+      };
+
+      document.getElementById("statusFilterGroup").innerHTML = [
+        ["all", `All ${counts.all}`],
+        ["unsent", `Pending ${counts.unsent}`],
+        ["sent", `Sent ${counts.sent}`],
+        ["skipped", `Skipped ${counts.skipped}`],
+      ].map(([k, lbl]) => `
+        <button type="button" onclick="setStatusFilter('${k}')"
+          class="h-6 px-2 rounded text-[11.5px] font-medium tabular-nums transition cursor-pointer whitespace-nowrap ${
+            state.statusFilter === k ? "bg-elevated text-zinc-100" : "text-zinc-400 hover:text-zinc-200"
+          }">${lbl}</button>
+      `).join("");
+
+      document.getElementById("typeFilterGroup").innerHTML = [
+        ["all", "All"],
+        ["reply", "Reply"],
+        ["quote", "Quote"],
+        ["original", "Original"],
+      ].map(([k, lbl]) => `
+        <button type="button" onclick="setTypeFilter('${k}')"
+          class="h-5 px-2 rounded text-[11px] font-medium transition cursor-pointer ${
+            state.typeFilter === k ? "bg-elevated border border-lineStrong text-zinc-100" : "text-zinc-500 hover:text-zinc-300"
+          }">${lbl}</button>
+      `).join("");
+
+      const filtered = getFilteredQueue();
+      if (!filtered.length) {
+        document.getElementById("queueRowsContainer").innerHTML = `
+          <div class="p-6 text-center space-y-2">
+            <div class="text-xs text-zinc-400">No items match this filter.</div>
+            <button type="button" onclick="state.statusFilter='all'; state.typeFilter='all'; renderQueueWorkspace();"
+              class="h-7 px-3 rounded bg-elevated border border-line text-xs text-zinc-200 cursor-pointer">Reset filters</button>
+          </div>`;
+        document.getElementById("queueInspectorPane").innerHTML = `
+          <div class="flex-1 flex items-center justify-center text-xs text-zinc-500">Select a filter with items to inspect.</div>`;
+        return;
+      }
+
+      if (!filtered.some((i) => i.n === state.selectedItemN)) {
+        const firstPending = filtered.find((i) => (i.item_status || "unsent") === "unsent");
+        state.selectedItemN = (firstPending || filtered[0]).n;
+      }
+
+      const rowsHtml = filtered.map((item) => {
+        const selected = item.n === state.selectedItemN;
+        const st = item.item_status || "unsent";
+        const type = item.type || "reply";
+        const ai = item.author_intel || {};
+        const ti = item.thread_intel;
+        const src = item.source_tweet;
+        const idx = String(item.n).padStart(2, "0");
+        const name = ai.display_name || item.handle || "surdma";
+        const preview = (src && src.text) ? src.text.replace(/\s+/g, " ") : (item.text || "");
+        const typeLabel = type === "original" ? "ORIG" : type.toUpperCase();
+
+        const metaBits = [`${item.send_at || ""} WAT`];
+        if (ti && ti.age_min != null) metaBits.push(`${ti.age_min}m`);
+        if (ti && ti.views && ti.views !== "—") metaBits.push(`${ti.views} views`);
+        if (ti && ti.replies && ti.replies !== "—") metaBits.push(`${ti.replies} replies`);
+        if (!ti && item.section) metaBits.push(item.section);
+
+        const statusDot = st === "sent"
+          ? `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" title="Sent"></span>`
+          : st === "skipped"
+          ? `<span class="w-1.5 h-1.5 rounded-full bg-red-400/80 shrink-0" title="Skipped"></span>`
+          : "";
+
+        return `
+          <button type="button" id="qrow-${item.n}" onclick="selectItem(${item.n})"
+            class="w-full text-left px-3.5 py-2.5 transition cursor-pointer block relative ${
+              selected
+                ? "bg-elevated border-l-2 border-l-accent"
+                : "hover:bg-surface/80 border-l-2 border-l-transparent"
+            } ${st === "skipped" && !selected ? "opacity-55" : st === "sent" && !selected ? "opacity-75" : ""}">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="font-mono text-[11px] text-zinc-500 tabular-nums shrink-0">#${idx}</span>
+                <span class="px-1.5 py-0.5 rounded text-[9.5px] font-semibold tracking-wider uppercase shrink-0 ${
+                  type === "quote"
+                    ? "bg-accent/15 text-orange-300 border border-accent/35"
+                    : "bg-canvas text-zinc-400 border border-line"
+                }">${typeLabel}</span>
+                <span class="text-[13px] font-semibold text-zinc-100 truncate">${escapeHtml(name)}</span>
+                ${ai.cohort ? `<span class="text-[11px] text-zinc-500 truncate hidden sm:inline">· ${escapeHtml(ai.cohort)}</span>` : ""}
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${statusDot}
+                ${ti
+                  ? `<span class="font-mono text-[11px] font-semibold tabular-nums px-1.5 py-0.5 rounded border ${scoreBadgeClasses(ti.grade_tone)}">${ti.quality_score}</span>`
+                  : `<span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-canvas border border-line text-zinc-500">POST</span>`}
+              </div>
+            </div>
+            <p class="text-xs text-zinc-300/90 truncate mb-1">${escapeHtml(preview)}</p>
+            <div class="flex items-center justify-between gap-2 font-mono text-[10.5px] text-zinc-500 tabular-nums">
+              <span class="truncate">${escapeHtml(metaBits.join(" · "))}</span>
+              ${item.flag_over_45 ? `<span class="text-amber-400 font-semibold shrink-0">&gt;45m</span>` : ""}
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      document.getElementById("queueRowsContainer").innerHTML = rowsHtml;
+
+      const activeItem = filtered.find((i) => i.n === state.selectedItemN) || filtered[0];
+      renderInspector(activeItem, filtered);
+    }
+
+    function getDraftChecks(text) {
+      const len = text.length;
+      const hasHashtag = /#[A-Za-z0-9_]+/.test(text);
+      const hasEmDash = /—/.test(text);
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      return {
+        len,
+        words,
+        under280: len <= 280,
+        noHashtag: !hasHashtag,
+        noEmDash: !hasEmDash,
+      };
+    }
+
+    function updateInspectorDraft(n, originalText) {
+      const ta = document.getElementById("inspectorDraft");
+      if (!ta) return;
+      const val = ta.value;
+      if (val !== originalText) state.draftEdits[n] = val;
+      else delete state.draftEdits[n];
+
+      const checks = getDraftChecks(val);
+      const counter = document.getElementById("inspectorCounter");
+      counter.textContent = `${checks.len} / 280 · ${checks.words}w`;
+      counter.className = `font-mono text-[11px] tabular-nums ${
+        checks.len > 280 ? "text-red-400 font-semibold" : checks.len >= 260 ? "text-amber-400" : "text-zinc-500"
+      }`;
+
+      const saveBtn = document.getElementById("inspectorSaveBtn");
+      if (saveBtn) saveBtn.classList.toggle("hidden", val === originalText);
+
+      const checksEl = document.getElementById("draftChecksRow");
+      if (checksEl) checksEl.innerHTML = renderChecksPills(checks);
+    }
+
+    function renderChecksPills(c) {
+      const pill = (ok, okTxt, warnTxt) => `
+        <span class="inline-flex items-center gap-1 text-[11px] ${ok ? "text-emerald-400/90" : "text-amber-400"}">
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            ${ok ? '<polyline points="20 6 9 17 4 12"/>' : '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>'}
+          </svg>
+          ${ok ? okTxt : warnTxt}
+        </span>`;
+      return [
+        pill(c.under280, "Under 280 chars", `${c.len - 280} over limit`),
+        pill(c.noHashtag, "No hashtags", "Contains hashtag"),
+        pill(c.noEmDash, "Clean cadence", "Contains em-dash"),
+      ].join('<span class="text-zinc-700">·</span>');
+    }
+
+    function renderInspector(item, filteredList) {
+      const pane = document.getElementById("queueInspectorPane");
+      if (!item) return;
+
+      const st = item.item_status || "unsent";
+      const stLabel = st === "unsent" ? "Pending" : st === "sent" ? "Sent" : "Skipped";
+      const stDot = st === "sent" ? "bg-emerald-400" : st === "skipped" ? "bg-red-400" : "bg-zinc-500";
+      const type = item.type || "reply";
+      const isOriginal = type === "original" && !item.thread_intel;
+      const ai = item.author_intel || {};
+      const ti = item.thread_intel;
+      const src = item.source_tweet;
+      const handleRaw = String(ai.handle || item.handle || "surdma").replace(/^@/, "");
+      const displayName = ai.display_name || handleRaw;
+      const initials = getInitials(displayName, handleRaw);
+      const primaryLabel = type === "reply" ? "Reply on X" : type === "quote" ? "Quote on X" : "Post Original";
+
+      const originalText = item.text || "";
+      const currentText = state.draftEdits[item.n] !== undefined ? state.draftEdits[item.n] : originalText;
+      const isDirty = currentText !== originalText;
+      const checks = getDraftChecks(currentText);
+
+      const curIdx = filteredList.findIndex((i) => i.n === item.n);
+      const hasPrev = curIdx > 0;
+      const hasNext = curIdx >= 0 && curIdx < filteredList.length - 1;
+
+      const scorecardHtml = ti ? `
+        <div class="bg-surface border border-line rounded-lg p-4 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold text-zinc-200">Thread Quality Scorecard</span>
+            <span class="font-mono text-[11px] text-zinc-500">Eng. Rate ${escapeHtml(ti.engagement_rate)}</span>
+          </div>
+
+          <!-- 5-column Telemetry Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-px bg-line border border-line rounded-md overflow-hidden">
+            <div class="bg-canvas px-3 py-2">
+              <div class="font-mono text-sm font-semibold text-zinc-100 tabular-nums">${escapeHtml(ti.views)}</div>
+              <div class="text-[10px] uppercase tracking-wider text-zinc-500 mt-0.5">Views</div>
+            </div>
+            <div class="bg-canvas px-3 py-2">
+              <div class="flex items-baseline gap-1.5">
+                <span class="font-mono text-sm font-semibold text-zinc-100 tabular-nums">${escapeHtml(ti.replies)}</span>
+                <span class="text-[10px] font-medium ${
+                  ti.saturation_label === "Wide Open" ? "text-emerald-400" : ti.saturation_label === "Crowded" ? "text-amber-400" : "text-zinc-400"
+                }">${escapeHtml(ti.saturation_label)}</span>
+              </div>
+              <div class="text-[10px] uppercase tracking-wider text-zinc-500 mt-0.5">Replies</div>
+            </div>
+            <div class="bg-canvas px-3 py-2">
+              <div class="font-mono text-sm font-semibold text-zinc-100 tabular-nums">${escapeHtml(ti.likes)}</div>
+              <div class="text-[10px] uppercase tracking-wider text-zinc-500 mt-0.5">Likes</div>
+            </div>
+            <div class="bg-canvas px-3 py-2">
+              <div class="font-mono text-sm font-semibold text-zinc-100 tabular-nums">${escapeHtml(ti.retweets)}</div>
+              <div class="text-[10px] uppercase tracking-wider text-zinc-500 mt-0.5">Reposts</div>
+            </div>
+            <div class="bg-canvas px-3 py-2 col-span-2 sm:col-span-1">
+              <div class="font-mono text-sm font-semibold text-zinc-100 tabular-nums">${escapeHtml(ti.views_per_min)}<span class="text-[10px] font-normal text-zinc-500">/m</span></div>
+              <div class="text-[10px] uppercase tracking-wider text-zinc-500 mt-0.5">Velocity</div>
+            </div>
+          </div>
+
+          <!-- 3 Signal Breakdown Bars -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-zinc-300 font-medium">Freshness <span class="font-mono text-zinc-400">${ti.freshness_score}</span></span>
+                <span class="text-[11px] text-zinc-500">${ti.age_min != null ? `${ti.age_min}m old` : ti.freshness_label}</span>
+              </div>
+              <div class="h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+                <div class="h-full rounded-full ${barFillClass(ti.freshness_score)}" style="width:${ti.freshness_score}%"></div>
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-zinc-300 font-medium">Reply Space <span class="font-mono text-zinc-400">${ti.openness_score}</span></span>
+                <span class="text-[11px] text-zinc-500">${escapeHtml(ti.saturation_label)}</span>
+              </div>
+              <div class="h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+                <div class="h-full rounded-full ${barFillClass(ti.openness_score)}" style="width:${ti.openness_score}%"></div>
+              </div>
+            </div>
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-xs">
+                <span class="text-zinc-300 font-medium">Traction <span class="font-mono text-zinc-400">${ti.traction_score}</span></span>
+                <span class="text-[11px] text-zinc-500">${ti.views !== "—" ? `${ti.views} views` : "Early"}</span>
+              </div>
+              <div class="h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+                <div class="h-full rounded-full ${barFillClass(ti.traction_score)}" style="width:${ti.traction_score}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Decision Verdict -->
+          <div class="pt-2.5 border-t border-line flex items-center justify-between gap-2 text-xs">
+            <p class="text-zinc-300 leading-snug">
+              <span class="font-semibold ${
+                ti.grade_tone === "prime" ? "text-emerald-400" : ti.grade_tone === "stale" ? "text-red-400" : "text-zinc-100"
+              }">${ti.grade_tone === "prime" ? "Go" : ti.grade_tone === "stale" ? "Caution" : "Solid"} —</span>
+              ${escapeHtml(ti.verdict)}
+            </p>
+            ${ai.feed_source ? `<span class="font-mono text-[10.5px] text-zinc-500 shrink-0">via ${escapeHtml(ai.feed_source.replace(/_/g, " "))}</span>` : ""}
+          </div>
+        </div>
+      ` : "";
+
+      const targetPostHtml = !isOriginal ? `
+        <div class="bg-surface border border-line rounded-lg p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-[11px] font-mono text-zinc-500">
+              <span class="uppercase tracking-wider font-semibold text-zinc-400">Target Post</span>
+              ${src && src.posted_at_lagos ? `<span>· Posted ${escapeHtml(src.posted_at_lagos)}</span>` : ""}
+              ${ai.prior_engaged ? `<span class="px-1.5 py-0.5 rounded bg-canvas border border-line text-zinc-400">Prior target</span>` : ""}
+            </div>
+            ${item.thread_url ? `
+              <a href="${escapeHtml(item.thread_url)}" target="_blank" rel="noopener noreferrer"
+                class="text-xs font-medium text-zinc-400 hover:text-zinc-100 inline-flex items-center gap-1 transition">
+                Open Thread
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+              </a>` : ""}
+          </div>
+          <p class="text-[14px] leading-relaxed text-zinc-200 whitespace-pre-line break-words">${escapeHtml((src && src.text) || item.context || "Source post unavailable — open thread to view.")}</p>
+        </div>
+      ` : "";
+
+      pane.innerHTML = `
+        <!-- Scrollable Inspector Body -->
+        <div class="flex-1 overflow-y-auto px-5 lg:px-6 py-4 space-y-3.5">
+          <!-- Author & Account Intelligence Header -->
+          <div class="flex flex-wrap items-center justify-between gap-3 bg-surface border border-line rounded-lg px-4 py-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-md font-mono text-xs font-semibold flex items-center justify-center shrink-0 ${
+                isOriginal ? "bg-accent/15 border border-accent/40 text-orange-300" : "bg-elevated border border-lineStrong text-zinc-200"
+              }">${escapeHtml(initials)}</div>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <a href="https://x.com/${escapeHtml(handleRaw)}" target="_blank" rel="noopener noreferrer"
+                    class="text-sm font-semibold text-zinc-100 hover:underline truncate">${escapeHtml(displayName)}</a>
+                  <span class="font-mono text-xs text-zinc-500">@${escapeHtml(handleRaw)}</span>
+                  ${ai.followers ? `<span class="font-mono text-[11px] text-zinc-400">${Number(ai.followers).toLocaleString()} followers</span>` : ""}
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                  ${ai.cohort ? `<span class="px-1.5 py-0.5 rounded text-[10.5px] font-medium bg-elevated border border-line text-zinc-300">${escapeHtml(ai.cohort)}</span>` : ""}
+                  ${item.section ? `<span class="px-1.5 py-0.5 rounded text-[10.5px] font-medium bg-canvas border border-line text-zinc-400">${escapeHtml(item.section)}</span>` : ""}
+                  <span class="font-mono text-[11px] text-zinc-500">· #${String(item.n).padStart(2, "0")} ${type.toUpperCase()} · Send ${escapeHtml(item.send_at || "")} WAT</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 shrink-0">
+              ${ti ? `
+                <div class="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md border text-xs font-medium ${scorePillClasses(ti.grade_tone)}">
+                  <span class="font-mono font-semibold tabular-nums">${ti.quality_score} / 100</span>
+                  <span class="opacity-60">·</span>
+                  <span>${escapeHtml(ti.grade)}</span>
+                </div>` : ""}
+              <span class="inline-flex items-center gap-1.5 text-xs font-medium ${
+                st === "sent" ? "text-emerald-400" : st === "skipped" ? "text-zinc-500" : "text-zinc-300"
+              }">
+                <span class="w-1.5 h-1.5 rounded-full ${stDot}"></span>
+                ${stLabel}
+              </span>
+            </div>
+          </div>
+
+          ${scorecardHtml}
+          ${targetPostHtml}
+
+          <!-- Strategic Angle & Draft Studio -->
+          <div class="bg-surface border border-line rounded-lg p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-zinc-200">Strategic Angle &amp; Draft Studio</span>
+              <button type="button" id="inspectorSaveBtn" onclick="saveDraftText(${item.n})"
+                class="${isDirty ? "" : "hidden"} h-6 px-2.5 rounded bg-accent/15 border border-accent/40 text-[11px] font-medium text-orange-300 hover:bg-accent/25 transition cursor-pointer">
+                Save edits
+              </button>
+            </div>
+
+            ${item.context ? `
+              <div class="text-xs text-zinc-400 leading-relaxed border-l-2 border-lineStrong pl-3">
+                <span class="text-zinc-300 font-medium">Angle:</span> ${escapeHtml(item.context)}
+              </div>` : ""}
+
+            <div class="rounded-md bg-canvas border border-line focus-within:border-accent/60 transition">
+              <textarea id="inspectorDraft" rows="3"
+                aria-label="Draft text for item #${item.n}"
+                data-original="${escapeHtml(originalText)}"
+                oninput="updateInspectorDraft(${item.n}, this.dataset.original)"
+                class="w-full bg-transparent px-3.5 py-3 text-[14px] leading-relaxed text-zinc-100 placeholder:text-zinc-600 focus:outline-none resize-y">${escapeHtml(currentText)}</textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div id="draftChecksRow" class="flex flex-wrap items-center gap-2">${renderChecksPills(checks)}</div>
+              <span id="inspectorCounter" class="font-mono text-[11px] tabular-nums ${
+                checks.len > 280 ? "text-red-400 font-semibold" : checks.len >= 260 ? "text-amber-400" : "text-zinc-500"
+              }">${checks.len} / 280 · ${checks.words}w</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pinned Execution Action Footer -->
+        <div class="shrink-0 bg-surface border-t border-line px-5 lg:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2">
+            <a href="${escapeHtml(item.tap_link)}" target="_blank" rel="noopener noreferrer"
+              class="h-8 px-4 rounded-md bg-accent hover:bg-accent-hover active:bg-accent-pressed text-white text-xs font-semibold inline-flex items-center gap-1.5 transition">
+              ${primaryLabel}
+            </a>
+            <button type="button" onclick="runViaAgent(${item.n})"
+              class="h-8 px-3.5 rounded-md bg-elevated hover:bg-hover border border-lineStrong text-zinc-100 text-xs font-medium transition cursor-pointer">
+              Open in Chrome
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="copyCurrentDraft(${item.n})"
+              class="h-8 px-2.5 rounded-md text-xs font-medium text-zinc-400 hover:text-zinc-100 hover:bg-elevated transition cursor-pointer">Copy</button>
+            <button type="button" onclick="updateItem(${item.n}, '${st === "sent" ? "unsent" : "sent"}', null, true)"
+              class="h-8 px-2.5 rounded-md text-xs font-medium ${st === "sent" ? "text-emerald-400" : "text-zinc-300 hover:text-zinc-100"} hover:bg-elevated transition cursor-pointer">
+              ${st === "sent" ? "Mark Unsent" : "Mark Sent"}
+            </button>
+            <button type="button" onclick="updateItem(${item.n}, '${st === "skipped" ? "unsent" : "skipped"}', null, true)"
+              class="h-8 px-2.5 rounded-md text-xs font-medium text-zinc-400 hover:text-zinc-100 hover:bg-elevated transition cursor-pointer">
+              ${st === "skipped" ? "Restore" : "Skip"}
+            </button>
+            <div class="h-4 w-px bg-line mx-1"></div>
+            <button type="button" onclick="stepSelection(-1)" ${hasPrev ? "" : "disabled"}
+              class="h-8 px-2 rounded-md text-xs font-medium text-zinc-400 hover:text-zinc-100 hover:bg-elevated disabled:opacity-30 disabled:pointer-events-none transition cursor-pointer">Prev</button>
+            <button type="button" onclick="stepSelection(1)" ${hasNext ? "" : "disabled"}
+              class="h-8 px-2 rounded-md text-xs font-medium text-zinc-400 hover:text-zinc-100 hover:bg-elevated disabled:opacity-30 disabled:pointer-events-none transition cursor-pointer">Next</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLikesView() {
+      const likes = (state.currentQueueData && state.currentQueueData.likes) || [];
+      const el = document.getElementById("likesContent");
+      if (!likes.length) {
+        el.innerHTML = `<div class="bg-surface border border-dashed border-line rounded-lg p-10 text-center text-xs text-zinc-500">No like targets in this batch.</div>`;
+        return;
+      }
+      el.innerHTML = `
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h1 class="text-base font-semibold text-zinc-100">Like Targets</h1>
+            <p class="text-xs text-zinc-500 mt-0.5">${likes.filter(l => l.status === "done").length} of ${likes.length} completed</p>
+          </div>
+        </div>
+        <div class="bg-surface border border-line rounded-lg divide-y divide-line">
+          ${likes.map((l) => {
+            const done = l.status === "done";
+            const h = String(l.handle || "").replace(/^@/, "");
+            return `
+              <div class="px-4 py-3 flex flex-wrap items-center justify-between gap-3 ${done ? "opacity-55" : ""}">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-2">
+                    <a href="https://x.com/${escapeHtml(h)}" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-zinc-100 hover:underline">@${escapeHtml(h)}</a>
+                    <span class="font-mono text-[11px] text-zinc-500">ID ${escapeHtml(l.tweet_id)}</span>
+                    <span class="inline-flex items-center gap-1 text-[11px] ${done ? "text-emerald-400" : "text-zinc-500"}">
+                      <span class="w-1.5 h-1.5 rounded-full ${done ? "bg-emerald-400" : "bg-zinc-600"}"></span>${done ? "Done" : "Pending"}
+                    </span>
+                  </div>
+                  ${l.why ? `<p class="text-xs text-zinc-400 mt-0.5">${escapeHtml(l.why)}</p>` : ""}
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <a href="${escapeHtml(l.tap_link)}" target="_blank" rel="noopener noreferrer" class="h-7 px-3 rounded-md bg-accent hover:bg-accent-hover text-white text-xs font-semibold inline-flex items-center">Like on X</a>
+                  <button type="button" onclick="openLinkInChrome('${escapeHtml(l.tap_link)}')" class="h-7 px-2.5 rounded-md bg-elevated hover:bg-hover border border-lineStrong text-xs text-zinc-200 cursor-pointer">Open in Chrome</button>
+                  <button type="button" onclick="markLike('${escapeHtml(l.tweet_id)}', '${done ? "unsent" : "done"}')" class="h-7 px-2.5 rounded-md text-xs text-zinc-400 hover:text-zinc-100 hover:bg-elevated cursor-pointer">${done ? "Undo" : "Mark Done"}</button>
+                </div>
+              </div>`;
+          }).join("")}
+        </div>`;
+    }
+
+    function renderSparesView() {
+      const spares = (state.currentQueueData && state.currentQueueData.spare_replies_and_quotes) || [];
+      const el = document.getElementById("sparesContent");
+      if (!spares.length) {
+        el.innerHTML = `<div class="bg-surface border border-dashed border-line rounded-lg p-10 text-center text-xs text-zinc-500">No spare drafts in this batch.</div>`;
+        return;
+      }
+      el.innerHTML = `
+        <div class="mb-4">
+          <h1 class="text-base font-semibold text-zinc-100">Spare Drafts</h1>
+          <p class="text-xs text-zinc-500 mt-0.5">Backup replies &amp; quotes ready if you skip a primary queue slot.</p>
+        </div>
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+          ${spares.map((s, idx) => {
+            const ai = s.author_intel || {};
+            const ti = s.thread_intel;
+            const src = s.source_tweet;
+            const h = String(ai.handle || s.handle || "").replace(/^@/, "");
+            return `
+              <article class="bg-surface border border-line rounded-lg p-4 flex flex-col justify-between gap-3">
+                <div class="space-y-2.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="font-mono text-xs text-zinc-500">S${String(idx + 1).padStart(2, "0")}</span>
+                      <span class="text-sm font-semibold text-zinc-100 truncate">${escapeHtml(ai.display_name || h)}</span>
+                      <span class="font-mono text-xs text-zinc-500">@${escapeHtml(h)}</span>
+                    </div>
+                    ${ti ? `<span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded border ${scoreBadgeClasses(ti.grade_tone)}">${ti.quality_score} · ${escapeHtml(ti.grade)}</span>` : ""}
+                  </div>
+                  ${src && src.text ? `<p class="text-xs text-zinc-300 bg-canvas border border-line rounded-md p-3 leading-relaxed">${escapeHtml(src.text)}</p>` : ""}
+                  ${ti ? `<div class="font-mono text-[11px] text-zinc-500">${escapeHtml(ti.verdict)}</div>` : ""}
+                  <div class="text-sm text-zinc-100 bg-elevated/60 border border-line rounded-md p-3 leading-relaxed">${escapeHtml(s.text || "")}</div>
+                </div>
+                <div class="flex items-center justify-between pt-2 border-t border-line">
+                  <div class="flex items-center gap-2">
+                    <a href="${escapeHtml(s.tap_link)}" target="_blank" rel="noopener noreferrer" class="h-7 px-3 rounded-md bg-accent hover:bg-accent-hover text-white text-xs font-semibold inline-flex items-center">Open on X</a>
+                    <button type="button" onclick="openLinkInChrome('${escapeHtml(s.tap_link)}')" class="h-7 px-2.5 rounded-md bg-elevated hover:bg-hover border border-lineStrong text-xs text-zinc-200 cursor-pointer">Open in Chrome</button>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    ${s.thread_url ? `<a href="${escapeHtml(s.thread_url)}" target="_blank" rel="noopener noreferrer" class="h-7 px-2 rounded text-xs text-zinc-400 hover:text-zinc-100 inline-flex items-center">Thread</a>` : ""}
+                    <button type="button" onclick="copyTextValue(${JSON.stringify(s.text || "")}, 'Copied spare draft')" class="h-7 px-2 rounded text-xs text-zinc-400 hover:text-zinc-100 cursor-pointer">Copy</button>
+                  </div>
+                </div>
+              </article>`;
+          }).join("")}
+        </div>`;
+    }
+
+    function renderMarkdown(md) {
+      const lines = md.replace(/\r\n/g, "\n").split("\n");
+      const out = [];
+      let inList = false, inTable = false;
+      const inline = (s) => escapeHtml(s)
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+      const close = () => {
+        if (inList) { out.push("</ul>"); inList = false; }
+        if (inTable) { out.push("</tbody></table>"); inTable = false; }
+      };
+      for (const line of lines) {
+        const t = line.trim();
+        if (!t) { close(); continue; }
+        if (/^---+$/.test(t)) { close(); out.push("<hr />"); continue; }
+        if (t.startsWith("### ")) { close(); out.push(`<h3>${inline(t.slice(4))}</h3>`); continue; }
+        if (t.startsWith("## ")) { close(); out.push(`<h2>${inline(t.slice(3))}</h2>`); continue; }
+        if (t.startsWith("# ")) { close(); out.push(`<h1>${inline(t.slice(2))}</h1>`); continue; }
+        if (t.startsWith("> ")) { close(); out.push(`<blockquote>${inline(t.slice(2))}</blockquote>`); continue; }
+        if (t.startsWith("|") && t.endsWith("|")) {
+          const cells = t.slice(1, -1).split("|").map((c) => c.trim());
+          if (cells.every((c) => /^[-:]+$/.test(c))) continue;
+          if (!inTable) {
+            if (inList) { out.push("</ul>"); inList = false; }
+            inTable = true;
+            out.push(`<table><thead><tr>${cells.map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>`);
+          } else {
+            out.push(`<tr>${cells.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`);
+          }
+          continue;
+        }
+        if (/^[-*]\s+/.test(t)) {
+          if (inTable) { out.push("</tbody></table>"); inTable = false; }
+          if (!inList) { out.push("<ul>"); inList = true; }
+          out.push(`<li>${inline(t.replace(/^[-*]\s+/, ""))}</li>`);
+          continue;
+        }
+        close();
+        out.push(`<p>${inline(t)}</p>`);
+      }
+      close();
+      return out.join("\n");
+    }
+
+    function renderReportView() {
+      const el = document.getElementById("reportContent");
+      if (!state.currentReportMd) {
+        el.innerHTML = `<div class="bg-surface border border-dashed border-line rounded-lg p-10 text-center text-xs text-zinc-500">No matching Markdown report for this batch.</div>`;
+        return;
+      }
+      el.innerHTML = `
+        <div class="bg-surface border border-line rounded-lg p-6">
+          <div class="flex items-center justify-between pb-3.5 mb-4 border-b border-line">
+            <span class="font-mono text-xs text-zinc-400">${escapeHtml(state.currentReportFilename || "report.md")}</span>
+            <button type="button" onclick="copyTextValue(state.currentReportMd, 'Copied Markdown report')" class="h-7 px-3 rounded-md bg-elevated hover:bg-hover border border-lineStrong text-xs text-zinc-200 cursor-pointer">Copy Markdown</button>
+          </div>
+          <div class="prose-md max-w-[74ch]">${renderMarkdown(state.currentReportMd)}</div>
+        </div>`;
+    }
+
+    async function copyTextValue(text, msg) {
+      try { await navigator.clipboard.writeText(text); showToast(msg); }
+      catch { showToast("Clipboard permission denied"); }
+    }
+
+    function copyCurrentDraft(n) {
+      const ta = document.getElementById("inspectorDraft");
+      if (ta) copyTextValue(ta.value, `Copied draft #${String(n).padStart(2, "0")}`);
+    }
+
+    async function saveDraftText(n) {
+      const item = (state.currentQueueData.queue || []).find((i) => i.n === n);
+      if (!item) return;
+      await updateItem(n, item.item_status || "unsent", "Saved edits & updated X intent link", false);
+    }
+
+    async function updateItem(n, status, customToast = null, advanceNext = false) {
+      const ta = document.getElementById("inspectorDraft");
+      const text = (ta && state.selectedItemN === n) ? ta.value : state.draftEdits[n];
+      try {
+        const res = await fetch(`/api/queue/${encodeURIComponent(state.currentFilename)}/item/${n}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status, text }),
+        });
+        if (!res.ok) throw new Error();
+        delete state.draftEdits[n];
+        showToast(customToast || `Draft #${String(n).padStart(2, "0")} marked ${status}`);
+        await loadSelectedQueue();
+        if (advanceNext && (status === "sent" || status === "skipped")) {
+          const nextPending = getFilteredQueue().find((i) => (i.item_status || "unsent") === "unsent");
+          if (nextPending) {
+            state.selectedItemN = nextPending.n;
+            renderQueueWorkspace();
+          }
+        }
+      } catch {
+        showToast("Failed to update draft");
+      }
+    }
+
+    async function markLike(tweetId, status) {
+      try {
+        const res = await fetch(`/api/queue/${encodeURIComponent(state.currentFilename)}/like/${encodeURIComponent(tweetId)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status }),
+        });
+        if (!res.ok) throw new Error();
+        showToast(`Like target marked ${status}`);
+        await loadSelectedQueue();
+      } catch {
+        showToast("Failed to update like target");
+      }
+    }
+
+    async function openLinkInChrome(url) {
+      try {
+        const res = await fetch("/api/browser/execute", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ tap_link: url, open_in_new_tab: true }),
+        });
+        if (res.ok) showToast("Opened in attached @surdma Chrome");
+        else showToast("Chrome CDP error — click Verify CDP");
+      } catch {
+        showToast("Chrome CDP unreachable");
+      }
+    }
+
+    async function runViaAgent(n) {
+      const item = (state.currentQueueData.queue || []).find((i) => i.n === n);
+      if (!item) return;
+      const ta = document.getElementById("inspectorDraft");
+      if (ta && state.selectedItemN === n && ta.value !== item.text) {
+        await updateItem(n, item.item_status || "unsent", "Saved edits & opening in Chrome…", false);
+      }
+      const fresh = (state.currentQueueData.queue || []).find((i) => i.n === n);
+      if (fresh) await openLinkInChrome(fresh.tap_link);
+    }
+
+    function setCompType(type) {
+      state.compType = type;
+      document.querySelectorAll(".comp-type-btn").forEach((b) => {
+        const active = b.dataset.type === type;
+        b.className = `comp-type-btn h-7 px-3 rounded text-xs font-medium cursor-pointer ${
+          active ? "bg-elevated text-zinc-100" : "text-zinc-400 hover:text-zinc-200"
+        }`;
+      });
+      document.getElementById("compTweetIdWrap").classList.toggle("hidden", !(type === "reply" || type === "like" || type === "repost"));
+      document.getElementById("compThreadUrlWrap").classList.toggle("hidden", type !== "quote");
+      document.getElementById("compTextWrap").classList.toggle("hidden", !(type === "reply" || type === "quote" || type === "original"));
+    }
+
+    function updateCompCounter() {
+      const len = document.getElementById("compText").value.length;
+      const el = document.getElementById("compCounter");
+      el.textContent = `${len} / 280`;
+      el.className = `absolute bottom-2 right-3 font-mono text-[11px] tabular-nums ${
+        len > 280 ? "text-red-400 font-semibold" : len >= 260 ? "text-amber-400" : "text-zinc-500"
+      }`;
+    }
+
+    function clearComposer() {
+      document.getElementById("compTweetId").value = "";
+      document.getElementById("compThreadUrl").value = "";
+      document.getElementById("compText").value = "";
+      updateCompCounter();
+    }
+
+    async function buildManualIntent(useAttachedChrome) {
+      const payload = {
+        type: state.compType,
+        text: document.getElementById("compText").value,
+        tweet_id: document.getElementById("compTweetId").value.trim() || null,
+        thread_url: document.getElementById("compThreadUrl").value.trim() || null,
+      };
+      try {
+        const res = await fetch("/api/intent/build", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) return showToast(data.detail || "Check required fields");
+        if (useAttachedChrome) await openLinkInChrome(data.tap_link);
+        else window.open(data.tap_link, "_blank", "noopener,noreferrer");
+      } catch {
+        showToast("Failed to build X intent link");
+      }
+    }
+
+    loadState();
+    checkBrowser();
+  </script>
+</body>
+</html>

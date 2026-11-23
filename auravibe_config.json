@@ -1,0 +1,24 @@
+{
+  "account": "surdma",
+  "user_id": "4143323021",
+  "mode": "on-demand",
+  "niche_lock": true,
+  "browser": {
+    "tool": "agent-browser",
+    "session": "auravibe-b225eeac6ef5",
+    "auto_connect": true,
+    "pin_tab": true,
+    "tab_hint": "t4",
+    "target_url": "https://x.com/home",
+    "isolated_browser_allowed": false
+  },
+  "headless_mode": true,
+  "autonomous_mode": false,
+  "autonomous_controls": {
+    "auto_reply": true,
+    "auto_quote": false,
+    "auto_like": true,
+    "auto_original": false,
+    "stagger_minutes": 12
+  }
+}

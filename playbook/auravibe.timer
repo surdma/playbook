@@ -1,0 +1,10 @@
+[Unit]
+Description=AuraVibe midday draft timer (Africa/Lagos)
+
+[Timer]
+OnCalendar=*-*-* 12:30:00
+Persistent=true
+Unit=auravibe.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,9 @@
+# Secrets & browser sessions (never commit)
+.env
+x_storage_state.json
+*.auth-state.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/

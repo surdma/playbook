@@ -1,0 +1,403 @@
+{
+  "run": "on-demand",
+  "date": "2026-11-23",
+  "window": "11:40-12:44 Africa/Lagos",
+  "account": "surdma",
+  "user_id": "4143323021",
+  "status": "in_progress",
+  "note": "First live on-demand AuraVibe batch scouted directly from @surdma attached Chrome CDP session (headless/DOM mode). Strictly in-niche (Backend, AI/Agents, Crypto/Payments, Naija Tech).",
+  "goal": "Organic impressions and follower growth from fresh in-niche threads while staying strictly in @surdma voice.",
+  "queue": [
+    {
+      "n": 1,
+      "section": "Backend / AI",
+      "type": "reply",
+      "send_at": "11:40",
+      "handle": "levelsio",
+      "followers": null,
+      "tweet_id": "2124806688947781738",
+      "thread_url": "https://x.com/levelsio/status/2124806688947781738",
+      "posted_at_lagos": "11:06 WAT",
+      "posted_at_utc": "2026-11-23T10:06:06Z",
+      "age_when_found_min": 15,
+      "age_note": "Fresh (15m when scouted, 7K views, 10 replies, climbing)",
+      "flag_over_45": false,
+      "context": "Pieter posted about a Tor flood attack on his AI-spammer block list while he slept. Early thread (10 replies). Angle: practical edge-blocking observation.",
+      "text": "tor exit nodes are the easiest thing to block at the edge anyway, the fact they're burning effort trying to flood it tells you the list is actually hurting their scripts",
+      "variants": [
+        {
+          "label": "Option 1",
+          "angle": "Primary",
+          "text": "tor exit nodes are the easiest thing to block at the edge anyway, the fact they're burning effort trying to flood it tells you the list is actually hurting their scripts"
+        },
+        {
+          "label": "Option 2",
+          "angle": "Punchy",
+          "text": "nothing validates an anti-spam block list faster than bot operators wasting tor bandwidth trying to knock it offline"
+        },
+        {
+          "label": "Option 3",
+          "angle": "Builder",
+          "text": "blocking tor exit lists at cloudflare takes two minutes, so if they're trying to flood it instead of rotating clean ips you already broke their unit economics"
+        }
+      ],
+      "item_status": "skipped",
+      "tap_link": "https://x.com/intent/post?in_reply_to=2124806688947781738&text=tor%20exit%20nodes%20are%20the%20easiest%20thing%20to%20block%20at%20the%20edge%20anyway%2C%20the%20fact%20they%27re%20burning%20effort%20trying%20to%20flood%20it%20tells%20you%20the%20list%20is%20actually%20hurting%20their%20scripts",
+      "updated_at_utc": "2026-11-23T10:33:52.465868+00:00"
+    },
+    {
+      "n": 2,
+      "section": "Crypto / Backend",
+      "type": "reply",
+      "send_at": "11:48",
+      "handle": "CoinDesk",
+      "followers": null,
+      "tweet_id": "2124803678414516461",
+      "thread_url": "https://x.com/CoinDesk/status/2124803678414516461",
+      "posted_at_lagos": "10:54 WAT",
+      "posted_at_utc": "2026-11-23T09:54:08Z",
+      "age_when_found_min": 27,
+      "age_note": "Fresh (27m when scouted, 12K views, 27 replies)",
+      "flag_over_45": false,
+      "context": "Kraken CAD order book broke down overnight, wicking BTC to $17K while global held ~$58K; Kraken says trades stand. Angle: matching-engine circuit breaker take.",
+      "text": "thin fiat pairs with no circuit breaker on the matching engine are always one bad order away from this. whoever left a resting limit bid at 17k just woke up rich",
+      "variants": [
+        {
+          "label": "Option 1",
+          "angle": "Primary",
+          "text": "thin fiat pairs with no circuit breaker on the matching engine are always one bad order away from this. whoever left a resting limit bid at 17k just woke up rich"
+        },
+        {
+          "label": "Option 2",
+          "angle": "Punchy",
+          "text": "imagine waking up to a filled 17k btc limit order on a thin cad pair and the exchange actually lets you keep it"
+        },
+        {
+          "label": "Option 3",
+          "angle": "Builder",
+          "text": "this is why every matching engine needs price-band circuit breakers on illiquid fiat books. one fat-finger market sell shouldn't clear the whole book down 70%"
+        }
+      ],
+      "item_status": "unsent",
+      "tap_link": "https://x.com/intent/post?in_reply_to=2124803678414516461&text=thin%20fiat%20pairs%20with%20no%20circuit%20breaker%20on%20the%20matching%20engine%20are%20always%20one%20bad%20order%20away%20from%20this.%20whoever%20left%20a%20resting%20limit%20bid%20at%2017k%20just%20woke%20up%20rich"
+    },
+    {
+      "n": 3,
+      "section": "Crypto / Payments",
+      "type": "reply",
+      "send_at": "11:56",
+      "handle": "Cointelegraph",
+      "followers": null,
+      "tweet_id": "2124809427643428925",
+      "thread_url": "https://x.com/Cointelegraph/status/2124809427643428925",
+      "posted_at_lagos": "11:16 WAT",
+      "posted_at_utc": "2026-11-23T10:16:59Z",
+      "age_when_found_min": 4,
+      "age_note": "Very fresh (4m when scouted, 14K views, 6 replies, climbing)",
+      "flag_over_45": false,
+      "context": "Kiyosaki backs buying BTC/ETH directly instead of ETFs as a hedge against currency debasement. Early thread (6 replies). Angle: self-custody vs IOU reality.",
+      "text": "etfs are fine if you just want price exposure on a brokerage screen, but if your whole thesis is hedging a bank freeze or currency crash then holding an iou misses the point",
+      "variants": [
+        {
+          "label": "Option 1",
+          "angle": "Primary",
+          "text": "etfs are fine if you just want price exposure on a brokerage screen, but if your whole thesis is hedging a bank freeze or currency crash then holding an iou misses the point"
+        },
+        {
+          "label": "Option 2",
+          "angle": "Punchy",
+          "text": "if your hedge against the banking system sits inside a brokerage account, you don't have a hedge, you have a ticker"
+        },
+        {
+          "label": "Option 3",
+          "angle": "Builder",
+          "text": "etfs solve institutional compliance, not sovereignty. anyone who has lived through capital controls or bank limits knows the difference between a spot ticker and self-custody"
+        }
+      ],
+      "item_status": "sent",
+      "tap_link": "https://x.com/intent/post?in_reply_to=2124809427643428925&text=etfs%20are%20fine%20if%20you%20just%20want%20price%20exposure%20on%20a%20brokerage%20screen%2C%20but%20if%20your%20whole%20thesis%20is%20hedging%20a%20bank%20freeze%20or%20currency%20crash%20then%20holding%20an%20iou%20misses%20the%20point",
+      "updated_at_utc": "2026-11-23T10:35:29.917712+00:00"
+    },
+    {
+      "n": 4,
+      "section": "AI / Dev Tools",
+      "type": "reply",
+      "send_at": "12:04",
+      "handle": "cyrilXBT",
+      "followers": null,
+      "tweet_id": "2124805207393767474",
+      "thread_url": "https://x.com/cyrilXBT/status/2124805207393767474",
+      "posted_at_lagos": "11:00 WAT",
+      "posted_at_utc": "2026-11-23T10:00:13Z",
+      "age_when_found_min": 21,
+      "age_note": "Fresh (21m when scouted, 2.1K views, 4 replies)",
+      "flag_over_45": false,
+      "context": "Blender core team packaged 3D pipeline into 28 Skills for Claude Code/Codex. Early thread (4 replies). Angle: skills vs GUI clicking reliability.",
+      "text": "packaging domain workflows into skills is probably the cleanest way agents are eating complex desktop software. way more reliable than making a model click around a blender gui",
+      "variants": [
+        {
+          "label": "Option 1",
+          "angle": "Primary",
+          "text": "packaging domain workflows into skills is probably the cleanest way agents are eating complex desktop software. way more reliable than making a model click around a blender gui"
+        },
+        {
+          "label": "Option 2",
+          "angle": "Punchy",
+          "text": "structured skills beat vision-based gui clicking every single time. you get deterministic tool calls instead of watching an agent miss a tiny blender button"
+        },
+        {
+          "label": "Option 3",
+          "angle": "Builder",
+          "text": "this is the real blueprint for legacy desktop apps: expose the internal api as composable skills instead of forcing models to drive a mouse like a human"
+        }
+      ],
+      "item_status": "unsent",
+      "tap_link": "https://x.com/intent/post?in_reply_to=2124805207393767474&text=packaging%20domain%20workflows%20into%20skills%20is%20probably%20the%20cleanest%20way%20agents%20are%20eating%20complex%20desktop%20software.%20way%20more%20reliable%20than%20making%20a%20model%20click%20around%20a%20blender%20gui"
+    },
+    {
+      "n": 5,
+      "section": "AI Coding / Backend",
+      "type": "reply",
+      "send_at": "12:12",
+      "handle": "RoundtableSpace",
+      "followers": null,
+      "tweet_id": "2124801378673721584",
+      "thread_url": "https://x.com/RoundtableSpace/status/2124801378673721584",
+      "posted_at_lagos": "10:45 WAT",
+      "posted_at_utc": "2026-11-23T09:45:00Z",
+      "age_when_found_min": 36,
+      "age_note": "Active (36m when scouted, 14K views, 7 replies)",
+      "flag_over_45": false,
+      "context": "Prompt for auditing messy repos in Claude Code/Codex: delete before simplify. Angle: real backend warning about webhook handlers looking unused to static analysis.",
+      "text": "solid prompt for finding dead weight, just don't let it auto delete anything without running tests first. models love calling a webhook handler unused because nothing imports it directly",
+      "variants": [
+        {
+          "label": "Option 1",
+          "angle": "Primary",
+          "text": "solid prompt for finding dead weight, just don't let it auto delete anything without running tests first. models love calling a webhook handler unused because nothing imports it directly"
+        },
+        {
+          "label": "Option 2",
+          "angle": "Punchy",
+          "text": "great audit prompt, just keep it read-only on the first pass. coding agents will happily delete a cron job or webhook route because nothing imports it"
+        },
+        {
+          "label": "Option 3",
+          "angle": "Builder",
+          "text": "delete before simplify is the right order, just make sure you feed it your route table and background workers first so it doesn't nuke dynamic entry points"
+        }
+      ],
+      "item_status": "unsent",
+      "tap_link": "https://x.com/intent/post?in_reply_to=2124801378673721584&text=solid%20prompt%20for%20finding%20dead%20weight%2C%20just%20don%27t%20let%20it%20auto%20delete%20anything%20without%20running%20tests%20first.%20models%20love%20calling%20a%20webhook%20handler%20unused%20because%20nothing%20imports%20it%20directly"
+    },
+    {
+      "n": 6,
+      "section": "Naija Tech / AI",
+      "type": "reply",
+      "send_at": "12:20",
+      "handle": "Tech_babby",
+      "followers": null,
+      "tweet_id": "2124799689870430341",
+      "thread_url": "https://x.com/Tech_babby/status/2124799689870430341",
+      "posted_at_lagos": "10:38 WAT",
+      "posted_at_utc": "2026-11-23T09:38:17Z",
+      "age_when_found_min": 43,
+      "age_note": "Following account (43m when scouted, 1.5K views, 2 replies)",
+      "flag_over_45": false,
+      "context": "From @surdma Following feed: advice to adopt AI across tech workflows heading into 2027. Angle: AI speed paired with 2am debugging fundamentals.",
+      "text": "100% agree on using it daily, the catch is you still need to understand what the code is doing when prod breaks at 2am. ai gets you to a first draft fast, fundamentals keep it alive",
+      "variants": [
+        {
+          "label": "Option 1",
+          "angle": "Primary",
+          "text": "100% agree on using it daily, the catch is you still need to understand what the code is doing when prod breaks at 2am. ai gets you to a first draft fast, fundamentals keep it alive"
+        },
+        {
+          "label": "Option 2",
+          "angle": "Punchy",
+          "text": "ai is a massive multiplier if you already know how systems fail. without the fundamentals it just helps you ship bugs faster"
+        },
+        {
+          "label": "Option 3",
+          "angle": "Builder",
+          "text": "using ai daily is table stakes now, the real edge is knowing how to review, debug and architect what it spits out when traffic actually hits"
+        }
+      ],
+      "item_status": "unsent",
+      "tap_link": "https://x.com/intent/post?in_reply_to=2124799689870430341&text=100%25%20agree%20on%20using%20it%20daily%2C%20the%20catch%20is%20you%20still%20need%20to%20understand%20what%20the%20code%20is%20doing%20when%20prod%20breaks%20at%202am.%20ai%20gets%20you%20to%20a%20first%20draft%20fast%2C%20fundamentals%20keep%20it%20alive"
+    },
+    {
+      "n": 7,
+      "section": "Naija Tech / Infra",
+      "type": "quote",
+      "send_at": "12:28",
+      "handle": "techbooky",
+      "followers": null,
+      "tweet_id": "2124810361035472903",
+      "thread_url": "https://x.com/techbooky/status/2124810361035472903",
+      "posted_at_lagos": "11:20 WAT",
+      "posted_at_utc": "2026-11-23T10:20:41Z",
+      "age_when_found_min": 1,
+      "age_note": "Breaking (1m when scouted)",
+      "flag_over_45": false,
+      "context": "Lagos targeting 6,000km fibre network and 10% public procurement for startups. Worth quoting onto @surdma timeline with Lagos infra + invoice reality.",
+      "text": "6,000km of fibre across lagos would quietly fix more startup headaches than ten grant programs. the 10% public procurement piece only works if payment timelines don't kill small teams waiting 9 months for an invoice",
+      "variants": [
+        {
+          "label": "Option 1",
+          "angle": "Primary",
+          "text": "6,000km of fibre across lagos would quietly fix more startup headaches than ten grant programs. the 10% public procurement piece only works if payment timelines don't kill small teams waiting 9 months for an invoice"
+        },
+        {
+          "label": "Option 2",
+          "angle": "Punchy",
+          "text": "cheap reliable fibre across lagos is huge. just hope the 10% startup procurement comes with net-30 payouts and not 12-month government invoice purgatory"
+        },
+        {
+          "label": "Option 3",
+          "angle": "Builder",
+          "text": "fibre infra + public procurement is the exact combo lagos startups need, as long as small teams can actually survive the payment cycle without taking a loan"
+        }
+      ],
+      "item_status": "unsent",
+      "tap_link": "https://x.com/intent/post?text=6%2C000km%20of%20fibre%20across%20lagos%20would%20quietly%20fix%20more%20startup%20headaches%20than%20ten%20grant%20programs.%20the%2010%25%20public%20procurement%20piece%20only%20works%20if%20payment%20timelines%20don%27t%20kill%20small%20teams%20waiting%209%20months%20for%20an%20invoice%20https%3A%2F%2Fx.com%2Ftechbooky%2Fstatus%2F2124810361035472903"
+    },
+    {
+      "n": 8,
+      "section": "Backend / Payments",
+      "type": "original",
+      "send_at": "12:36",
+      "handle": "surdma",
+      "followers": null,
+      "tweet_id": null,
+      "thread_url": null,
+      "posted_at_lagos": null,
+      "posted_at_utc": null,
+      "age_when_found_min": null,
+      "age_note": "Optional original - send after replies",
+      "flag_over_45": false,
+      "context": "Short backend/payments observation grounded in Lagos network reality. Optional.",
+      "text": "half of backend engineering is just making sure a user clicking pay twice on bad lagos network doesn't charge their card twice.",
+      "variants": [
+        {
+          "label": "Option 1",
+          "angle": "Primary",
+          "text": "half of backend engineering is just making sure a user clicking pay twice on bad lagos network doesn't charge their card twice."
+        },
+        {
+          "label": "Option 2",
+          "angle": "Punchy",
+          "text": "you don't truly appreciate idempotency keys until your checkout handles 3g network retries during lagos rush hour."
+        },
+        {
+          "label": "Option 3",
+          "angle": "Builder",
+          "text": "most payment bugs in production aren't complex math. they're missing idempotency keys, flaky mobile networks, and webhook retries arriving out of order."
+        }
+      ],
+      "item_status": "unsent",
+      "tap_link": "https://x.com/intent/post?text=half%20of%20backend%20engineering%20is%20just%20making%20sure%20a%20user%20clicking%20pay%20twice%20on%20bad%20lagos%20network%20doesn%27t%20charge%20their%20card%20twice."
+    },
+    {
+      "n": 9,
+      "section": "AI Coding / Backend",
+      "type": "original",
+      "send_at": "12:44",
+      "handle": "surdma",
+      "followers": null,
+      "tweet_id": null,
+      "thread_url": null,
+      "posted_at_lagos": null,
+      "posted_at_utc": null,
+      "age_when_found_min": null,
+      "age_note": "Optional original - send after replies",
+      "flag_over_45": false,
+      "context": "Short coding-agent vs production-reality take. Optional.",
+      "text": "coding agents made writing the first 80% of a feature cheap. the other 20% where edge cases, retries and state drift live is still all on you.",
+      "variants": [
+        {
+          "label": "Option 1",
+          "angle": "Primary",
+          "text": "coding agents made writing the first 80% of a feature cheap. the other 20% where edge cases, retries and state drift live is still all on you."
+        },
+        {
+          "label": "Option 2",
+          "angle": "Punchy",
+          "text": "ai writes the happy path in 30 seconds. production still punishes you for every retry, race condition and timeout you didn't think through."
+        },
+        {
+          "label": "Option 3",
+          "angle": "Builder",
+          "text": "the bottleneck in software engineering moved from typing code to knowing which edge cases will quietly corrupt state three weeks after launch."
+        }
+      ],
+      "item_status": "unsent",
+      "tap_link": "https://x.com/intent/post?text=coding%20agents%20made%20writing%20the%20first%2080%25%20of%20a%20feature%20cheap.%20the%20other%2020%25%20where%20edge%20cases%2C%20retries%20and%20state%20drift%20live%20is%20still%20all%20on%20you."
+    }
+  ],
+  "spare_replies_and_quotes": [
+    {
+      "handle": "Cointelegraph",
+      "tweet_id": "2124797846427689378",
+      "thread_url": "https://x.com/Cointelegraph/status/2124797846427689378",
+      "flag_over_45": true,
+      "context": "Ripple RLUSD overtakes USD1 at $2.87B supply (50m old, 26K views, 55 replies).",
+      "text": "stablecoin growth is mostly distribution and settlement rails now, not hype. whichever issuer gets cleanest fiat off-ramps keeps the volume",
+      "tap_link": "https://x.com/intent/post?in_reply_to=2124797846427689378&text=stablecoin%20growth%20is%20mostly%20distribution%20and%20settlement%20rails%20now%2C%20not%20hype.%20whichever%20issuer%20gets%20cleanest%20fiat%20off-ramps%20keeps%20the%20volume"
+    },
+    {
+      "handle": "levelsio",
+      "tweet_id": "2124809062022095119",
+      "thread_url": "https://x.com/levelsio/status/2124809062022095119",
+      "flag_over_45": false,
+      "context": "BlockedForAIReply.com donated to levelsio (6m old, 3.4K views, 3 replies). Spare so we do not double-reply to levelsio.",
+      "text": "the funniest part is half the accounts getting flagged are using the exact same three openers on every single tech thread",
+      "tap_link": "https://x.com/intent/post?in_reply_to=2124809062022095119&text=the%20funniest%20part%20is%20half%20the%20accounts%20getting%20flagged%20are%20using%20the%20exact%20same%20three%20openers%20on%20every%20single%20tech%20thread"
+    }
+  ],
+  "likes": [
+    {
+      "handle": "levelsio",
+      "tweet_id": "2124806688947781738",
+      "why": "Reply target #1 (Backend / AI)",
+      "tap_link": "https://x.com/intent/like?tweet_id=2124806688947781738",
+      "status": "done"
+    },
+    {
+      "handle": "CoinDesk",
+      "tweet_id": "2124803678414516461",
+      "why": "Reply target #2 (Crypto / Backend)",
+      "tap_link": "https://x.com/intent/like?tweet_id=2124803678414516461",
+      "status": "unsent"
+    },
+    {
+      "handle": "Cointelegraph",
+      "tweet_id": "2124809427643428925",
+      "why": "Reply target #3 (Crypto / Payments)",
+      "tap_link": "https://x.com/intent/like?tweet_id=2124809427643428925",
+      "status": "unsent"
+    },
+    {
+      "handle": "cyrilXBT",
+      "tweet_id": "2124805207393767474",
+      "why": "Reply target #4 (AI / Dev Tools)",
+      "tap_link": "https://x.com/intent/like?tweet_id=2124805207393767474",
+      "status": "unsent"
+    },
+    {
+      "handle": "RoundtableSpace",
+      "tweet_id": "2124801378673721584",
+      "why": "Reply target #5 (AI Coding / Backend)",
+      "tap_link": "https://x.com/intent/like?tweet_id=2124801378673721584",
+      "status": "unsent"
+    },
+    {
+      "handle": "Tech_babby",
+      "tweet_id": "2124799689870430341",
+      "why": "Reply target #6 (Naija Tech / AI)",
+      "tap_link": "https://x.com/intent/like?tweet_id=2124799689870430341",
+      "status": "unsent"
+    }
+  ],
+  "reposts": []
+}

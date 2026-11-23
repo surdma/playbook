@@ -1,0 +1,23 @@
+# AuraVibe + TheBuzter cron. Times are Africa/Lagos.
+# Copy to /etc/cron.d/auravibe after editing the user and paths.
+# The scripts only COLLECT and DRAFT. They must not post.
+
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+CRON_TZ=Africa/Lagos
+MAILTO=""
+
+# On-demand is the current default (from 21 Nov 2026). Uncomment only if
+# you want the old scheduled cadence back.
+
+# Old 3x daily (reset 10 Nov 2026 from the timing study):
+# 30 8  * * *  auravibe  /home/USER/auravibe/playbook/run_batch.sh morning
+# 30 12 * * *  auravibe  /home/USER/auravibe/playbook/run_batch.sh midday
+# 0  18 * * *  auravibe  /home/USER/auravibe/playbook/run_batch.sh evening
+
+# 2x daily used 20 Nov 2026 (midday backend+AI, evening crypto+blockchain):
+# 30 12 * * *  auravibe  /home/USER/auravibe/playbook/run_batch.sh midday
+# 0  18 * * *  auravibe  /home/USER/auravibe/playbook/run_batch.sh evening
+
+# TheBuzter inbound, weekdays around 19:00 Lagos (from 20 Nov: weekdays only):
+# 0  19 * * 1-5  auravibe  /home/USER/auravibe/playbook/run_batch.sh thebuzter

@@ -1,0 +1,60 @@
+{
+  "https://x.com/levelsio/status/2124806688947781738": [
+    {
+      "index": 0,
+      "metrics": {
+        "like": "76",
+        "reply": "10",
+        "retweet": "9"
+      },
+      "text": "A big Tor flood attack today on my block list while I was sleeping\n\nAI spammers are very very very angry we're uncovering their massive spam network on X!",
+      "user": "@levelsio @levelsio"
+    }
+  ],
+  "https://x.com/Cointelegraph/status/2124809427643428925": [
+    {
+      "index": 0,
+      "metrics": {
+        "like": "19",
+        "reply": "6",
+        "retweet": "4"
+      },
+      "text": " INSIGHT: Robert Kiyosaki backs buying Bitcoin and Ether directly, rather than through ETFs, as a hedge against money printing and currency debasement.\n\nHe warns the next financial crash could be worse than 2008.",
+      "user": "Cointelegraph @Cointelegraph"
+    }
+  ],
+  "https://x.com/CoinDesk/status/2124803678414516461": {
+    "error": "Command '['C:\\\\Users\\\\olaitan\\\\AppData\\\\Roaming\\\\npm\\\\agent-browser.CMD', '--session', 'auravibe-b225eeac6ef5', '--auto-connect', '--pin-tab', 'open', 'https://x.com/CoinDesk/status/2124803678414516461']' timed out after 25 seconds"
+  },
+  "https://x.com/cyrilXBT/status/2124805207393767474": {
+    "error": "Command '['C:\\\\Users\\\\olaitan\\\\AppData\\\\Roaming\\\\npm\\\\agent-browser.CMD', '--session', 'auravibe-b225eeac6ef5', '--auto-connect', '--pin-tab', 'open', 'https://x.com/cyrilXBT/status/2124805207393767474']' timed out after 25 seconds"
+  },
+  "https://x.com/RoundtableSpace/status/2124801378673721584": {
+    "error": "Command '['C:\\\\Users\\\\olaitan\\\\AppData\\\\Roaming\\\\npm\\\\agent-browser.CMD', '--session', 'auravibe-b225eeac6ef5', '--auto-connect', '--pin-tab', 'open', 'https://x.com/RoundtableSpace/status/2124801378673721584']' timed out after 25 seconds"
+  },
+  "https://x.com/Tech_babby/status/2124799689870430341": [
+    {
+      "index": 0,
+      "metrics": {
+        "like": "11",
+        "reply": "2",
+        "retweet": "2"
+      },
+      "text": "If you plan to succeed in the Tech space in 2027, please AI to whatever you do.\n\nThe industry has changed. Let me break down a few things you should start doing",
+      "user": "Tech_baby @Tech_babby"
+    }
+  ],
+  "https://x.com/Cointelegraph/status/2124797846427689378": [
+    {
+      "index": 0,
+      "metrics": {
+        "like": "314",
+        "reply": "55",
+        "retweet": "41"
+      },
+      "text": " NEW: Ripple's \n$RLUSD\n overtakes Trump's USD1 stablecoin by circulating supply, hitting a record $2.87B.",
+      "user": "Cointelegraph @Cointelegraph"
+    }
+  ],
+  "https://x.com/techbooky/status/2124810361035472903": []
+}

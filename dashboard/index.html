@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraVibe — @surdma</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ea580c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect width='24' height='24' rx='5' fill='%23131316' stroke='none'/%3E%3Cpath d='M5 9V6a1 1 0 0 1 1-1h3'/%3E%3Cpath d='M15 5h3a1 1 0 0 1 1 1v3'/%3E%3Cpath d='M19 15v3a1 1 0 0 1-1 1h-3'/%3E%3Cpath d='M9 19H6a1 1 0 0 1-1-1v-3'/%3E%3Crect x='9.5' y='9.5' width='5' height='5' rx='1' fill='%23ea580c' stroke='none'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <!-- Flowbite CSS + Tailwind CSS v3 Play CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
+          },
+          colors: {
+            canvas: '#0c0c0e',
+            inset: '#101013',
+            surface: '#131316',
+            elevated: '#1a1a1f',
+            input: '#0e0e11',
+            hover: '#212128',
+            line: '#232329',
+            lineDefault: '#2b2b33',
+            lineStrong: '#3a3a45',
+            accent: {
+              DEFAULT: '#ea580c',
+              hover: '#f97316',
+              pressed: '#c2410c',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style type="text/tailwindcss">
+    @layer base {
+      html, body {
+        @apply bg-canvas text-zinc-100 antialiased selection:bg-accent/25 selection:text-zinc-50 min-h-dvh;
+      }
+      ::-webkit-scrollbar { width: 8px; height: 8px; }
+      ::-webkit-scrollbar-track { background: #0c0c0e; }
+      ::-webkit-scrollbar-thumb { background: #2b2b33; border-radius: 4px; }
+      ::-webkit-scrollbar-thumb:hover { background: #3a3a45; }
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .prose-md h1 { @apply text-xl font-semibold text-zinc-100 tracking-tight mb-3 mt-0; }
+    .prose-md h2 { @apply text-base font-semibold text-zinc-100 tracking-tight mt-6 mb-2.5 pb-1.5 border-b border-line; }
+    .prose-md h3 { @apply text-sm font-semibold text-zinc-200 mt-4 mb-1.5; }
+    .prose-md p { @apply text-sm text-zinc-300 leading-relaxed my-2; }
+    .prose-md ul { @apply list-disc pl-5 my-2 space-y-1 text-sm text-zinc-300; }
+    .prose-md strong { @apply text-zinc-100 font-semibold; }
+    .prose-md a { @apply text-orange-400 hover:underline; }
+    .prose-md code { @apply font-mono text-xs bg-input border border-line px-1.5 py-0.5 rounded text-zinc-200; }
+    .prose-md blockquote { @apply border-l-2 border-accent pl-3.5 my-3 text-sm text-zinc-400; }
+    .prose-md hr { @apply border-t border-line my-5; }
+    .prose-md table { @apply w-full text-left border-collapse my-3 text-xs; }
+    .prose-md th { @apply text-[11px] uppercase tracking-wider text-zinc-500 font-semibold py-2 px-2.5 border-b border-line; }
+    .prose-md td { @apply py-2 px-2.5 border-b border-line/60 text-zinc-300; }
+  </style>
+</head>
+<body class="bg-canvas text-zinc-100 font-sans text-sm">
+
+  <!-- Mobile Top Navbar (visible < lg) -->
+  <header class="lg:hidden sticky top-0 z-30 h-14 bg-surface border-b border-line px-4 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <button type="button" onclick="toggleMobileSidebar(true)" aria-controls="sidebar-drawer" aria-label="Open navigation"
+        class="w-9 h-9 rounded-md bg-input border border-lineDefault text-zinc-300 hover:text-zinc-100 inline-flex items-center justify-center cursor-pointer">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+      <span class="text-sm font-semibold tracking-tight text-zinc-100">AuraVibe</span>
+      <span class="font-mono text-xs text-zinc-500">@surdma</span>
+    </div>
+    <button type="button" onclick="loadState(true)" aria-label="Refresh batches"
+      class="w-9 h-9 rounded-md bg-input border border-lineDefault text-zinc-400 hover:text-zinc-100 inline-flex items-center justify-center cursor-pointer">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+    </button>
+  </header>
+
+  <!-- Mobile Drawer Scrim -->
+  <div id="drawerScrim" onclick="toggleMobileSidebar(false)" class="hidden fixed inset-0 z-30 bg-black/65 lg:hidden"></div>
+
+  <!-- App Shell: Persistent 232px Left Sidebar + Full-Width Fluid Main Workspace -->
+  <div class="grid grid-cols-1 lg:grid-cols-[232px_minmax(0,1fr)] min-h-dvh">
+
+    <!-- Left Sidebar (Flowbite Sidebar + Drawer pattern, styled to AuraVibe Warm Obsidian) -->
+    <aside id="sidebar-drawer" aria-label="Primary navigation"
+      class="fixed lg:sticky top-0 left-0 z-40 h-dvh w-[264px] lg:w-[232px] -translate-x-full lg:translate-x-0 transition-transform duration-200 bg-surface border-r border-line flex flex-col px-3 pt-4 pb-3.5 overflow-y-auto">
+
+      <!-- Brand Row -->
+      <div class="flex items-center justify-between gap-2 px-1.5 mb-4">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-elevated border border-lineDefault grid place-items-center shrink-0" aria-hidden="true">
+            <svg class="w-4 h-4 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 9V5a1 1 0 0 1 1-1h4"/><path d="M15 4h4a1 1 0 0 1 1 1v4"/>
+              <path d="M20 15v4a1 1 0 0 1-1 1h-4"/><path d="M9 20H5a1 1 0 0 1-1-1v-4"/>
+              <rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="leading-tight min-w-0">
+            <div class="text-[15px] font-bold tracking-tight text-zinc-100">AuraVibe</div>
+            <div class="font-mono text-[11.5px] text-zinc-500">@surdma</div>
+          </div>
+        </div>
+        <button type="button" onclick="toggleMobileSidebar(false)" aria-label="Close menu"
+          class="lg:hidden w-8 h-8 rounded-md bg-elevated border border-lineDefault text-zinc-400 hover:text-zinc-100 inline-flex items-center justify-center cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Batch Selector + Refresh -->
+      <div class="flex items-center gap-1.5 px-1 mb-4">
+        <div class="relative flex-1 min-w-0">
+          <select id="batchSelect" aria-label="Select AuraVibe batch" onchange="loadSelectedQueue()"
+            class="w-full h-8.5 py-1.5 pl-2.5 pr-6 appearance-none bg-input border border-lineDefault hover:border-lineStrong rounded-md text-[11.5px] font-medium tracking-tight text-zinc-100 focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent cursor-pointer truncate">
+          </select>
+          <svg class="w-3.5 h-3.5 text-zinc-500 pointer-events-none absolute right-2 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <button id="refreshBtn" type="button" onclick="loadState(true)" title="Refresh batches" aria-label="Refresh batches"
+          class="w-8 h-8 shrink-0 rounded-md bg-input border border-lineDefault hover:border-lineStrong hover:bg-elevated text-zinc-400 hover:text-zinc-100 inline-flex items-center justify-center transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+        </button>
+      </div>
+
+      <!-- Primary Navigation -->
+      <nav class="flex flex-col gap-0.5 mb-5" role="tablist" aria-label="Workspace views">
+        <button id="navQueue" role="tab" aria-selected="true" onclick="switchView('queue')"
+          class="nav-item relative flex items-center justify-between w-full h-9 pl-3 pr-2.5 rounded-md bg-elevated text-zinc-100 text-[13.5px] font-medium transition cursor-pointer">
+          <span class="nav-accent absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-accent"></span>
+          <span class="inline-flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-zinc-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="14" y2="13"/></svg>
+            Queue
+          </span>
+          <span id="countQueue" class="font-mono text-[11px] tabular-nums min-w-[20px] h-[18px] px-1.5 rounded bg-hover border border-lineDefault text-zinc-100 inline-flex items-center justify-center">0</span>
+        </button>
+
+        <button id="navLikes" role="tab" aria-selected="false" onclick="switchView('likes')"
+          class="nav-item relative flex items-center justify-between w-full h-9 pl-3 pr-2.5 rounded-md text-zinc-400 hover:bg-white/[0.03] hover:text-zinc-100 text-[13.5px] font-medium transition cursor-pointer">
+          <span class="nav-accent hidden absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-accent"></span>
+          <span class="inline-flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            Likes
+          </span>
+          <span id="countLikes" class="font-mono text-[11px] tabular-nums min-w-[20px] h-[18px] px-1.5 rounded bg-input border border-line text-zinc-400 inline-flex items-center justify-center">0</span>
+        </button>
+
+        <button id="navSpares" role="tab" aria-selected="false" onclick="switchView('spares')"
+          class="nav-item relative flex items-center justify-between w-full h-9 pl-3 pr-2.5 rounded-md text-zinc-400 hover:bg-white/[0.03] hover:text-zinc-100 text-[13.5px] font-medium transition cursor-pointer">
+          <span class="nav-accent hidden absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-accent"></span>
+          <span class="inline-flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            Spares
+          </span>
+          <span id="countSpares" class="font-mono text-[11px] tabular-nums min-w-[20px] h-[18px] px-1.5 rounded bg-input border border-line text-zinc-400 inline-flex items-center justify-center">0</span>
+        </button>
+
+        <button id="navReport" role="tab" aria-selected="false" onclick="switchView('report')"
+          class="nav-item relative flex items-center justify-between w-full h-9 pl-3 pr-2.5 rounded-md text-zinc-400 hover:bg-white/[0.03] hover:text-zinc-100 text-[13.5px] font-medium transition cursor-pointer">
+          <span class="nav-accent hidden absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-accent"></span>
+          <span class="inline-flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+            Report
+          </span>
+        </button>
+
+        <button id="navComposer" role="tab" aria-selected="false" onclick="switchView('composer')"
+          class="nav-item relative flex items-center justify-between w-full h-9 pl-3 pr-2.5 rounded-md text-zinc-400 hover:bg-white/[0.03] hover:text-zinc-100 text-[13.5px] font-medium transition cursor-pointer">
+          <span class="nav-accent hidden absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-accent"></span>
+          <span class="inline-flex items-center gap-2.5">
+            <svg class="w-4 h-4 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            Composer
+          </span>
+        </button>
+      </nav>
+
+      <!-- Compact Batch Summary Widget (eliminates sidebar dead void with useful telemetry) -->
+      <div class="mx-1 mb-4 rounded-lg bg-input border border-line p-3 space-y-2">
+        <div class="flex items-center justify-between">
+          <span class="text-[10.5px] font-semibold uppercase tracking-wider text-zinc-500">Batch Signal</span>
+          <span id="sidebarBatchStatus" class="font-mono text-[10.5px] text-zinc-400 capitalize">unsent</span>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5 text-center">
+          <div class="rounded bg-surface border border-line/80 py-1.5">
+            <div id="statPrime" class="font-mono text-xs font-semibold text-emerald-400 tabular-nums">0</div>
+            <div class="text-[9.5px] text-zinc-500 uppercase">Prime</div>
+          </div>
+          <div class="rounded bg-surface border border-line/80 py-1.5">
+            <div id="statPending" class="font-mono text-xs font-semibold text-zinc-200 tabular-nums">0</div>
+            <div class="text-[9.5px] text-zinc-500 uppercase">Left</div>
+          </div>
+          <div class="rounded bg-surface border border-line/80 py-1.5">
+            <div id="statSent" class="font-mono text-xs font-semibold text-zinc-200 tabular-nums">0</div>
+            <div class="text-[9.5px] text-zinc-500 uppercase">Sent</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Runtime Controls Footer -->
+      <div class="mt-auto pt-3.5 border-t border-line space-y-2.5">
+        <div class="flex items-center justify-between px-1.5">
+          <h2 class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Runtime</h2>
+          <button type="button" onclick="checkBrowser()" class="text-[11px] font-medium text-zinc-500 hover:text-zinc-200 px-1.5 py-0.5 rounded hover:bg-elevated transition cursor-pointer">Verify CDP</button>
+        </div>
+
+        <button type="button" id="cdpStatusBtn" onclick="checkBrowser()" title="Click to re-verify live Chrome DevTools CDP attachment"
+          class="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md bg-input border border-line hover:border-lineDefault text-xs text-zinc-400 transition cursor-pointer">
+          <span id="cdpDot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+          <span id="cdpLabel" class="truncate">Checking Chrome CDP…</span>
+        </button>
+
+        <!-- Flowbite Toggle Switches (Restyled to Warm Obsidian + Locked Accent) -->
+        <div class="space-y-1.5 px-1">
+          <div class="flex items-center justify-between py-1">
+            <label for="toggleAuto" class="text-xs text-zinc-400 hover:text-zinc-200 cursor-pointer select-none">Autonomous Mode</label>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="toggleAuto" class="sr-only peer" onchange="onAutonomousToggle()" />
+              <div class="w-9 h-5 bg-elevated border border-lineDefault rounded-full peer peer-checked:bg-accent peer-checked:border-accent peer-focus-visible:ring-2 peer-focus-visible:ring-accent transition"></div>
+              <div class="absolute left-[3px] top-[3px] w-3.5 h-3.5 bg-zinc-500 rounded-full transition peer-checked:translate-x-4 peer-checked:bg-white"></div>
+            </label>
+          </div>
+
+          <!-- Expandable Autonomous Sub-controls -->
+          <div id="autoSubpanel" class="hidden rounded-md bg-input border border-line p-2.5 space-y-2">
+            <div class="grid grid-cols-2 gap-1.5 text-[11.5px] text-zinc-400">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="autoReply" class="rounded bg-surface border-lineDefault text-accent focus:ring-accent" onchange="saveToggles()" /> Replies</label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="autoQuote" class="rounded bg-surface border-lineDefault text-accent focus:ring-accent" onchange="saveToggles()" /> Quotes</label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="autoLike" class="rounded bg-surface border-lineDefault text-accent focus:ring-accent" onchange="saveToggles()" /> Likes</label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="autoOriginal" class="rounded bg-surface border-lineDefault text-accent focus:ring-accent" onchange="saveToggles()" /> Originals</label>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-line text-[11.5px] text-zinc-400">
+              <label for="staggerMin">Stagger (min)</label>
+              <input type="number" id="staggerMin" min="5" max="60" value="12" onchange="saveToggles()"
+                class="w-14 h-6 px-1.5 rounded bg-surface border border-lineDefault font-mono text-xs text-right text-zinc-100 tabular-nums" />
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between py-1">
+            <label for="toggleHeadless" class="text-xs text-zinc-400 hover:text-zinc-200 cursor-pointer select-none">Headless Snapshot</label>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="toggleHeadless" class="sr-only peer" onchange="saveToggles()" />
+              <div class="w-9 h-5 bg-elevated border border-lineDefault rounded-full peer peer-checked:bg-[#2f2f38] peer-checked:border-lineStrong peer-focus-visible:ring-2 peer-focus-visible:ring-accent transition"></div>
+              <div class="absolute left-[3px] top-[3px] w-3.5 h-3.5 bg-zinc-500 rounded-full transition peer-checked:translate-x-4 peer-checked:bg-zinc-100"></div>
+            </label>
+          </div>
+
+          <div class="flex items-center justify-between py-1">
+            <label for="toggleNicheLock" class="text-xs text-zinc-400 hover:text-zinc-200 cursor-pointer select-none">Niche Lock</label>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="toggleNicheLock" class="sr-only peer" onchange="saveToggles()" />
+              <div class="w-9 h-5 bg-elevated border border-lineDefault rounded-full peer peer-checked:bg-[#2f2f38] peer-checked:border-lineStrong peer-focus-visible:ring-2 peer-focus-visible:ring-accent transition"></div>
+              <div class="absolute left-[3px] top-[3px] w-3.5 h-3.5 bg-zinc-500 rounded-full transition peer-checked:translate-x-4 peer-checked:bg-zinc-100"></div>
+            </label>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Full-Width Fluid Workspace (Zero Dead Right Void) -->
+    <main class="min-w-0 w-full px-4 sm:px-5 lg:px-6 py-4 pb-12">
+      <div class="w-full">
+
+        <!-- Inline Alert Banner (Flowbite Alert restyled) -->
+        <div id="errorBanner" role="alert" class="hidden mb-3.5 flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-red-500/10 border border-red-500/35 text-xs text-red-300">
+          <span id="errorText">Unable to reach local AuraVibe API.</span>
+          <button type="button" onclick="loadState(true)" class="h-7 px-3 rounded-md bg-elevated border border-lineStrong text-zinc-100 hover:bg-hover cursor-pointer">Retry</button>
+        </div>
+
+        <!-- Workspace Header -->
+        <header class="flex flex-wrap items-end justify-between gap-3 mb-4">
+          <div>
+            <h1 id="wsTitle" class="text-[20px] font-semibold tracking-tight text-zinc-100 leading-tight">Execution Queue</h1>
+            <p id="wsSubtitle" class="text-xs text-zinc-500 font-mono tabular-nums mt-0.5">Loading batch metadata…</p>
+          </div>
+          <!-- Flowbite Progress Component -->
+          <div id="wsProgressWrap" class="w-full sm:w-56 flex flex-col sm:items-end gap-1.5">
+            <div id="wsProgressLabel" class="font-mono text-xs text-zinc-400 tabular-nums">0 / 0 sent</div>
+            <div class="w-full h-1.5 rounded-full bg-line overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="wsProgressBar">
+              <div id="wsProgressFill" class="h-full bg-accent rounded-full transition-all duration-200" style="width:0%"></div>
+            </div>
+          </div>
+        </header>
+
+        <!-- ==================== QUEUE VIEW (Center Replies/Quotes + Right Originals Aside) ==================== -->
+        <section id="viewQueue">
+          <!-- Filter & Sort Toolbar (Flowbite Button Groups restyled) -->
+          <div id="queueFilterBar" class="flex flex-wrap items-center justify-between gap-2.5 mb-4">
+            <div id="statusFilterGroup" role="group" aria-label="Filter by status"
+              class="inline-flex items-center bg-surface border border-line rounded-md p-1 gap-0.5 overflow-x-auto max-w-full"></div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div id="typeFilterGroup" role="group" aria-label="Filter by post type"
+                class="inline-flex items-center bg-surface border border-line rounded-md p-1 gap-0.5"></div>
+              <button id="sortToggleBtn" type="button" onclick="toggleSortMode()"
+                class="h-[34px] px-3 rounded-md bg-elevated hover:bg-hover border border-lineDefault hover:border-lineStrong text-xs font-medium text-zinc-200 transition cursor-pointer">
+                Sort: Growth Priority
+              </button>
+              <button id="syncLiveBtn" type="button" onclick="syncLiveMetrics(false)" title="Reclaim live tweet metrics & ages now (zero tokens, no browser)"
+                class="h-[34px] px-3 rounded-md bg-elevated hover:bg-hover border border-lineDefault hover:border-lineStrong text-xs font-medium text-zinc-200 inline-flex items-center gap-1.5 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5 text-zinc-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+                <span>Sync Live</span>
+              </button>
+              <button id="verifyXBtn" type="button" onclick="syncLiveMetrics(true)" title="Check @surdma/with_replies via attached Chrome CDP to verify actually sent replies & quotes (zero tokens)"
+                class="h-[34px] px-3 rounded-md bg-elevated hover:bg-hover border border-lineDefault hover:border-lineStrong text-xs font-medium text-zinc-200 inline-flex items-center gap-1.5 transition cursor-pointer">
+                <svg class="w-3.5 h-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Verify Sent on X</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 2-Column Queue Layout: Main Replies/Quotes Stream + Sticky Right Originals Aside -->
+          <div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_336px] 2xl:grid-cols-[minmax(0,1fr)_372px] gap-4 items-start">
+            <div class="min-w-0 space-y-3.5">
+              <div id="queueListContainer" class="space-y-3.5 min-w-0"></div>
+              <div id="queuePagination"></div>
+            </div>
+
+            <!-- Right Aside: Original Posts Studio -->
+            <aside id="originalsAside" aria-label="Original posts" class="xl:sticky xl:top-4 space-y-3 min-w-0">
+              <div class="flex items-center justify-between px-0.5">
+                <div class="flex items-center gap-2">
+                  <h2 class="text-xs font-semibold uppercase tracking-wider text-zinc-300">Original Posts</h2>
+                  <span id="originalsCountBadge" class="font-mono text-[10.5px] tabular-nums px-1.5 py-0.5 rounded bg-elevated border border-lineDefault text-zinc-300">0</span>
+                </div>
+                <span class="font-mono text-[10.5px] text-zinc-500">Send after replies</span>
+              </div>
+              <div id="originalsListContainer" class="space-y-3"></div>
+              <div id="originalsPagination"></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ==================== LIKES VIEW ==================== -->
+        <section id="viewLikes" class="hidden"></section>
+
+        <!-- ==================== SPARES VIEW ==================== -->
+        <section id="viewSpares" class="hidden"></section>
+
+        <!-- ==================== REPORT VIEW ==================== -->
+        <section id="viewReport" class="hidden"></section>
+
+        <!-- ==================== COMPOSER VIEW ==================== -->
+        <section id="viewComposer" class="hidden">
+          <div class="bg-surface border border-line rounded-[10px] p-5 sm:p-6 max-w-3xl space-y-4">
+            <div class="border-b border-line pb-3">
+              <h2 class="text-sm font-semibold text-zinc-100">Manual X Action Builder</h2>
+              <p class="text-xs text-zinc-500 mt-0.5">Generate prefilled X intent links and open directly or in your attached @surdma Chrome session.</p>
+            </div>
+
+            <div>
+              <span class="block text-xs font-medium text-zinc-400 mb-1.5">Action Type</span>
+              <div id="compTypeGroup" class="inline-flex items-center bg-input border border-line rounded-md p-1 gap-0.5">
+                <button type="button" data-type="reply" onclick="setCompType('reply')" class="comp-type-btn h-7 px-3 rounded text-xs font-medium bg-elevated text-zinc-100 cursor-pointer">Reply</button>
+                <button type="button" data-type="quote" onclick="setCompType('quote')" class="comp-type-btn h-7 px-3 rounded text-xs font-medium text-zinc-400 hover:text-zinc-200 cursor-pointer">Quote</button>
+                <button type="button" data-type="original" onclick="setCompType('original')" class="comp-type-btn h-7 px-3 rounded text-xs font-medium text-zinc-400 hover:text-zinc-200 cursor-pointer">Original</button>
+                <button type="button" data-type="like" onclick="setCompType('like')" class="comp-type-btn h-7 px-3 rounded text-xs font-medium text-zinc-400 hover:text-zinc-200 cursor-pointer">Like</button>
+                <button type="button" data-type="repost" onclick="setCompType('repost')" class="comp-type-btn h-7 px-3 rounded text-xs font-medium text-zinc-400 hover:text-zinc-200 cursor-pointer">Repost</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div id="compTweetIdWrap">
+                <label for="compTweetId" class="block text-xs font-medium text-zinc-400 mb-1">Target Tweet ID</label>
+                <input type="text" id="compTweetId" placeholder="e.g. 2124806688947781738"
+                  class="w-full h-9 px-3 rounded-md bg-input border border-lineDefault focus:border-accent focus:ring-1 focus:ring-accent text-xs font-mono text-zinc-100 placeholder:text-zinc-600" />
+              </div>
+              <div id="compThreadUrlWrap" class="hidden">
+                <label for="compThreadUrl" class="block text-xs font-medium text-zinc-400 mb-1">Target Thread URL</label>
+                <input type="text" id="compThreadUrl" placeholder="https://x.com/handle/status/..."
+                  class="w-full h-9 px-3 rounded-md bg-input border border-lineDefault focus:border-accent focus:ring-1 focus:ring-accent text-xs font-mono text-zinc-100 placeholder:text-zinc-600" />
+              </div>
+            </div>
+
+            <div id="compTextWrap">
+              <label for="compText" class="block text-xs font-medium text-zinc-400 mb-1">Draft Copy (@surdma voice)</label>
+              <div class="relative rounded-md bg-input border border-line focus-within:border-accent/60">
+                <textarea id="compText" rows="4" oninput="updateCompCounter()" placeholder="Write a sharp, direct reply or take..."
+                  class="w-full bg-transparent px-3.5 pt-3 pb-8 text-sm text-zinc-100 placeholder:text-zinc-600 border-0 focus:ring-0 resize-y leading-relaxed"></textarea>
+                <span id="compCounter" class="absolute bottom-2 right-3 font-mono text-[11px] tabular-nums text-zinc-500">0 / 280</span>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t border-line">
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="buildManualIntent(false)" class="h-8 px-4 rounded-md bg-accent hover:bg-accent-hover text-white text-xs font-semibold transition cursor-pointer">Open on X</button>
+                <button type="button" onclick="buildManualIntent(true)" class="h-8 px-3.5 rounded-md bg-elevated hover:bg-hover border border-lineDefault text-zinc-100 text-xs font-medium transition cursor-pointer">Open in Chrome</button>
+              </div>
+              <button type="button" onclick="clearComposer()" class="h-8 px-2.5 rounded-md text-xs text-zinc-400 hover:text-zinc-100 hover:bg-elevated transition cursor-pointer">Clear</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Notification (Flowbite Toast restyled) -->
+  <div id="toast" role="status" aria-live="polite"
+    class="fixed bottom-5 right-6 z-50 px-3.5 py-2 rounded-md bg-elevated border border-lineStrong text-xs font-medium text-zinc-100 shadow-2xl shadow-black/60 opacity-0 translate-y-2 pointer-events-none transition duration-150">
+  </div>
+
+  <!-- Flowbite JS -->
+  <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
+  <script>
+    const state = {
+      activeView: "queue",
+      statusFilter: "all",
+      typeFilter: "all",
+      sortMode: "growth", // growth | schedule | quality
+      selectedVariant: {}, // item.n -> variant index (0, 1, 2)
+      pagination: {
+        queue: { page: 1, size: 3 },
+        originals: { page: 1, size: 2 },
+        likes: { page: 1, size: 5 },
+        spares: { page: 1, size: 4 },
+      },
+      compType: "reply",
+      currentFilename: null,
+      currentQueueData: null,
+      currentReportMd: null,
+      currentReportFilename: null,
+      usedIdsCount: 0,
+    };
+
+    const VIEW_META = {
+      queue: { title: "Execution Queue", showProgress: true },
+      likes: { title: "Like Targets", showProgress: false },
+      spares: { title: "Spare Drafts", showProgress: false },
+      report: { title: "Scouting Report", showProgress: false },
+      composer: { title: "Manual Composer", showProgress: false },
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0", "translate-y-2");
+      el.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.classList.add("opacity-0", "translate-y-2");
+        el.classList.remove("opacity-100", "translate-y-0");
+      }, 3000);
+    }
+
+    function setError(msg) {
+      const b = document.getElementById("errorBanner");
+      if (!msg) { b.classList.add("hidden"); return; }
+      document.getElementById("errorText").textContent = msg;
+      b.classList.remove("hidden");
+    }
+
+    function toggleMobileSidebar(open) {
+      const sb = document.getElementById("sidebar-drawer");
+      const scrim = document.getElementById("drawerScrim");
+      sb.classList.toggle("-translate-x-full", !open);
+      sb.classList.toggle("translate-x-0", open);
+      scrim.classList.toggle("hidden", !open);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") toggleMobileSidebar(false);
+    });
+
+    function formatBatchLabel(filename) {
+      const m = filename.match(/^postqueue_(\d{4}-\d{2}-\d{2})_(.+)\.json$/);
+      return m ? `${m[1]} · ${m[2]}` : filename;
+    }
+
+    function switchView(view) {
+      state.activeView = view;
+      ["queue", "likes", "spares", "report", "composer"].forEach((name) => {
+        const cap = name.charAt(0).toUpperCase() + name.slice(1);
+        const sec = document.getElementById("view" + cap);
+        const btn = document.getElementById("nav" + cap);
+        const active = name === view;
+        sec.classList.toggle("hidden", !active);
+        btn.setAttribute("aria-selected", String(active));
+        btn.classList.toggle("bg-elevated", active);
+        btn.classList.toggle("text-zinc-100", active);
+        btn.classList.toggle("text-zinc-400", !active);
+        const acc = btn.querySelector(".nav-accent");
+        if (acc) acc.classList.toggle("hidden", !active);
+        const icon = btn.querySelector("svg");
+        if (icon) {
+          icon.classList.toggle("text-zinc-100", active);
+          icon.classList.toggle("text-zinc-500", !active);
+        }
+      });
+      const meta = VIEW_META[view];
+      document.getElementById("wsTitle").textContent = meta.title;
+      document.getElementById("wsProgressWrap").classList.toggle("hidden", !meta.showProgress);
+      toggleMobileSidebar(false);
+    }
+
+    function renderSkeletons() {
+      document.getElementById("queueListContainer").innerHTML = [1, 2].map(() => `
+        <div class="bg-surface border border-line rounded-[10px] p-5 space-y-3 animate-pulse">
+          <div class="h-3.5 w-2/5 bg-elevated rounded"></div>
+          <div class="h-3 w-4/5 bg-elevated rounded"></div>
+          <div class="h-20 w-full bg-elevated rounded"></div>
+        </div>`).join("");
+    }
+
+    async function loadState(manual = false) {
+      const btn = document.getElementById("refreshBtn");
+      if (manual) btn.querySelector("svg").classList.add("animate-spin");
+      if (!state.currentQueueData) renderSkeletons();
+      setError(null);
+      try {
+        const res = await fetch("/api/state");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const cfg = data.config;
+
+        document.getElementById("toggleAuto").checked = !!cfg.autonomous_mode;
+        document.getElementById("toggleHeadless").checked = !!cfg.headless_mode;
+        document.getElementById("toggleNicheLock").checked = !!cfg.niche_lock;
+        document.getElementById("autoReply").checked = !!cfg.autonomous_controls.auto_reply;
+        document.getElementById("autoQuote").checked = !!cfg.autonomous_controls.auto_quote;
+        document.getElementById("autoLike").checked = !!cfg.autonomous_controls.auto_like;
+        document.getElementById("autoOriginal").checked = !!cfg.autonomous_controls.auto_original;
+        document.getElementById("staggerMin").value = cfg.autonomous_controls.stagger_minutes || 12;
+        document.getElementById("autoSubpanel").classList.toggle("hidden", !cfg.autonomous_mode);
+
+        state.usedIdsCount = data.used_ids_count || 0;
+
+        const sel = document.getElementById("batchSelect");
+        sel.innerHTML = "";
+        if (!data.queues.length) {
+          sel.innerHTML = `<option value="">No batches yet</option>`;
+          state.currentFilename = null;
+          state.currentQueueData = null;
+          renderEmptyAll();
+          return;
+        }
+        data.queues.forEach((q) => {
+          const opt = document.createElement("option");
+          opt.value = q;
+          opt.textContent = formatBatchLabel(q);
+          sel.appendChild(opt);
+        });
+        if (state.currentFilename && data.queues.includes(state.currentFilename)) {
+          sel.value = state.currentFilename;
+        } else {
+          state.currentFilename = data.queues[0];
+          sel.value = state.currentFilename;
+        }
+        await loadSelectedQueue(manual);
+        if (manual) showToast("Synced live metrics & latest queue state");
+      } catch (err) {
+        setError(`Could not load AuraVibe state (${err.message}).`);
+      } finally {
+        btn.querySelector("svg").classList.remove("animate-spin");
+      }
+    }
+
+    function onAutonomousToggle() {
+      const enabled = document.getElementById("toggleAuto").checked;
+      document.getElementById("autoSubpanel").classList.toggle("hidden", !enabled);
+      saveToggles();
+    }
+
+    async function saveToggles() {
+      const payload = {
+        autonomous_mode: document.getElementById("toggleAuto").checked,
+        headless_mode: document.getElementById("toggleHeadless").checked,
+        niche_lock: document.getElementById("toggleNicheLock").checked,
+        autonomous_controls: {
+          auto_reply: document.getElementById("autoReply").checked,
+          auto_quote: document.getElementById("autoQuote").checked,
+          auto_like: document.getElementById("autoLike").checked,
+          auto_original: document.getElementById("autoOriginal").checked,
+          stagger_minutes: Math.max(5, Math.min(60, parseInt(document.getElementById("staggerMin").value || "12", 10))),
+        },
+      };
+      try {
+        const res = await fetch("/api/config", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error();
+        showToast("Saved runtime settings");
+      } catch {
+        showToast("Failed to save settings");
+      }
+    }
+
+    async function checkBrowser() {
+      const dot = document.getElementById("cdpDot");
+      const label = document.getElementById("cdpLabel");
+      dot.className = "w-2 h-2 rounded-full bg-amber-400 shrink-0";
+      label.textContent = "Checking Chrome CDP…";
+      try {
+        const res = await fetch("/api/browser/check", { method: "POST" });
+        const data = await res.json();
+        if (data.attached) {
+          dot.className = "w-2 h-2 rounded-full bg-emerald-400 shrink-0";
+          const title = (data.title || data.url || "Home / X").replace(/^(\(\d+\)\s*)/, "");
+          label.textContent = `CDP Attached · ${title}`;
+        } else {
+          dot.className = "w-2 h-2 rounded-full bg-amber-400 shrink-0";
+          label.textContent = "CDP Detached · Retry";
+        }
+      } catch {
+        dot.className = "w-2 h-2 rounded-full bg-red-400 shrink-0";
+        label.textContent = "CDP Check Failed";
+      }
+    }
+
+    async function loadSelectedQueue(forceLive = false) {
+      const sel = document.getElementById("batchSelect");
+      if (!sel.value) return renderEmptyAll();
+      state.currentFilename = sel.value;
+      try {
+        const qs = forceLive ? "?live=1&force=1" : "?live=1";
+        const res = await fetch(`/api/queue/${encodeURIComponent(state.currentFilename)}${qs}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const payload = await res.json();
+        state.currentQueueData = payload.data;
+        state.currentReportMd = payload.report_md;
+        state.currentReportFilename = payload.report_filename;
+        state.lastSyncUtc = (payload.sync_meta && payload.sync_meta.metrics && payload.sync_meta.metrics.synced_at_utc) || new Date().toISOString();
+
+        updateWorkspaceMeta();
+        renderQueueView();
+        renderLikesView();
+        renderSparesView();
+        renderReportView();
+      } catch (err) {
+        setError(`Failed to load batch ${state.currentFilename} (${err.message}).`);
+      }
+    }
+
+    async function syncLiveMetrics(verifyCdp = false) {
+      if (!state.currentFilename) return;
+      const btn = document.getElementById(verifyCdp ? "verifyXBtn" : "syncLiveBtn");
+      const origHtml = btn ? btn.innerHTML : "";
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<span class="font-mono text-[11px] text-zinc-300">${verifyCdp ? "Checking @surdma…" : "Syncing…"}</span>`;
+      }
+      try {
+        const res = await fetch(`/api/queue/${encodeURIComponent(state.currentFilename)}/sync`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ force: true, verify_cdp: verifyCdp }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || `HTTP ${res.status}`);
+        await loadSelectedQueue(false);
+        const m = data.metrics || {};
+        if (verifyCdp && data.cdp_verification) {
+          const v = data.cdp_verification;
+          showToast(`Verified ${v.verified_count} sent on X · refreshed ${m.refreshed || 0} tweets`);
+        } else {
+          showToast(`Reclaimed live metrics for ${m.refreshed || 0} tweets (0 tokens)`);
+        }
+      } catch (err) {
+        showToast(`Sync failed: ${err.message}`);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = origHtml;
+        }
+      }
+    }
+
+    function updateWorkspaceMeta() {
+      const d = state.currentQueueData || {};
+      const items = d.queue || [];
+      const likes = d.likes || [];
+      const spares = d.spare_replies_and_quotes || [];
+
+      const sent = items.filter((i) => i.item_status === "sent").length;
+      const pending = items.filter((i) => (i.item_status || "unsent") === "unsent").length;
+      const prime = items.filter((i) => i.thread_intel && i.thread_intel.grade_tone === "prime").length;
+      const pendingLikes = likes.filter((l) => l.status !== "done").length;
+
+      document.getElementById("countQueue").textContent = pending;
+      document.getElementById("countLikes").textContent = pendingLikes;
+      document.getElementById("countSpares").textContent = spares.length;
+      document.getElementById("statPrime").textContent = prime;
+      document.getElementById("statPending").textContent = pending;
+      document.getElementById("statSent").textContent = sent;
+      document.getElementById("sidebarBatchStatus").textContent = (d.status || "unsent").replace(/_/g, " ");
+
+      const win = d.window ? `Window ${d.window}` : (d.date || "Active batch");
+      let syncLabel = "";
+      if (state.lastSyncUtc) {
+        try {
+          const t = new Date(state.lastSyncUtc).toLocaleTimeString("en-GB", { timeZone: "Africa/Lagos", hour: "2-digit", minute: "2-digit" });
+          syncLabel = ` · Live synced ${t} WAT`;
+        } catch {}
+      }
+      document.getElementById("wsSubtitle").textContent = `${win} · ${state.usedIdsCount} used IDs${syncLabel}`;
+
+      const pct = items.length ? Math.round((sent / items.length) * 100) : 0;
+      document.getElementById("wsProgressLabel").textContent = `${sent} / ${items.length} sent`;
+      document.getElementById("wsProgressFill").style.width = `${pct}%`;
+      document.getElementById("wsProgressBar").setAttribute("aria-valuenow", String(pct));
+    }
+
+    function renderEmptyAll() {
+      document.getElementById("wsSubtitle").textContent = `${state.usedIdsCount} used IDs · No active batch`;
+      document.getElementById("queueFilterBar").classList.add("hidden");
+      document.getElementById("queueListContainer").innerHTML = `
+        <div class="bg-surface border border-dashed border-lineDefault rounded-[10px] p-10 text-center space-y-2">
+          <h3 class="text-sm font-semibold text-zinc-100">No AuraVibe batches yet</h3>
+          <p class="text-xs text-zinc-500">Run an on-demand scout (<code class="font-mono text-zinc-300">start auravibe</code>) and click Refresh.</p>
+          <button type="button" onclick="switchView('composer')" class="mt-2 h-8 px-4 rounded-md bg-accent hover:bg-accent-hover text-white text-xs font-semibold cursor-pointer">Open Composer</button>
+        </div>`;
+    }
+
+    function getInitials(name, handle) {
+      const clean = String(name || handle || "AV").replace(/^@/, "").trim();
+      const parts = clean.split(/[\s_-]+/).filter(Boolean);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return clean.slice(0, 2).toUpperCase();
+    }
+
+    function qualityPillClasses(tone) {
+      if (tone === "prime") return "bg-emerald-500/12 border-emerald-500/35 text-emerald-300";
+      if (tone === "strong") return "bg-elevated border-lineDefault text-zinc-200";
+      if (tone === "moderate") return "bg-amber-500/12 border-amber-500/35 text-amber-300";
+      return "bg-red-500/12 border-red-500/35 text-red-300";
+    }
+
+    function barFillClass(score) {
+      if (score >= 80) return "bg-emerald-400";
+      if (score >= 55) return "bg-zinc-400";
+      return "bg-amber-400";
+    }
+
+    function getDraftChecks(text) {
+      const len = text.length;
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      return {
+        len,
+        words,
+        under280: len <= 280,
+        noHashtag: !/#[A-Za-z0-9_]+/.test(text),
+        noEmDash: !/—/.test(text),
+      };
+    }
+
+    function renderChecksHtml(c) {
+      const item = (ok, okT, warnT) => `
+        <span class="inline-flex items-center gap-1 text-[11px] ${ok ? "text-emerald-400/90" : "text-amber-400"}">
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            ${ok ? '<polyline points="20 6 9 17 4 12"/>' : '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>'}
+          </svg>
+          ${ok ? okT : warnT}
+        </span>`;
+      return [
+        item(c.under280, "Under 280", `${c.len - 280} over`),
+        item(c.noHashtag, "No hashtags", "Has hashtag"),
+        item(c.noEmDash, "Clean voice", "Em-dash"),
+      ].join('<span class="text-zinc-700">·</span>');
+    }
+
+    function getSelectedVariant(item) {
+      const variants = (item.draft_variants && item.draft_variants.length)
+        ? item.draft_variants
+        : [{ label: "Option 1", angle: "Primary", text: item.text || "", tap_link: item.tap_link || "" }];
+      const idx = Math.min(state.selectedVariant[item.n] || 0, variants.length - 1);
+      return { variants, idx, current: variants[idx] };
+    }
+
+    function selectDraftVariant(n, idx) {
+      state.selectedVariant[n] = idx;
+      const item = (state.currentQueueData && state.currentQueueData.queue || []).find((i) => i.n === n);
+      if (!item) return;
+      const { variants, current } = getSelectedVariant(item);
+
+      // Update active tab styling
+      variants.forEach((_, i) => {
+        const btn = document.getElementById(`vtab-${n}-${i}`);
+        if (!btn) return;
+        const active = i === idx;
+        btn.setAttribute("aria-selected", String(active));
+        btn.className = `flex-1 sm:flex-none px-3 py-2 text-xs font-medium border-b-2 transition cursor-pointer inline-flex items-center justify-center gap-1.5 ${
+          active
+            ? "border-accent text-zinc-100 bg-white/[0.02]"
+            : "border-transparent text-zinc-500 hover:text-zinc-300 hover:bg-white/[0.01]"
+        }`;
+      });
+
+      // Update read-only draft text, checks, char count, and primary CTA href
+      const bodyEl = document.getElementById(`draft-text-${n}`);
+      if (bodyEl) bodyEl.textContent = current.text;
+
+      const checks = getDraftChecks(current.text);
+      const checksEl = document.getElementById(`checks-${n}`);
+      if (checksEl) checksEl.innerHTML = renderChecksHtml(checks);
+
+      const counterEl = document.getElementById(`counter-${n}`);
+      if (counterEl) {
+        counterEl.textContent = `${checks.len} / 280 · ${checks.words}w`;
+        counterEl.className = `font-mono text-[11px] tabular-nums ${
+          checks.len > 280 ? "text-red-400 font-semibold" : checks.len >= 260 ? "text-amber-400" : "text-zinc-500"
+        }`;
+      }
+
+      const ctaEl = document.getElementById(`cta-x-${n}`);
+      if (ctaEl && current.tap_link) ctaEl.setAttribute("href", current.tap_link);
+    }
+
+    function toggleSourceExpand(id, btn) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const clamped = el.classList.toggle("line-clamp-5");
+      btn.textContent = clamped ? "Show full post" : "Collapse";
+    }
+
+    function setStatusFilter(val) {
+      state.statusFilter = val;
+      state.pagination.queue.page = 1;
+      state.pagination.originals.page = 1;
+      renderQueueView();
+    }
+    function setTypeFilter(val) {
+      state.typeFilter = val;
+      state.pagination.queue.page = 1;
+      renderQueueView();
+    }
+    const SORT_MODES = [
+      ["growth", "Sort: Growth Priority"],
+      ["schedule", "Sort: Schedule"],
+      ["quality", "Sort: Top Quality"],
+    ];
+    function sortLabel(mode) {
+      const hit = SORT_MODES.find(([k]) => k === mode);
+      return hit ? hit[1] : SORT_MODES[0][1];
+    }
+    function applyQueueSort(items) {
+      if (state.sortMode === "schedule") return items;
+      const key = state.sortMode === "quality" ? "quality" : "growth";
+      return [...items].sort((a, b) => {
+        const sa = key === "quality"
+          ? ((a.thread_intel && a.thread_intel.quality_score) ?? -1)
+          : ((a.growth && a.growth.score) ?? -1);
+        const sb = key === "quality"
+          ? ((b.thread_intel && b.thread_intel.quality_score) ?? -1)
+          : ((b.growth && b.growth.score) ?? -1);
+        return sb - sa;
+      });
+    }
+    function toggleSortMode() {
+      const idx = SORT_MODES.findIndex(([k]) => k === state.sortMode);
+      state.sortMode = SORT_MODES[(idx + 1) % SORT_MODES.length][0];
+      state.pagination.queue.page = 1;
+      document.getElementById("sortToggleBtn").textContent = sortLabel(state.sortMode);
+      renderQueueView();
+    }
+
+    function paginateItems(items, key) {
+      const cfg = state.pagination[key];
+      const total = items.length;
+      const size = cfg.size === "all" ? Math.max(total, 1) : cfg.size;
+      const totalPages = Math.max(1, Math.ceil(total / size));
+      if (cfg.page > totalPages) cfg.page = totalPages;
+      if (cfg.page < 1) cfg.page = 1;
+      const startIdx = (cfg.page - 1) * size;
+      const slice = items.slice(startIdx, startIdx + size);
+      return {
+        slice,
+        page: cfg.page,
+        size: cfg.size,
+        total,
+        totalPages,
+        startNum: total ? startIdx + 1 : 0,
+        endNum: Math.min(startIdx + size, total),
+      };
+    }
+
+    function setPage(key, page) {
+      state.pagination[key].page = page;
+      if (key === "queue" || key === "originals") renderQueueView();
+      else if (key === "likes") renderLikesView();
+      else if (key === "spares") renderSparesView();
+      if (key !== "originals") window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setPageSize(key, val) {
+      state.pagination[key].size = val === "all" ? "all" : parseInt(val, 10);
+      state.pagination[key].page = 1;
+      if (key === "queue" || key === "originals") renderQueueView();
+      else if (key === "likes") renderLikesView();
+      else if (key === "spares") renderSparesView();
+    }
+
+    /* Reusable Flowbite Pagination Bar (Restyled to Warm Obsidian + Locked Vermilion) */
+    function renderPaginationBar(meta, key, noun, sizeOptions, compact = false) {
+      if (meta.total === 0) return "";
+      if (compact && meta.totalPages <= 1) return "";
+      if (!compact && meta.total <= Math.min(...sizeOptions.filter((v) => typeof v === "number"))) return "";
+
+      const pageNums = [];
+      for (let p = 1; p <= meta.totalPages; p++) {
+        if (p === 1 || p === meta.totalPages || Math.abs(p - meta.page) <= 1) {
+          pageNums.push(p);
+        } else if (pageNums[pageNums.length - 1] !== "…") {
+          pageNums.push("…");
+        }
+      }
+
+      const sizeSelectHtml = !compact ? `
+        <label class="inline-flex items-center gap-1.5 text-xs text-zinc-500">
+          <span>Show</span>
+          <select aria-label="Items per page for ${escapeHtml(noun)}" onchange="setPageSize('${key}', this.value)"
+            class="h-7 pl-2 pr-6 rounded-md bg-input border border-lineDefault hover:border-lineStrong text-xs font-mono text-zinc-200 focus:outline-none focus:ring-1 focus:ring-accent cursor-pointer">
+            ${sizeOptions.map((opt) => `<option value="${opt}" ${String(meta.size) === String(opt) ? "selected" : ""}>${opt === "all" ? "All" : opt}</option>`).join("")}
+          </select>
+        </label>` : "";
+
+      return `
+        <nav aria-label="${escapeHtml(noun)} pagination"
+          class="flex flex-wrap items-center justify-between gap-3 ${compact ? "px-3 py-2" : "px-4 py-2.5"} rounded-[10px] bg-surface border border-line">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-xs text-zinc-400 tabular-nums">
+              ${compact ? `${meta.startNum}–${meta.endNum} of ${meta.total}` : `Showing <strong class="text-zinc-200 font-semibold">${meta.startNum}–${meta.endNum}</strong> of <strong class="text-zinc-200 font-semibold">${meta.total}</strong> ${escapeHtml(noun)}`}
+            </span>
+            ${sizeSelectHtml}
+          </div>
+
+          <ul class="inline-flex items-center -space-x-px rounded-md overflow-hidden border border-lineDefault">
+            <li>
+              <button type="button" onclick="setPage('${key}', ${meta.page - 1})" ${meta.page <= 1 ? "disabled" : ""}
+                aria-label="Previous page"
+                class="h-8 ${compact ? "px-2" : "px-2.5"} bg-surface hover:bg-elevated text-xs font-medium text-zinc-300 hover:text-zinc-100 disabled:opacity-35 disabled:pointer-events-none inline-flex items-center gap-1 border-r border-lineDefault transition cursor-pointer">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                ${compact ? "" : "<span>Prev</span>"}
+              </button>
+            </li>
+            ${pageNums.map((p) => p === "…"
+              ? `<li><span class="h-8 px-2 bg-surface text-xs text-zinc-500 inline-flex items-center border-r border-lineDefault">…</span></li>`
+              : `<li>
+                  <button type="button" onclick="setPage('${key}', ${p})"
+                    ${p === meta.page ? 'aria-current="page"' : ""}
+                    class="h-8 min-w-[32px] px-2 font-mono text-xs tabular-nums border-r border-lineDefault transition cursor-pointer ${
+                      p === meta.page
+                        ? "bg-accent/15 text-orange-300 font-semibold"
+                        : "bg-surface text-zinc-400 hover:bg-elevated hover:text-zinc-100"
+                    }">${p}</button>
+                </li>`
+            ).join("")}
+            <li>
+              <button type="button" onclick="setPage('${key}', ${meta.page + 1})" ${meta.page >= meta.totalPages ? "disabled" : ""}
+                aria-label="Next page"
+                class="h-8 ${compact ? "px-2" : "px-2.5"} bg-surface hover:bg-elevated text-xs font-medium text-zinc-300 hover:text-zinc-100 disabled:opacity-35 disabled:pointer-events-none inline-flex items-center gap-1 transition cursor-pointer">
+                ${compact ? "" : "<span>Next</span>"}
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </li>
+          </ul>
+        </nav>`;
+    }
+
+    function renderIntelPane(item, uid) {
+      const ti = item.thread_intel;
+      const src = item.source_tweet;
+      const ai = item.author_intel || {};
+      if (!ti) return "";
+
+      const handleRaw = String(ai.handle || item.handle || "").replace(/^@/, "");
+      const displayName = ai.display_name || handleRaw;
+      const initials = getInitials(displayName, handleRaw);
+      const tweetText = (src && src.text) ? src.text : (item.context || "Source post unavailable — open thread to inspect.");
+      const isLong = tweetText.length > 260;
+      const postedLabel = src && src.posted_at_lagos ? src.posted_at_lagos : "";
+      const ageLabel = ti.age_min != null ? `${ti.age_min}m old` : "";
+      const feedLabel = ai.feed_source ? ai.feed_source.replace(/_/g, " ") : "";
+
+      const renderCardPadding = "p-3.5 sm:p-4";
+      return `
+        <div class="${renderCardPadding} bg-inset border-b 2xl:border-b-0 2xl:border-r border-line flex flex-col justify-between gap-3">
+          <!-- Authentic Editorial Target X Post Card (Flowbite Card pattern restyled) -->
+          <div class="rounded-lg bg-canvas border border-line p-3.5 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-full bg-elevated border border-lineDefault font-mono text-[11px] font-semibold grid place-items-center text-zinc-200 shrink-0">${escapeHtml(initials)}</div>
+                <div class="min-w-0 leading-tight">
+                  <div class="flex items-center gap-1.5">
+                    <a href="https://x.com/${escapeHtml(handleRaw)}" target="_blank" rel="noopener noreferrer" class="text-[13px] font-semibold text-zinc-100 hover:underline truncate">${escapeHtml(displayName)}</a>
+                    <span class="font-mono text-[11px] text-zinc-500 truncate">@${escapeHtml(handleRaw)}</span>
+                  </div>
+                  <div class="font-mono text-[10.5px] text-zinc-500 mt-0.5 tabular-nums">${escapeHtml([postedLabel, ageLabel].filter(Boolean).join(" · "))}</div>
+                </div>
+              </div>
+              ${item.thread_url ? `
+                <a href="${escapeHtml(item.thread_url)}" target="_blank" rel="noopener noreferrer" title="Open original thread on X"
+                  class="shrink-0 h-7 px-2 rounded-md bg-surface hover:bg-elevated border border-line text-[11px] font-medium text-zinc-400 hover:text-zinc-100 inline-flex items-center gap-1 transition">
+                  <span>Thread</span>
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                </a>` : ""}
+            </div>
+
+            <div>
+              <p id="src-${uid}" class="text-[14px] leading-[1.6] text-zinc-100 whitespace-pre-line break-words ${isLong ? "line-clamp-5" : ""}">${escapeHtml(tweetText)}</p>
+              ${isLong ? `<button type="button" onclick="toggleSourceExpand('src-${uid}', this)" class="mt-1.5 text-[11.5px] font-medium text-zinc-500 hover:text-zinc-200 cursor-pointer">Show full post</button>` : ""}
+            </div>
+
+            <!-- Inline X-Style Engagement Telemetry Footer -->
+            <div class="pt-3 border-t border-line/80 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[11.5px] font-mono tabular-nums text-zinc-400">
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                <span class="inline-flex items-center gap-1.5" title="Impressions / Views">
+                  <svg class="w-3.5 h-3.5 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <strong class="text-zinc-200 font-semibold">${escapeHtml(ti.views)}</strong>
+                </span>
+                <span class="inline-flex items-center gap-1.5" title="Replies & thread saturation">
+                  <svg class="w-3.5 h-3.5 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  <strong class="text-zinc-200 font-semibold">${escapeHtml(ti.replies)}</strong>
+                  <span class="font-sans text-[10px] font-medium px-1.5 py-0.5 rounded ${
+                    ti.saturation_label === "Wide Open"
+                      ? "bg-emerald-500/12 text-emerald-400"
+                      : ti.saturation_label === "Crowded"
+                      ? "bg-amber-500/12 text-amber-400"
+                      : "bg-elevated text-zinc-400"
+                  }">${escapeHtml(ti.saturation_label)}</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5" title="Likes">
+                  <svg class="w-3.5 h-3.5 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                  <span>${escapeHtml(ti.likes)}</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5" title="Reposts">
+                  <svg class="w-3.5 h-3.5 text-zinc-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+                  <span>${escapeHtml(ti.retweets)}</span>
+                </span>
+              </div>
+              <span class="text-zinc-500" title="Views per minute">${escapeHtml(ti.views_per_min)}/m</span>
+            </div>
+          </div>
+
+          <!-- Thread Quality Strip -->
+          <div class="space-y-2.5">
+            <div class="grid grid-cols-3 gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="text-zinc-400">Freshness</span>
+                  <span class="font-mono text-zinc-300 tabular-nums">${ti.freshness_score}</span>
+                </div>
+                <div class="h-1 rounded-full bg-line overflow-hidden">
+                  <div class="h-full rounded-full ${barFillClass(ti.freshness_score)}" style="width:${ti.freshness_score}%"></div>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="text-zinc-400">Reply Space</span>
+                  <span class="font-mono text-zinc-300 tabular-nums">${ti.openness_score}</span>
+                </div>
+                <div class="h-1 rounded-full bg-line overflow-hidden">
+                  <div class="h-full rounded-full ${barFillClass(ti.openness_score)}" style="width:${ti.openness_score}%"></div>
+                </div>
+              </div>
+              <div class="space-y-1">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="text-zinc-400">Traction</span>
+                  <span class="font-mono text-zinc-300 tabular-nums">${ti.traction_score}</span>
+                </div>
+                <div class="h-1 rounded-full bg-line overflow-hidden">
+                  <div class="h-full rounded-full ${barFillClass(ti.traction_score)}" style="width:${ti.traction_score}%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 text-xs">
+              <p class="text-zinc-400 leading-snug">
+                <span class="font-medium ${ti.grade_tone === "prime" ? "text-emerald-400" : ti.grade_tone === "stale" ? "text-red-400" : "text-zinc-200"}">
+                  ${ti.grade_tone === "prime" ? "Go" : ti.grade_tone === "stale" ? "Caution" : "Signal"}:
+                </span>
+                ${escapeHtml(ti.verdict)}${ti.engagement_rate && ti.engagement_rate !== "—" ? ` · Eng ${escapeHtml(ti.engagement_rate)}` : ""}
+              </p>
+              ${feedLabel ? `<span class="font-mono text-[10.5px] text-zinc-500 shrink-0">${escapeHtml(feedLabel)}</span>` : ""}
+            </div>
+
+            ${item.growth ? `
+              <div class="flex flex-wrap items-center gap-1.5 pt-0.5" title="${escapeHtml(item.growth.why)}">
+                <span class="px-1.5 py-0.5 rounded bg-elevated border border-lineDefault text-[10px] font-mono text-zinc-400 tabular-nums" title="Reach + opening + freshness + momentum + fit, minus risk">G${item.growth.score}</span>
+                ${(item.growth.risk_flags || []).map((f) => `
+                  <span class="px-1.5 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-[10px] font-medium text-amber-300">${escapeHtml(f)}</span>
+                `).join("")}
+                <span class="px-1.5 py-0.5 rounded border ${
+                  item.growth.bot_safety === "Human spacing OK"
+                    ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
+                    : "bg-zinc-500/10 border-lineDefault text-zinc-400"
+                } text-[10px] font-medium">${escapeHtml(item.growth.bot_safety)}</span>
+              </div>` : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOriginalsAside(originalItems) {
+      const aside = document.getElementById("originalsAside");
+      const list = document.getElementById("originalsListContainer");
+      const pager = document.getElementById("originalsPagination");
+      const badge = document.getElementById("originalsCountBadge");
+      if (!aside || !list) return;
+
+      badge.textContent = originalItems.length;
+      if (!originalItems.length) {
+        list.innerHTML = `
+          <div class="bg-surface border border-dashed border-lineDefault rounded-[10px] p-5 text-center text-xs text-zinc-500">
+            No original posts in this batch.
+          </div>`;
+        if (pager) pager.innerHTML = "";
+        return;
+      }
+
+      const pg = paginateItems(originalItems, "originals");
+      list.innerHTML = pg.slice.map((item) => {
+        const st = item.item_status || "unsent";
+        const stLabel = st === "unsent" ? "Pending" : st === "sent" ? "Sent" : "Skipped";
+        const stDot = st === "sent" ? "bg-emerald-400" : st === "skipped" ? "bg-red-400" : "bg-zinc-500";
+        const idx = String(item.n).padStart(2, "0");
+        const { variants, idx: activeVarIdx, current } = getSelectedVariant(item);
+        const checks = getDraftChecks(current.text);
+
+        return `
+          <article class="bg-surface border border-line hover:border-lineDefault rounded-[10px] overflow-hidden transition ${
+            st === "sent" ? "opacity-70" : st === "skipped" ? "opacity-50" : ""
+          }">
+            <!-- Compact Original Card Header -->
+            <div class="px-3.5 py-2.5 border-b border-line bg-white/[0.015] flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-mono text-[11px] text-zinc-500 tabular-nums">#${idx}</span>
+                <span class="px-1.5 py-0.5 rounded bg-accent/15 border border-accent/40 text-[9.5px] font-semibold uppercase tracking-wider text-orange-300">Original</span>
+                <span class="text-xs font-medium text-zinc-300 truncate">${escapeHtml(item.section || "@surdma")}</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-medium shrink-0 ${
+                st === "sent" ? "text-emerald-400" : st === "skipped" ? "text-zinc-500" : "text-zinc-400"
+              }">
+                <span class="font-mono text-zinc-500">${escapeHtml(item.send_at || "")}</span>
+                <span class="w-1.5 h-1.5 rounded-full ${stDot}" title="${stLabel}"></span>
+              </span>
+            </div>
+
+            <!-- Flowbite Variant Tabs -->
+            <div class="px-3 border-b border-line flex items-center justify-between gap-1 bg-white/[0.01]">
+              <div class="flex items-center -mb-px" role="tablist" aria-label="Original draft versions #${idx}">
+                ${variants.map((v, i) => `
+                  <button type="button" id="vtab-${item.n}-${i}" role="tab" aria-selected="${i === activeVarIdx}"
+                    onclick="selectDraftVariant(${item.n}, ${i})"
+                    class="px-2.5 py-1.5 text-[11.5px] font-medium border-b-2 transition cursor-pointer inline-flex items-center gap-1 ${
+                      i === activeVarIdx
+                        ? "border-accent text-zinc-100 bg-white/[0.02]"
+                        : "border-transparent text-zinc-500 hover:text-zinc-300"
+                    }">
+                    <span>V${i + 1}</span>
+                    <span class="text-[10px] opacity-75 font-normal">${escapeHtml(v.angle)}</span>
+                  </button>
+                `).join("")}
+              </div>
+              <button type="button" onclick="copySelectedDraft(${item.n})" title="Copy selected draft"
+                class="h-6 px-2 rounded bg-elevated hover:bg-hover border border-lineDefault text-[10.5px] font-medium text-zinc-300 hover:text-zinc-100 inline-flex items-center gap-1 cursor-pointer">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+
+            <!-- Read-Only Original Copy -->
+            <div class="p-3.5 space-y-2.5">
+              ${item.context ? `<p class="text-[11.5px] text-zinc-400 leading-snug border-l-2 border-lineStrong pl-2">${escapeHtml(item.context)}</p>` : ""}
+
+              <div class="rounded-md bg-input border border-line p-3 space-y-2">
+                <p id="draft-text-${item.n}" class="text-[13.5px] leading-[1.6] text-zinc-100 whitespace-pre-line break-words select-all">${escapeHtml(current.text)}</p>
+                <div class="pt-2 border-t border-line/70 flex items-center justify-between gap-2">
+                  <div id="checks-${item.n}" class="flex flex-wrap items-center gap-1">${renderChecksHtml(checks)}</div>
+                  <span id="counter-${item.n}" class="font-mono text-[10.5px] tabular-nums shrink-0 ${
+                    checks.len > 280 ? "text-red-400 font-semibold" : checks.len >= 260 ? "text-amber-400" : "text-zinc-500"
+                  }">${checks.len}/280</span>
+                </div>
+              </div>
+
+              <!-- Actions -->
+              <div class="flex items-center justify-between gap-1.5 pt-0.5">
+                <div class="flex items-center gap-1.5">
+                  <a id="cta-x-${item.n}" href="${escapeHtml(current.tap_link)}" target="_blank" rel="noopener noreferrer"
+                    class="h-7 px-3 rounded-md bg-accent hover:bg-accent-hover text-white text-[11.5px] font-semibold inline-flex items-center transition">
+                    Post Original
+                  </a>
+                  <button type="button" onclick="runViaAgent(${item.n})"
+                    class="h-7 px-2.5 rounded-md bg-elevated hover:bg-hover border border-lineDefault text-zinc-200 text-[11.5px] font-medium transition cursor-pointer">
+                    Chrome
+                  </button>
+                </div>
+                <div class="flex items-center gap-0.5">
+                  <button type="button" onclick="updateItem(${item.n}, '${st === "sent" ? "unsent" : "sent"}')"
+                    class="h-7 px-2 rounded text-[11px] font-medium ${st === "sent" ? "text-emerald-400" : "text-zinc-400 hover:text-zinc-100"} hover:bg-elevated cursor-pointer">
+                    ${st === "sent" ? "Unsent" : "Sent"}
+                  </button>
+                  <button type="button" onclick="updateItem(${item.n}, '${st === "skipped" ? "unsent" : "skipped"}')"
+                    class="h-7 px-2 rounded text-[11px] font-medium text-zinc-400 hover:text-zinc-100 hover:bg-elevated cursor-pointer">
+                    ${st === "skipped" ? "Restore" : "Skip"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+      if (pager) pager.innerHTML = renderPaginationBar(pg, "originals", "originals", [2, 4, "all"], true);
+    }
+
+    function renderQueueView() {
+      const items = (state.currentQueueData && state.currentQueueData.queue) || [];
+      if (!items.length) return renderEmptyAll();
+
+      document.getElementById("queueFilterBar").classList.remove("hidden");
+
+      const engagementItems = items.filter((i) => (i.type || "reply") !== "original");
+      const originalItems = items.filter((i) => (i.type || "reply") === "original");
+
+      const counts = {
+        all: engagementItems.length,
+        unsent: engagementItems.filter((i) => (i.item_status || "unsent") === "unsent").length,
+        sent: engagementItems.filter((i) => i.item_status === "sent").length,
+        skipped: engagementItems.filter((i) => i.item_status === "skipped").length,
+      };
+
+      document.getElementById("statusFilterGroup").innerHTML = [
+        ["all", `All (${counts.all})`],
+        ["unsent", `Pending (${counts.unsent})`],
+        ["sent", `Sent (${counts.sent})`],
+        ["skipped", `Skipped (${counts.skipped})`],
+      ].map(([k, lbl]) => `
+        <button type="button" onclick="setStatusFilter('${k}')"
+          class="h-7 px-2.5 rounded text-xs font-medium tabular-nums transition cursor-pointer whitespace-nowrap ${
+            state.statusFilter === k ? "bg-elevated text-zinc-100" : "text-zinc-400 hover:text-zinc-200"
+          }">${lbl}</button>
+      `).join("");
+
+      document.getElementById("typeFilterGroup").innerHTML = [
+        ["all", "All"],
+        ["reply", "Reply"],
+        ["quote", "Quote"],
+      ].map(([k, lbl]) => `
+        <button type="button" onclick="setTypeFilter('${k}')"
+          class="h-7 px-2.5 rounded text-xs font-medium transition cursor-pointer ${
+            state.typeFilter === k ? "bg-elevated text-zinc-100" : "text-zinc-400 hover:text-zinc-200"
+          }">${lbl}</button>
+      `).join("");
+
+      // Always render Originals in the dedicated Right Aside (filtered by status if active)
+      const filteredOriginals = originalItems.filter((item) => {
+        const st = item.item_status || "unsent";
+        return state.statusFilter === "all" || st === state.statusFilter;
+      });
+      renderOriginalsAside(filteredOriginals);
+
+      let filtered = engagementItems.filter((item) => {
+        const st = item.item_status || "unsent";
+        const tp = item.type || "reply";
+        if (state.statusFilter !== "all" && st !== state.statusFilter) return false;
+        if (state.typeFilter !== "all" && tp !== state.typeFilter) return false;
+        return true;
+      });
+
+      filtered = applyQueueSort(filtered);
+
+      if (!filtered.length) {
+        document.getElementById("queueListContainer").innerHTML = `
+          <div class="bg-surface border border-dashed border-lineDefault rounded-[10px] p-10 text-center space-y-2">
+            <h3 class="text-sm font-semibold text-zinc-200">No replies or quotes match this filter</h3>
+            <p class="text-xs text-zinc-500">Reset filters to view all ${engagementItems.length} thread targets.</p>
+            <button type="button" onclick="state.statusFilter='all'; state.typeFilter='all'; state.pagination.queue.page=1; renderQueueView();"
+              class="mt-2 h-8 px-3.5 rounded-md bg-elevated border border-lineDefault text-xs text-zinc-200 cursor-pointer">Reset filters</button>
+          </div>`;
+        document.getElementById("queuePagination").innerHTML = "";
+        return;
+      }
+
+      const pg = paginateItems(filtered, "queue");
+      document.getElementById("queueListContainer").innerHTML = pg.slice.map((item) => {
+        const st = item.item_status || "unsent";
+        const stLabel = st === "unsent" ? "Pending" : st === "sent" ? "Sent" : "Skipped";
+        const stDot = st === "sent" ? "bg-emerald-400" : st === "skipped" ? "bg-red-400" : "bg-zinc-500";
+        const type = item.type || "reply";
+        const idx = String(item.n).padStart(2, "0");
+
+        const ai = item.author_intel || {};
+        const handleRaw = String(ai.handle || item.handle || "surdma").replace(/^@/, "");
+        const displayName = ai.display_name || handleRaw;
+        const initials = getInitials(displayName, handleRaw);
+        const ti = item.thread_intel;
+        const primaryLabel = type === "quote" ? "Quote on X" : "Reply on X";
+
+        const { variants, idx: activeVarIdx, current } = getSelectedVariant(item);
+        const checks = getDraftChecks(current.text);
+
+        return `
+          <article class="bg-surface border border-line hover:border-lineDefault rounded-[10px] overflow-hidden transition ${
+            st === "sent" ? "opacity-75" : st === "skipped" ? "opacity-55" : ""
+          }">
+            <!-- Flowbite Card Header Strip -->
+            <div class="px-4 py-2.5 border-b border-line bg-white/[0.015] flex flex-wrap items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-md bg-elevated border border-lineDefault font-mono text-xs font-semibold grid place-items-center text-zinc-200 shrink-0">${escapeHtml(initials)}</div>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="font-mono text-[11px] text-zinc-500 tabular-nums">#${idx}</span>
+                    <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider ${
+                      type === "quote"
+                        ? "bg-accent/15 border border-accent/40 text-orange-300"
+                        : "bg-elevated border border-lineDefault text-zinc-300"
+                    }">${escapeHtml(type)}</span>
+                    <a href="https://x.com/${escapeHtml(handleRaw)}" target="_blank" rel="noopener noreferrer"
+                      class="text-sm font-semibold text-zinc-100 hover:underline tracking-tight">${escapeHtml(displayName)}</a>
+                    ${ai.cohort ? `<span class="px-1.5 py-0.5 rounded bg-elevated border border-lineDefault text-[10.5px] font-medium text-zinc-300">${escapeHtml(ai.cohort)}</span>` : ""}
+                    ${ai.prior_engaged ? `<span class="px-1.5 py-0.5 rounded border border-dashed border-lineDefault text-[10px] text-zinc-500">Prior</span>` : ""}
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 mt-0.5 text-xs text-zinc-500">
+                    ${item.section ? `<span class="text-zinc-400">${escapeHtml(item.section)}</span>` : ""}
+                    <span class="font-mono text-[11px] tabular-nums">Send ${escapeHtml(item.send_at || "")} WAT</span>
+                    ${ai.followers ? `<span class="font-mono text-[11px] tabular-nums">· ${Number(ai.followers).toLocaleString()} followers</span>` : ""}
+                    ${item.flag_over_45 ? `<span class="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-[10px] font-semibold text-amber-300">&gt;45m OLD</span>` : ""}
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2.5 shrink-0">
+                ${item.verified_on_x ? `
+                  <a href="${escapeHtml(item.verified_url || "#")}" target="_blank" rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1 h-6 px-2 rounded-md bg-emerald-500/12 border border-emerald-500/35 text-[11px] font-medium text-emerald-300 hover:bg-emerald-500/20 transition"
+                    title="Confirmed live on @surdma's X profile">
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                    <span>Verified on X</span>
+                  </a>` : ""}
+                ${ti ? `
+                  <span class="inline-flex items-center gap-1.5 h-6 px-2 rounded-md border text-[11.5px] font-medium ${qualityPillClasses((item.growth && item.growth.tone) || ti.grade_tone)}"
+                    title="Growth priority: ${escapeHtml((item.growth && item.growth.why) || "ranked by growth potential")}">
+                    <span class="font-mono font-semibold tabular-nums">${(item.growth && item.growth.score) ?? ti.quality_score}</span>
+                    <span>${escapeHtml((item.growth && item.growth.grade) || ti.grade)}</span>
+                  </span>` : ""}
+                <span class="inline-flex items-center gap-1.5 text-xs font-medium ${
+                  st === "sent" ? "text-emerald-400" : st === "skipped" ? "text-zinc-500" : "text-zinc-300"
+                }">
+                  ${stLabel}
+                  <span class="w-1.5 h-1.5 rounded-full ${stDot}"></span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Horizontal Split Body (stacks cleanly at xl so 3 columns never feel cramped, side-by-side at 2xl) -->
+            <div class="grid grid-cols-1 2xl:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
+              ${renderIntelPane(item, `q-${item.n}`)}
+
+              <!-- Flowbite Card-with-Tabs Right Pane: 3 Read-Only Draft Versions -->
+              <div class="flex flex-col justify-between bg-surface">
+                <!-- Draft Variant Tabs Header -->
+                <div class="px-4 border-b border-line flex items-center justify-between gap-2 bg-white/[0.01]">
+                  <div class="flex items-center gap-0.5 -mb-px" role="tablist" aria-label="Draft versions for item #${idx}">
+                    ${variants.map((v, i) => `
+                      <button type="button" id="vtab-${item.n}-${i}" role="tab" aria-selected="${i === activeVarIdx}"
+                        onclick="selectDraftVariant(${item.n}, ${i})"
+                        class="flex-1 sm:flex-none px-3 py-2 text-xs font-medium border-b-2 transition cursor-pointer inline-flex items-center justify-center gap-1.5 ${
+                          i === activeVarIdx
+                            ? "border-accent text-zinc-100 bg-white/[0.02]"
+                            : "border-transparent text-zinc-500 hover:text-zinc-300 hover:bg-white/[0.01]"
+                        }">
+                        <span>V${i + 1}</span>
+                        <span class="text-[10.5px] opacity-75 font-normal">${escapeHtml(v.angle)}</span>
+                      </button>
+                    `).join("")}
+                  </div>
+                  <button type="button" onclick="copySelectedDraft(${item.n})"
+                    class="h-6.5 px-2 py-0.5 rounded bg-elevated hover:bg-hover border border-lineDefault text-[11px] font-medium text-zinc-300 hover:text-zinc-100 inline-flex items-center gap-1.5 transition cursor-pointer shrink-0">
+                    <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    <span>Copy</span>
+                  </button>
+                </div>
+
+                <!-- Read-Only Draft Body + Strategic Angle -->
+                <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-3">
+                  ${item.context ? `
+                    <div class="text-xs text-zinc-400 leading-relaxed border-l-2 border-lineStrong pl-2.5">
+                      <span class="text-zinc-300 font-medium">Angle:</span> ${escapeHtml(item.context)}
+                    </div>` : ""}
+
+                  <!-- Clean Read-Only Editorial Draft Card -->
+                  <div class="rounded-lg bg-input border border-line p-3.5 flex-1 flex flex-col justify-between gap-2.5">
+                    <p id="draft-text-${item.n}" class="text-[14.5px] leading-[1.6] text-zinc-100 whitespace-pre-line break-words select-all">${escapeHtml(current.text)}</p>
+                    <div class="pt-2 border-t border-line/70 flex flex-wrap items-center justify-between gap-2">
+                      <div id="checks-${item.n}" class="flex flex-wrap items-center gap-1.5">${renderChecksHtml(checks)}</div>
+                      <span id="counter-${item.n}" class="font-mono text-[11px] tabular-nums ${
+                        checks.len > 280 ? "text-red-400 font-semibold" : checks.len >= 260 ? "text-amber-400" : "text-zinc-500"
+                      }">${checks.len} / 280 · ${checks.words}w</span>
+                    </div>
+                  </div>
+
+                  <!-- Disciplined Action Footer -->
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <a id="cta-x-${item.n}" href="${escapeHtml(current.tap_link)}" target="_blank" rel="noopener noreferrer"
+                        class="h-8 px-3.5 rounded-md bg-accent hover:bg-accent-hover active:bg-accent-pressed text-white text-xs font-semibold inline-flex items-center transition">
+                        ${primaryLabel}
+                      </a>
+                      <button type="button" onclick="runViaAgent(${item.n})"
+                        class="h-8 px-3 rounded-md bg-elevated hover:bg-hover border border-lineDefault hover:border-lineStrong text-zinc-100 text-xs font-medium transition cursor-pointer">
+                        Open in Chrome
+                      </button>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <button type="button" onclick="updateItem(${item.n}, '${st === "sent" ? "unsent" : "sent"}')"
+                        class="h-8 px-2.5 rounded-md text-xs font-medium ${st === "sent" ? "text-emerald-400" : "text-zinc-400 hover:text-zinc-100"} hover:bg-elevated transition cursor-pointer">
+                        ${st === "sent" ? "Mark Unsent" : "Mark Sent"}
+                      </button>
+                      <button type="button" onclick="updateItem(${item.n}, '${st === "skipped" ? "unsent" : "skipped"}')"
+                        class="h-8 px-2.5 rounded-md text-xs font-medium text-zinc-400 hover:text-zinc-100 hover:bg-elevated transition cursor-pointer">
+                        ${st === "skipped" ? "Restore" : "Skip"}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+      document.getElementById("queuePagination").innerHTML = renderPaginationBar(pg, "queue", "threads", [3, 5, 10, "all"]);
+    }
+
+    function renderLikesView() {
+      const likes = (state.currentQueueData && state.currentQueueData.likes) || [];
+      const el = document.getElementById("viewLikes");
+      if (!likes.length) {
+        el.innerHTML = `<div class="bg-surface border border-dashed border-lineDefault rounded-[10px] p-10 text-center text-xs text-zinc-500">No like targets in this batch.</div>`;
+        return;
+      }
+      const pg = paginateItems(likes, "likes");
+      el.innerHTML = `
+        <div class="space-y-3">
+          ${pg.slice.map((l) => {
+            const done = l.status === "done";
+            const h = String(l.handle || "").replace(/^@/, "");
+            return `
+              <article class="bg-surface border border-line hover:border-lineDefault rounded-[10px] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 transition ${done ? "opacity-60" : ""}">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <a href="https://x.com/${escapeHtml(h)}" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-zinc-100 hover:underline">@${escapeHtml(h)}</a>
+                    <span class="font-mono text-xs text-zinc-500">ID ${escapeHtml(l.tweet_id)}</span>
+                    <span class="inline-flex items-center gap-1.5 text-xs ${done ? "text-emerald-400" : "text-zinc-400"}">
+                      ${done ? "Done" : "Pending"}
+                      <span class="w-1.5 h-1.5 rounded-full ${done ? "bg-emerald-400" : "bg-zinc-500"}"></span>
+                    </span>
+                  </div>
+                  ${l.why ? `<p class="text-xs text-zinc-400 mt-1">${escapeHtml(l.why)}</p>` : ""}
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <a href="${escapeHtml(l.tap_link)}" target="_blank" rel="noopener noreferrer" class="h-8 px-3.5 rounded-md bg-accent hover:bg-accent-hover text-white text-xs font-semibold inline-flex items-center">Like on X</a>
+                  <button type="button" onclick="openLinkInChrome('${escapeHtml(l.tap_link)}')" class="h-8 px-3 rounded-md bg-elevated hover:bg-hover border border-lineDefault text-xs text-zinc-200 cursor-pointer">Open in Chrome</button>
+                  <button type="button" onclick="markLike('${escapeHtml(l.tweet_id)}', '${done ? "unsent" : "done"}')" class="h-8 px-2.5 rounded-md text-xs ${done ? "text-emerald-400" : "text-zinc-400 hover:text-zinc-100"} hover:bg-elevated cursor-pointer">${done ? "Undo" : "Mark Done"}</button>
+                </div>
+              </article>`;
+          }).join("")}
+          ${renderPaginationBar(pg, "likes", "like targets", [5, 10, "all"])}
+        </div>`;
+    }
+
+    function renderSparesView() {
+      const sparesRaw = (state.currentQueueData && state.currentQueueData.spare_replies_and_quotes) || [];
+      const spares = [...sparesRaw].sort((a, b) =>
+        ((b.growth && b.growth.score) ?? -1) - ((a.growth && a.growth.score) ?? -1)
+      );
+      const el = document.getElementById("viewSpares");
+      if (!spares.length) {
+        el.innerHTML = `<div class="bg-surface border border-dashed border-lineDefault rounded-[10px] p-10 text-center text-xs text-zinc-500">No spare drafts in this batch.</div>`;
+        return;
+      }
+      const pg = paginateItems(spares, "spares");
+      el.innerHTML = `<div class="space-y-4">${pg.slice.map((s, idx) => {
+        const displayIdx = (pg.page - 1) * (pg.size === "all" ? spares.length : pg.size) + idx;
+        const ai = s.author_intel || {};
+        const ti = s.thread_intel;
+        const h = String(ai.handle || s.handle || "").replace(/^@/, "");
+        const displayName = ai.display_name || h;
+        const initials = getInitials(displayName, h);
+        const text = s.text || "";
+        return `
+          <article class="bg-surface border border-line rounded-[10px] overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-line bg-white/[0.012] flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-elevated border border-lineDefault font-mono text-xs font-semibold grid place-items-center text-zinc-200">${escapeHtml(initials)}</div>
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-sm font-semibold text-zinc-100">${escapeHtml(displayName)}</span>
+                    <span class="font-mono text-xs text-zinc-500">@${escapeHtml(h)}</span>
+                    ${ai.cohort ? `<span class="px-1.5 py-0.5 rounded bg-elevated border border-lineDefault text-[10.5px] text-zinc-300">${escapeHtml(ai.cohort)}</span>` : ""}
+                  </div>
+                  <div class="flex items-center gap-2 mt-0.5">
+                    <span class="font-mono text-[11px] text-zinc-500">S${String(displayIdx + 1).padStart(2, "0")}</span>
+                    <span class="px-1.5 py-0.5 rounded bg-elevated border border-lineDefault text-[10px] uppercase font-semibold text-zinc-400">spare</span>
+                    ${s.flag_over_45 ? `<span class="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-[10px] font-semibold text-amber-300">&gt;45m OLD</span>` : ""}
+                  </div>
+                </div>
+              </div>
+              ${ti ? `<span class="inline-flex items-center gap-1.5 h-6.5 px-2.5 py-0.5 rounded-md border text-xs font-medium ${qualityPillClasses((s.growth && s.growth.tone) || ti.grade_tone)}" title="Growth priority (growth score, then risk)"><span class="font-mono font-semibold">${(s.growth && s.growth.score) ?? ti.quality_score}</span><span>${escapeHtml((s.growth && s.growth.grade) || ti.grade)}</span></span>` : ""}
+            </div>
+            <div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1.04fr)_minmax(0,1.16fr)]">
+              ${renderIntelPane(s, `sp-${displayIdx}`)}
+              <div class="p-4 sm:px-5 flex flex-col justify-between gap-3">
+                <div class="space-y-2">
+                  <span class="text-[10.5px] font-semibold uppercase tracking-wider text-zinc-500">Backup Draft</span>
+                  ${s.context ? `<div class="text-xs text-zinc-400 border-l-2 border-lineStrong pl-2.5">${escapeHtml(s.context)}</div>` : ""}
+                </div>
+                <div class="rounded-md bg-input border border-line p-3.5 text-sm text-zinc-100 leading-relaxed flex-1">${escapeHtml(text)}</div>
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <a href="${escapeHtml(s.tap_link)}" target="_blank" rel="noopener noreferrer" class="h-8 px-3.5 rounded-md bg-accent hover:bg-accent-hover text-white text-xs font-semibold inline-flex items-center">Open on X</a>
+                    <button type="button" onclick="openLinkInChrome('${escapeHtml(s.tap_link)}')" class="h-8 px-3 rounded-md bg-elevated hover:bg-hover border border-lineDefault text-xs text-zinc-200 cursor-pointer">Open in Chrome</button>
+                  </div>
+                  <div class="flex items-center gap-1">
+                    ${s.thread_url ? `<a href="${escapeHtml(s.thread_url)}" target="_blank" rel="noopener noreferrer" class="h-8 px-2.5 rounded-md text-xs text-zinc-400 hover:text-zinc-100 hover:bg-elevated inline-flex items-center">Thread</a>` : ""}
+                    <button type="button" onclick="copyTextValue(${JSON.stringify(text)}, 'Copied spare draft')" class="h-8 px-2.5 rounded-md text-xs text-zinc-400 hover:text-zinc-100 hover:bg-elevated cursor-pointer">Copy</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>`;
+      }).join("")}${renderPaginationBar(pg, "spares", "spare drafts", [4, 8, "all"])}</div>`;
+    }
+
+    function renderMarkdown(md) {
+      const lines = md.replace(/\r\n/g, "\n").split("\n");
+      const out = [];
+      let inList = false, inTable = false;
+      const inline = (s) => escapeHtml(s)
+        .replace(/`([^`]+)`/g, "<code>$1</code>")
+        .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+        .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+      const close = () => {
+        if (inList) { out.push("</ul>"); inList = false; }
+        if (inTable) { out.push("</tbody></table>"); inTable = false; }
+      };
+      for (const line of lines) {
+        const t = line.trim();
+        if (!t) { close(); continue; }
+        if (/^---+$/.test(t)) { close(); out.push("<hr />"); continue; }
+        if (t.startsWith("### ")) { close(); out.push(`<h3>${inline(t.slice(4))}</h3>`); continue; }
+        if (t.startsWith("## ")) { close(); out.push(`<h2>${inline(t.slice(3))}</h2>`); continue; }
+        if (t.startsWith("# ")) { close(); out.push(`<h1>${inline(t.slice(2))}</h1>`); continue; }
+        if (t.startsWith("> ")) { close(); out.push(`<blockquote>${inline(t.slice(2))}</blockquote>`); continue; }
+        if (t.startsWith("|") && t.endsWith("|")) {
+          const cells = t.slice(1, -1).split("|").map((c) => c.trim());
+          if (cells.every((c) => /^[-:]+$/.test(c))) continue;
+          if (!inTable) {
+            if (inList) { out.push("</ul>"); inList = false; }
+            inTable = true;
+            out.push(`<table><thead><tr>${cells.map((c) => `<th>${inline(c)}</th>`).join("")}</tr></thead><tbody>`);
+          } else {
+            out.push(`<tr>${cells.map((c) => `<td>${inline(c)}</td>`).join("")}</tr>`);
+          }
+          continue;
+        }
+        if (/^[-*]\s+/.test(t)) {
+          if (inTable) { out.push("</tbody></table>"); inTable = false; }
+          if (!inList) { out.push("<ul>"); inList = true; }
+          out.push(`<li>${inline(t.replace(/^[-*]\s+/, ""))}</li>`);
+          continue;
+        }
+        close();
+        out.push(`<p>${inline(t)}</p>`);
+      }
+      close();
+      return out.join("\n");
+    }
+
+    function renderReportView() {
+      const el = document.getElementById("viewReport");
+      if (!state.currentReportMd) {
+        el.innerHTML = `<div class="bg-surface border border-dashed border-lineDefault rounded-[10px] p-10 text-center text-xs text-zinc-500">No matching Markdown report for this batch.</div>`;
+        return;
+      }
+      el.innerHTML = `
+        <div class="bg-surface border border-line rounded-[10px] p-6 sm:p-7">
+          <div class="flex items-center justify-between pb-4 mb-5 border-b border-line">
+            <span class="font-mono text-xs text-zinc-400">${escapeHtml(state.currentReportFilename || "report.md")}</span>
+            <button type="button" onclick="copyTextValue(state.currentReportMd, 'Copied Markdown report')"
+              class="h-8 px-3 rounded-md bg-elevated hover:bg-hover border border-lineDefault text-xs text-zinc-200 cursor-pointer">Copy Markdown</button>
+          </div>
+          <div class="prose-md max-w-[74ch]">${renderMarkdown(state.currentReportMd)}</div>
+        </div>`;
+    }
+
+    async function copyTextValue(text, msg) {
+      try { await navigator.clipboard.writeText(text); showToast(msg); }
+      catch { showToast("Clipboard permission denied"); }
+    }
+
+    function copySelectedDraft(n) {
+      const item = (state.currentQueueData && state.currentQueueData.queue || []).find((i) => i.n === n);
+      if (!item) return;
+      const { idx, current } = getSelectedVariant(item);
+      copyTextValue(current.text, `Copied #${String(n).padStart(2, "0")} V${idx + 1} (${current.angle})`);
+    }
+
+    async function updateItem(n, status, customToast = null) {
+      const item = (state.currentQueueData && state.currentQueueData.queue || []).find((i) => i.n === n);
+      const text = item ? getSelectedVariant(item).current.text : undefined;
+      try {
+        const res = await fetch(`/api/queue/${encodeURIComponent(state.currentFilename)}/item/${n}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status, text }),
+        });
+        if (!res.ok) throw new Error();
+        showToast(customToast || `Draft #${String(n).padStart(2, "0")} marked ${status}`);
+        await loadSelectedQueue();
+      } catch {
+        showToast("Failed to update draft");
+      }
+    }
+
+    async function markLike(tweetId, status) {
+      try {
+        const res = await fetch(`/api/queue/${encodeURIComponent(state.currentFilename)}/like/${encodeURIComponent(tweetId)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status }),
+        });
+        if (!res.ok) throw new Error();
+        showToast(`Like target marked ${status}`);
+        await loadSelectedQueue();
+      } catch {
+        showToast("Failed to update like target");
+      }
+    }
+
+    async function openLinkInChrome(url) {
+      try {
+        const res = await fetch("/api/browser/execute", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ tap_link: url, open_in_new_tab: true }),
+        });
+        if (res.ok) showToast("Opened in attached @surdma Chrome");
+        else showToast("Chrome CDP error — click Verify CDP");
+      } catch {
+        showToast("Chrome CDP unreachable");
+      }
+    }
+
+    async function runViaAgent(n) {
+      const item = (state.currentQueueData && state.currentQueueData.queue || []).find((i) => i.n === n);
+      if (!item) return;
+      const { current } = getSelectedVariant(item);
+      if (current && current.tap_link) await openLinkInChrome(current.tap_link);
+    }
+
+    function setCompType(type) {
+      state.compType = type;
+      document.querySelectorAll(".comp-type-btn").forEach((b) => {
+        const active = b.dataset.type === type;
+        b.className = `comp-type-btn h-7 px-3 rounded text-xs font-medium cursor-pointer ${
+          active ? "bg-elevated text-zinc-100" : "text-zinc-400 hover:text-zinc-200"
+        }`;
+      });
+      document.getElementById("compTweetIdWrap").classList.toggle("hidden", !(type === "reply" || type === "like" || type === "repost"));
+      document.getElementById("compThreadUrlWrap").classList.toggle("hidden", type !== "quote");
+      document.getElementById("compTextWrap").classList.toggle("hidden", !(type === "reply" || type === "quote" || type === "original"));
+    }
+
+    function updateCompCounter() {
+      const len = document.getElementById("compText").value.length;
+      const el = document.getElementById("compCounter");
+      el.textContent = `${len} / 280`;
+      el.className = `absolute bottom-2 right-3 font-mono text-[11px] tabular-nums ${
+        len > 280 ? "text-red-400 font-semibold" : len >= 260 ? "text-amber-400" : "text-zinc-500"
+      }`;
+    }
+
+    function clearComposer() {
+      document.getElementById("compTweetId").value = "";
+      document.getElementById("compThreadUrl").value = "";
+      document.getElementById("compText").value = "";
+      updateCompCounter();
+    }
+
+    async function buildManualIntent(useAttachedChrome) {
+      const payload = {
+        type: state.compType,
+        text: document.getElementById("compText").value,
+        tweet_id: document.getElementById("compTweetId").value.trim() || null,
+        thread_url: document.getElementById("compThreadUrl").value.trim() || null,
+      };
+      try {
+        const res = await fetch("/api/intent/build", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) return showToast(data.detail || "Check required fields");
+        if (useAttachedChrome) await openLinkInChrome(data.tap_link);
+        else window.open(data.tap_link, "_blank", "noopener,noreferrer");
+      } catch {
+        showToast("Failed to build X intent link");
+      }
+    }
+
+    loadState();
+    checkBrowser();
+    setInterval(() => {
+      if (!document.hidden && state.currentFilename) {
+        loadSelectedQueue(false);
+      }
+    }, 60000);
+  </script>
+</body>
+</html>

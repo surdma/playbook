@@ -1,0 +1,224 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "default_agent": "aura",
+    "permissions": [
+        {
+            "action": "shell",
+            "resource": "*",
+            "effect": "ask"
+        },
+        {
+            "action": "shell",
+            "resource": "git status *",
+            "effect": "allow"
+        },
+        {
+            "action": "shell",
+            "resource": "git diff *",
+            "effect": "allow"
+        },
+        {
+            "action": "shell",
+            "resource": "git log *",
+            "effect": "allow"
+        },
+        {
+            "action": "shell",
+            "resource": "git show *",
+            "effect": "allow"
+        },
+        {
+            "action": "shell",
+            "resource": "git branch *",
+            "effect": "allow"
+        },
+        {
+            "action": "shell",
+            "resource": "git rev-parse *",
+            "effect": "allow"
+        },
+        {
+            "action": "shell",
+            "resource": "git ls-files *",
+            "effect": "allow"
+        },
+        {
+            "action": "shell",
+            "resource": "rg *",
+            "effect": "allow"
+        },
+        {
+            "action": "shell",
+            "resource": "pnpm lint *",
+            "effect": "allow"
+        },
+        {
+            "action": "shell",
+            "resource": "pnpm typecheck *",
+            "effect": "allow"
+        },
+        {
+            "action": "shell",
+            "resource": "pnpm test *",
+            "effect": "allow"
+        },
+        {
+            "action": "shell",
+            "resource": "pnpm build *",
+            "effect": "allow"
+        },
+        {
+            "action": "shell",
+            "resource": "pnpm check:architecture *",
+            "effect": "allow"
+        },
+        {
+            "action": "shell",
+            "resource": "pnpm check:docs *",
+            "effect": "allow"
+        },
+        {
+            "action": "shell",
+            "resource": "pnpm --filter @laitstyles/frontend typecheck *",
+            "effect": "allow"
+        },
+        {
+            "action": "shell",
+            "resource": "pnpm --filter @laitstyles/frontend test *",
+            "effect": "allow"
+        },
+        {
+            "action": "shell",
+            "resource": "pnpm --filter @laitstyles/frontend lint *",
+            "effect": "allow"
+        },
+        {
+            "action": "shell",
+            "resource": "pnpm --filter @laitstyles/backend typecheck *",
+            "effect": "allow"
+        },
+        {
+            "action": "shell",
+            "resource": "pnpm --filter @laitstyles/backend test *",
+            "effect": "allow"
+        },
+        {
+            "action": "shell",
+            "resource": "pnpm --filter @laitstyles/backend lint *",
+            "effect": "allow"
+        },
+        {
+            "action": "shell",
+            "resource": "git reset --hard *",
+            "effect": "deny"
+        },
+        {
+            "action": "shell",
+            "resource": "git clean *",
+            "effect": "deny"
+        },
+        {
+            "action": "shell",
+            "resource": "rm -rf *",
+            "effect": "deny"
+        },
+        {
+            "action": "shell",
+            "resource": "git commit *",
+            "effect": "ask"
+        },
+        {
+            "action": "shell",
+            "resource": "git push *",
+            "effect": "ask"
+        },
+        {
+            "action": "read",
+            "resource": "*",
+            "effect": "allow"
+        },
+        {
+            "action": "read",
+            "resource": "*.env",
+            "effect": "deny"
+        },
+        {
+            "action": "read",
+            "resource": "*.env.*",
+            "effect": "deny"
+        },
+        {
+            "action": "read",
+            "resource": "*.env.example",
+            "effect": "allow"
+        },
+        {
+            "action": "edit",
+            "resource": "*",
+            "effect": "allow"
+        },
+        {
+            "action": "subagent",
+            "resource": "*",
+            "effect": "allow"
+        },
+        {
+            "action": "skill",
+            "resource": "*",
+            "effect": "allow"
+        },
+        {
+            "action": "external_directory",
+            "resource": "*",
+            "effect": "ask"
+        }
+    ],
+    "agents": {
+        "aura": {
+            "mode": "primary",
+            "permissions": [
+                {
+                    "action": "subagent",
+                    "resource": "*",
+                    "effect": "deny"
+                },
+                {
+                    "action": "edit",
+                    "resource": "dashboard/**",
+                    "effect": "allow"
+                },
+                {
+                    "action": "edit",
+                    "resource": "playbook/**",
+                    "effect": "allow"
+                },
+                {
+                    "action": "edit",
+                    "resource": ".superpowers/sdd/**",
+                    "effect": "allow"
+                }
+            ]
+        }
+    },
+    "experimental": {
+        "subagent_depth": 1
+    },
+    "watcher": {
+        "ignore": [
+            ".git/**",
+            ".next/**",
+            ".npm-cache/**",
+            ".turbo/**",
+            "coverage/**",
+            "dist/**",
+            "node_modules/**",
+            "playwright-report/**",
+            "test-results/**",
+            "apps/**/dist/**",
+            "packages/**/dist/**"
+        ]
+    },
+    "skills": [
+        "./.agents/skills"
+    ]
+}
