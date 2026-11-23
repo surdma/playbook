@@ -1,50 +1,36 @@
-import {
-  FileText,
-  Heart,
-  Layers,
-  ListChecks,
-  MonitorCheck,
-  PenSquare,
-  Radio,
-  RefreshCw,
-  Settings,
-  X,
-} from "lucide-react";
-import type { AppSettings, BatchSummary, BrowserCheckResponse } from "../api/types";
-import { Badge } from "../components/Badge";
-import { Button } from "../components/Button";
-import { Progress } from "../components/Progress";
-import { cn } from "../lib/cn";
+import type {
+  AppSettings,
+  BatchSummary,
+  BrowserCheckResponse,
+  SettingsPatchPayload,
+} from "../api/types";
 
-export type NavSection = "queue" | "spares" | "likes" | "report" | "composer" | "settings";
+export type NavSection = "queue" | "likes" | "spares" | "report" | "composer";
 
-interface NavItemDef {
-  id: NavSection;
-  label: string;
-  icon: typeof ListChecks;
-  phaseNote?: string;
+export interface SidebarStats {
+  pendingQueue: number;
+  pendingLikes: number;
+  sparesCount: number;
+  primeCount: number;
+  sentCount: number;
+  batchStatus: string;
 }
-
-const NAV_ITEMS: NavItemDef[] = [
-  { id: "queue", label: "Queue", icon: ListChecks },
-  { id: "spares", label: "Spares", icon: Layers },
-  { id: "likes", label: "Likes", icon: Heart },
-  { id: "report", label: "Report", icon: FileText },
-  { id: "composer", label: "Composer", icon: PenSquare },
-  { id: "settings", label: "Settings", icon: Settings },
-];
 
 export interface SidebarProps {
   batches: BatchSummary[];
   selectedBatchId: number | null;
   onSelectBatch: (id: number) => void;
+  onRefresh: () => void;
+  isRefreshing: boolean;
   activeNav: NavSection;
   onSelectNav: (nav: NavSection) => void;
+  stats: SidebarStats;
   settings?: AppSettings;
-  usedIdsCount?: number;
+  onUpdateSettings: (patch: SettingsPatchPayload) => void;
   browserStatus?: BrowserCheckResponse | null;
-  isCheckingBrowser?: boolean;
-  onCheckBrowser?: () => void;
+  browserCheckError?: boolean;
+  isCheckingBrowser: boolean;
+  onCheckBrowser: () => void;
   mobileOpen: boolean;
   onCloseMobile: () => void;
 }
@@ -53,32 +39,195 @@ export function Sidebar({
   batches,
   selectedBatchId,
   onSelectBatch,
+  onRefresh,
+  isRefreshing,
   activeNav,
   onSelectNav,
+  stats,
   settings,
-  usedIdsCount,
+  onUpdateSettings,
   browserStatus,
-  isCheckingBrowser = false,
+  browserCheckError = false,
+  isCheckingBrowser,
   onCheckBrowser,
   mobileOpen,
   onCloseMobile,
 }: SidebarProps) {
-  const activeBatch = batches.find((b) => b.id === selectedBatchId) ?? null;
+  const autoEnabled = !!settings?.autonomous_mode;
+  const controls = settings?.autonomous_controls ?? {
+    auto_reply: true,
+    auto_quote: false,
+    auto_like: true,
+    auto_original: false,
+    stagger_minutes: 12,
+  };
 
-  const content = (
-    <div className="flex h-full flex-col justify-between bg-obsidian-inset border-r border-obsidian-border-subtle">
-      <div className="space-y-5 p-4">
-        {/* Brand */}
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-control bg-vermilion text-white">
-              <Radio className="h-4 w-4" strokeWidth={1.9} />
+  let cdpDotClass = "w-2 h-2 rounded-full bg-amber-400 shrink-0";
+  let cdpLabel = "Checking Chrome CDP…";
+  if (!isCheckingBrowser) {
+    if (browserCheckError) {
+      cdpDotClass = "w-2 h-2 rounded-full bg-red-400 shrink-0";
+      cdpLabel = "CDP Check Failed";
+    } else if (browserStatus?.attached) {
+      cdpDotClass = "w-2 h-2 rounded-full bg-emerald-400 shrink-0";
+      const cleanTitle = (browserStatus.title || browserStatus.url || "Home / X").replace(
+        /^(\(\d+\)\s*)/,
+        ""
+      );
+      cdpLabel = `CDP Attached · ${cleanTitle}`;
+    } else if (browserStatus) {
+      cdpDotClass = "w-2 h-2 rounded-full bg-amber-400 shrink-0";
+      cdpLabel = "CDP Detached · Retry";
+    }
+  }
+
+  const navDefs: {
+    id: NavSection;
+    label: string;
+    badge?: number;
+    icon: React.ReactNode;
+  }[] = [
+    {
+      id: "queue",
+      label: "Queue",
+      badge: stats.pendingQueue,
+      icon: (
+        <svg
+          className={`w-4 h-4 ${activeNav === "queue" ? "text-zinc-100" : "text-zinc-500"}`}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <line x1="7" y1="9" x2="17" y2="9" />
+          <line x1="7" y1="13" x2="14" y2="13" />
+        </svg>
+      ),
+    },
+    {
+      id: "likes",
+      label: "Likes",
+      badge: stats.pendingLikes,
+      icon: (
+        <svg
+          className={`w-4 h-4 ${activeNav === "likes" ? "text-zinc-100" : "text-zinc-500"}`}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+        </svg>
+      ),
+    },
+    {
+      id: "spares",
+      label: "Spares",
+      badge: stats.sparesCount,
+      icon: (
+        <svg
+          className={`w-4 h-4 ${activeNav === "spares" ? "text-zinc-100" : "text-zinc-500"}`}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+        </svg>
+      ),
+    },
+    {
+      id: "report",
+      label: "Report",
+      icon: (
+        <svg
+          className={`w-4 h-4 ${activeNav === "report" ? "text-zinc-100" : "text-zinc-500"}`}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+          <polyline points="14 2 14 8 20 8" />
+          <line x1="8" y1="13" x2="16" y2="13" />
+          <line x1="8" y1="17" x2="13" y2="17" />
+        </svg>
+      ),
+    },
+    {
+      id: "composer",
+      label: "Composer",
+      icon: (
+        <svg
+          className={`w-4 h-4 ${activeNav === "composer" ? "text-zinc-100" : "text-zinc-500"}`}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+        </svg>
+      ),
+    },
+  ];
+
+  return (
+    <>
+      {mobileOpen && (
+        <div
+          onClick={onCloseMobile}
+          className="fixed inset-0 z-30 bg-black/65 lg:hidden"
+          aria-hidden="true"
+        />
+      )}
+
+      <aside
+        id="sidebar-drawer"
+        aria-label="Primary navigation"
+        className={`fixed lg:sticky top-0 left-0 z-40 h-dvh w-[264px] lg:w-[232px] ${
+          mobileOpen ? "translate-x-0" : "-translate-x-full"
+        } lg:translate-x-0 transition-transform duration-200 bg-surface border-r border-line flex flex-col px-3 pt-4 pb-3.5 overflow-y-auto`}
+      >
+        {/* Brand Row */}
+        <div className="flex items-center justify-between gap-2 px-1.5 mb-4">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div
+              className="w-8 h-8 rounded-lg bg-elevated border border-lineDefault grid place-items-center shrink-0"
+              aria-hidden="true"
+            >
+              <svg
+                className="w-4 h-4 text-accent"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M4 9V5a1 1 0 0 1 1-1h4" />
+                <path d="M15 4h4a1 1 0 0 1 1 1v4" />
+                <path d="M20 15v4a1 1 0 0 1-1 1h-4" />
+                <path d="M9 20H5a1 1 0 0 1-1-1v-4" />
+                <rect x="9" y="9" width="6" height="6" rx="1" fill="currentColor" />
+              </svg>
             </div>
-            <div>
-              <div className="text-sm font-semibold tracking-tight text-zinc-100">
+            <div className="leading-tight min-w-0">
+              <div className="text-[15px] font-bold tracking-tight text-zinc-100">
                 AuraVibe
               </div>
-              <div className="font-mono text-[11px] text-zinc-400">
+              <div className="font-mono text-[11.5px] text-zinc-500">
                 @{settings?.account ?? "surdma"}
               </div>
             </div>
@@ -86,192 +235,319 @@ export function Sidebar({
 
           <button
             type="button"
-            aria-label="Close navigation"
             onClick={onCloseMobile}
-            className="flex h-11 w-11 items-center justify-center rounded-control text-zinc-400 hover:bg-obsidian-elevated hover:text-zinc-100 lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion"
+            aria-label="Close menu"
+            className="lg:hidden w-8 h-8 rounded-md bg-elevated border border-lineDefault text-zinc-400 hover:text-zinc-100 inline-flex items-center justify-center cursor-pointer"
           >
-            <X className="h-4 w-4" strokeWidth={1.7} />
+            <svg
+              className="w-4 h-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
           </button>
         </div>
 
-        {/* Batch Selector */}
-        <div className="space-y-1.5">
-          <label
-            htmlFor="batch-select"
-            className="block text-[11px] font-medium uppercase tracking-wider text-zinc-400"
+        {/* Batch Selector + Refresh */}
+        <div className="flex items-center gap-1.5 px-1 mb-4">
+          <div className="relative flex-1 min-w-0">
+            <select
+              id="batchSelect"
+              aria-label="Select AuraVibe batch"
+              value={selectedBatchId ?? ""}
+              onChange={(e) => {
+                const v = Number(e.target.value);
+                if (v) onSelectBatch(v);
+              }}
+              className="w-full py-1.5 pl-2.5 pr-6 appearance-none bg-input border border-lineDefault hover:border-lineStrong rounded-md text-[11.5px] font-medium tracking-tight text-zinc-100 focus:outline-none focus:ring-1 focus:ring-accent focus:border-accent cursor-pointer truncate"
+            >
+              {batches.length === 0 ? (
+                <option value="">No batches yet</option>
+              ) : (
+                batches.map((b) => (
+                  <option key={b.id} value={b.id}>
+                    {b.date} · {b.slot}
+                  </option>
+                ))
+              )}
+            </select>
+            <svg
+              className="w-3.5 h-3.5 text-zinc-500 pointer-events-none absolute right-2 top-1/2 -translate-y-1/2"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </div>
+          <button
+            type="button"
+            onClick={onRefresh}
+            title="Refresh batches"
+            aria-label="Refresh batches"
+            className="w-8 h-8 shrink-0 rounded-md bg-input border border-lineDefault hover:border-lineStrong hover:bg-elevated text-zinc-400 hover:text-zinc-100 inline-flex items-center justify-center transition cursor-pointer"
           >
-            Active Batch
-          </label>
-          <select
-            id="batch-select"
-            value={selectedBatchId ?? ""}
-            onChange={(e) => {
-              const val = Number(e.target.value);
-              if (val) onSelectBatch(val);
-            }}
-            disabled={batches.length === 0}
-            className="w-full min-h-[40px] rounded-control border border-obsidian-border-default bg-obsidian-input px-2.5 py-1.5 font-mono text-xs text-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion disabled:opacity-50"
-          >
-            {batches.length === 0 ? (
-              <option value="">No batches</option>
-            ) : (
-              batches.map((b) => (
-                <option key={b.id} value={b.id}>
-                  {b.date} · {b.slot} ({b.queue_count})
-                </option>
-              ))
-            )}
-          </select>
+            <svg
+              className={`w-3.5 h-3.5 ${isRefreshing ? "animate-spin" : ""}`}
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <polyline points="21 3 21 9 15 9" />
+            </svg>
+          </button>
         </div>
 
-        {/* Navigation */}
-        <nav aria-label="Primary navigation" className="space-y-1">
-          {NAV_ITEMS.map((item) => {
-            const Icon = item.icon;
+        {/* Primary Navigation */}
+        <nav className="flex flex-col gap-0.5 mb-5" role="tablist" aria-label="Workspace views">
+          {navDefs.map((item) => {
             const active = activeNav === item.id;
-            const count =
-              item.id === "queue"
-                ? activeBatch?.queue_count
-                : item.id === "spares"
-                  ? activeBatch?.spares_count
-                  : item.id === "likes"
-                    ? activeBatch?.likes_count
-                    : undefined;
             return (
               <button
                 key={item.id}
                 type="button"
-                aria-current={active ? "page" : undefined}
+                role="tab"
+                aria-selected={active}
                 onClick={() => {
                   onSelectNav(item.id);
                   onCloseMobile();
                 }}
-                className={cn(
-                  "relative flex w-full min-h-[44px] lg:min-h-[36px] items-center justify-between rounded-control px-2.5 py-1.5 text-sm font-medium transition-colors duration-150 cursor-pointer",
-                  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion",
+                className={`relative flex items-center justify-between w-full h-9 pl-3 pr-2.5 rounded-md text-[13.5px] font-medium transition cursor-pointer ${
                   active
-                    ? "bg-obsidian-elevated text-zinc-100"
-                    : "text-zinc-400 hover:bg-obsidian-surface hover:text-zinc-200"
-                )}
+                    ? "bg-elevated text-zinc-100"
+                    : "text-zinc-400 hover:bg-white/[0.03] hover:text-zinc-100"
+                }`}
               >
                 {active && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute left-0 top-1.5 bottom-1.5 w-0.5 rounded-pill bg-vermilion"
-                  />
+                  <span className="absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-r bg-accent" />
                 )}
-                <span className="flex items-center gap-2.5">
-                  <Icon className="h-4 w-4" strokeWidth={1.7} />
-                  <span>{item.label}</span>
+                <span className="inline-flex items-center gap-2.5">
+                  {item.icon}
+                  {item.label}
                 </span>
-                {count !== undefined ? (
-                  <span className="font-mono text-xs text-zinc-400 tabular-nums">
-                    {count}
+                {item.badge !== undefined && (
+                  <span
+                    className={`font-mono text-[11px] tabular-nums min-w-[20px] h-[18px] px-1.5 rounded border inline-flex items-center justify-center ${
+                      active
+                        ? "bg-hover border-lineDefault text-zinc-100"
+                        : "bg-input border-line text-zinc-400"
+                    }`}
+                  >
+                    {item.badge}
                   </span>
-                ) : item.phaseNote ? (
-                  <span className="text-[10px] text-zinc-500">{item.phaseNote}</span>
-                ) : null}
+                )}
               </button>
             );
           })}
         </nav>
 
-        {/* Batch Signal Summary */}
-        {activeBatch && (
-          <div className="space-y-2 rounded-card border border-obsidian-border-subtle bg-obsidian-surface p-3">
-            <div className="flex items-center justify-between text-xs">
-              <span className="font-medium text-zinc-300">Batch Progress</span>
-              <span className="font-mono text-zinc-400 tabular-nums">
-                {activeBatch.sent_count}/{activeBatch.queue_count} sent
-              </span>
+        {/* Compact Batch Summary Widget */}
+        <div className="mx-1 mb-4 rounded-lg bg-input border border-line p-3 space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-[10.5px] font-semibold uppercase tracking-wider text-zinc-500">
+              Batch Signal
+            </span>
+            <span className="font-mono text-[10.5px] text-zinc-400 capitalize">
+              {stats.batchStatus.replace(/_/g, " ")}
+            </span>
+          </div>
+          <div className="grid grid-cols-3 gap-1.5 text-center">
+            <div className="rounded bg-surface border border-line/80 py-1.5">
+              <div className="font-mono text-xs font-semibold text-emerald-400 tabular-nums">
+                {stats.primeCount}
+              </div>
+              <div className="text-[9.5px] text-zinc-500 uppercase">Prime</div>
             </div>
-            <Progress
-              value={activeBatch.sent_count}
-              max={activeBatch.queue_count}
-              label="Batch sent progress"
-            />
-            {activeBatch.window && (
-              <div className="font-mono text-[11px] text-zinc-400">
-                {activeBatch.window}
+            <div className="rounded bg-surface border border-line/80 py-1.5">
+              <div className="font-mono text-xs font-semibold text-zinc-200 tabular-nums">
+                {stats.pendingQueue}
+              </div>
+              <div className="text-[9.5px] text-zinc-500 uppercase">Left</div>
+            </div>
+            <div className="rounded bg-surface border border-line/80 py-1.5">
+              <div className="font-mono text-xs font-semibold text-zinc-200 tabular-nums">
+                {stats.sentCount}
+              </div>
+              <div className="text-[9.5px] text-zinc-500 uppercase">Sent</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Runtime Controls Footer */}
+        <div className="mt-auto pt-3.5 border-t border-line space-y-2.5">
+          <div className="flex items-center justify-between px-1.5">
+            <h2 className="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">
+              Runtime
+            </h2>
+            <button
+              type="button"
+              onClick={onCheckBrowser}
+              className="text-[11px] font-medium text-zinc-500 hover:text-zinc-200 px-1.5 py-0.5 rounded hover:bg-elevated transition cursor-pointer"
+            >
+              Verify CDP
+            </button>
+          </div>
+
+          <button
+            type="button"
+            onClick={onCheckBrowser}
+            title="Click to re-verify live Chrome DevTools CDP attachment"
+            className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-md bg-input border border-line hover:border-lineDefault text-xs text-zinc-400 transition cursor-pointer"
+          >
+            <span className={cdpDotClass} />
+            <span className="truncate">{cdpLabel}</span>
+          </button>
+
+          {/* Toggle Switches */}
+          <div className="space-y-1.5 px-1">
+            <div className="flex items-center justify-between py-1">
+              <label
+                htmlFor="toggleAuto"
+                className="text-xs text-zinc-400 hover:text-zinc-200 cursor-pointer select-none"
+              >
+                Autonomous Mode
+              </label>
+              <label className="relative inline-flex items-center cursor-pointer">
+                <input
+                  type="checkbox"
+                  id="toggleAuto"
+                  className="sr-only peer"
+                  checked={autoEnabled}
+                  onChange={(e) => onUpdateSettings({ autonomous_mode: e.target.checked })}
+                />
+                <div className="w-9 h-5 bg-elevated border border-lineDefault rounded-full peer peer-checked:bg-accent peer-checked:border-accent peer-focus-visible:ring-2 peer-focus-visible:ring-accent transition" />
+                <div className="absolute left-[3px] top-[3px] w-3.5 h-3.5 bg-zinc-500 rounded-full transition peer-checked:translate-x-4 peer-checked:bg-white" />
+              </label>
+            </div>
+
+            {autoEnabled && (
+              <div className="rounded-md bg-input border border-line p-2.5 space-y-2">
+                <div className="grid grid-cols-2 gap-1.5 text-[11.5px] text-zinc-400">
+                  <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={controls.auto_reply}
+                      onChange={(e) =>
+                        onUpdateSettings({
+                          autonomous_controls: { auto_reply: e.target.checked },
+                        })
+                      }
+                      className="rounded bg-surface border-lineDefault accent-accent"
+                    />
+                    Replies
+                  </label>
+                  <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={controls.auto_quote}
+                      onChange={(e) =>
+                        onUpdateSettings({
+                          autonomous_controls: { auto_quote: e.target.checked },
+                        })
+                      }
+                      className="rounded bg-surface border-lineDefault accent-accent"
+                    />
+                    Quotes
+                  </label>
+                  <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={controls.auto_like}
+                      onChange={(e) =>
+                        onUpdateSettings({
+                          autonomous_controls: { auto_like: e.target.checked },
+                        })
+                      }
+                      className="rounded bg-surface border-lineDefault accent-accent"
+                    />
+                    Likes
+                  </label>
+                  <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={controls.auto_original}
+                      onChange={(e) =>
+                        onUpdateSettings({
+                          autonomous_controls: { auto_original: e.target.checked },
+                        })
+                      }
+                      className="rounded bg-surface border-lineDefault accent-accent"
+                    />
+                    Originals
+                  </label>
+                </div>
+                <div className="flex items-center justify-between pt-2 border-t border-line text-[11.5px] text-zinc-400">
+                  <label htmlFor="staggerMin">Stagger (min)</label>
+                  <input
+                    type="number"
+                    id="staggerMin"
+                    min={5}
+                    max={60}
+                    value={controls.stagger_minutes}
+                    onChange={(e) => {
+                      const v = Math.max(5, Math.min(60, parseInt(e.target.value || "12", 10)));
+                      onUpdateSettings({ autonomous_controls: { stagger_minutes: v } });
+                    }}
+                    className="w-14 h-6 px-1.5 rounded bg-surface border border-lineDefault font-mono text-xs text-right text-zinc-100 tabular-nums"
+                  />
+                </div>
               </div>
             )}
-          </div>
-        )}
-      </div>
 
-      {/* Runtime Footer */}
-      <div className="space-y-2.5 border-t border-obsidian-border-subtle p-4 text-xs">
-        <div className="flex items-center justify-between">
-          <span className="text-zinc-400">Chrome CDP</span>
-          <Badge
-            tone={
-              browserStatus?.attached
-                ? "prime"
-                : browserStatus
-                  ? "stale"
-                  : "neutral"
-            }
-          >
-            <MonitorCheck className="h-3 w-3" strokeWidth={1.7} />
-            <span>
-              {browserStatus?.attached
-                ? "Attached"
-                : browserStatus
-                  ? "Detached"
-                  : "Unchecked"}
-            </span>
-          </Badge>
-        </div>
-        {onCheckBrowser && (
-          <Button
-            variant="secondary"
-            size="sm"
-            className="w-full"
-            disabled={isCheckingBrowser}
-            onClick={onCheckBrowser}
-          >
-            <RefreshCw
-              className={cn("h-3.5 w-3.5", isCheckingBrowser && "animate-spin")}
-              strokeWidth={1.7}
-            />
-            <span>{isCheckingBrowser ? "Checking Chrome..." : "Check Chrome"}</span>
-          </Button>
-        )}
-        <div className="flex items-center justify-between pt-1">
-          <span className="text-zinc-400">Mode</span>
-          <Badge tone={settings?.autonomous_mode ? "vermilion" : "neutral"}>
-            {settings?.autonomous_mode ? "Autonomous" : "Manual"}
-          </Badge>
-        </div>
-        <div className="flex items-center justify-between">
-          <span className="text-zinc-400">Headless</span>
-          <span className="font-mono text-zinc-300">
-            {settings?.headless_mode ?? true ? "ON" : "OFF"}
-          </span>
-        </div>
-        {usedIdsCount !== undefined && (
-          <div className="flex items-center justify-between">
-            <span className="text-zinc-400">Used IDs</span>
-            <span className="font-mono text-zinc-300 tabular-nums">{usedIdsCount}</span>
-          </div>
-        )}
-      </div>
-    </div>
-  );
+            <div className="flex items-center justify-between py-1">
+              <label
+                htmlFor="toggleHeadless"
+                className="text-xs text-zinc-400 hover:text-zinc-200 cursor-pointer select-none"
+              >
+                Headless Snapshot
+              </label>
+              <label className="relative inline-flex items-center cursor-pointer">
+                <input
+                  type="checkbox"
+                  id="toggleHeadless"
+                  className="sr-only peer"
+                  checked={settings?.headless_mode ?? true}
+                  onChange={(e) => onUpdateSettings({ headless_mode: e.target.checked })}
+                />
+                <div className="w-9 h-5 bg-elevated border border-lineDefault rounded-full peer peer-checked:bg-[#2f2f38] peer-checked:border-lineStrong peer-focus-visible:ring-2 peer-focus-visible:ring-accent transition" />
+                <div className="absolute left-[3px] top-[3px] w-3.5 h-3.5 bg-zinc-500 rounded-full transition peer-checked:translate-x-4 peer-checked:bg-zinc-100" />
+              </label>
+            </div>
 
-  return (
-    <>
-      <aside className="hidden w-[248px] shrink-0 lg:block">{content}</aside>
-      {mobileOpen && (
-        <div className="fixed inset-0 z-40 flex lg:hidden" role="dialog" aria-modal="true">
-          <div
-            className="fixed inset-0 bg-black/60"
-            aria-hidden="true"
-            onClick={onCloseMobile}
-          />
-          <div className="relative z-10 w-[264px] max-w-[82vw]">{content}</div>
+            <div className="flex items-center justify-between py-1">
+              <label
+                htmlFor="toggleNicheLock"
+                className="text-xs text-zinc-400 hover:text-zinc-200 cursor-pointer select-none"
+              >
+                Niche Lock
+              </label>
+              <label className="relative inline-flex items-center cursor-pointer">
+                <input
+                  type="checkbox"
+                  id="toggleNicheLock"
+                  className="sr-only peer"
+                  checked={settings?.niche_lock ?? true}
+                  onChange={(e) => onUpdateSettings({ niche_lock: e.target.checked })}
+                />
+                <div className="w-9 h-5 bg-elevated border border-lineDefault rounded-full peer peer-checked:bg-[#2f2f38] peer-checked:border-lineStrong peer-focus-visible:ring-2 peer-focus-visible:ring-accent transition" />
+                <div className="absolute left-[3px] top-[3px] w-3.5 h-3.5 bg-zinc-500 rounded-full transition peer-checked:translate-x-4 peer-checked:bg-zinc-100" />
+              </label>
+            </div>
+          </div>
         </div>
-      )}
+      </aside>
     </>
   );
 }

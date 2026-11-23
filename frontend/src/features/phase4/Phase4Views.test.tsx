@@ -2,8 +2,8 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import type { AppSettings } from "../../api/types";
+import { Sidebar } from "../../app/Sidebar";
 import { ComposerView } from "../composer/ComposerView";
-import { SettingsView } from "../settings/SettingsView";
 
 const SAMPLE_SETTINGS: AppSettings = {
   account: "surdma",
@@ -30,46 +30,63 @@ const SAMPLE_SETTINGS: AppSettings = {
   },
 };
 
-describe("Phase 4 views (Composer, Settings)", () => {
-  it("builds and displays an encoded X intent link in ComposerView", async () => {
+describe("Composer & Sidebar Runtime Controls (exact 1:1 translation)", () => {
+  it("submits Manual X Action Builder payload on Open on X and Open in Chrome", async () => {
     const user = userEvent.setup();
-    const onBuildIntent = vi.fn((_payload, onDone: (link: string) => void) => {
-      onDone("https://x.com/intent/post?in_reply_to=999&text=hello%20world");
-    });
+    const onBuildIntent = vi.fn();
 
-    render(<ComposerView onBuildIntent={onBuildIntent} onCopy={vi.fn()} />);
+    render(<ComposerView onBuildIntent={onBuildIntent} />);
 
-    await user.type(screen.getByLabelText(/target tweet id/i), "999");
-    await user.type(screen.getByLabelText(/draft text/i), "hello world");
-    await user.click(screen.getByRole("button", { name: /build intent link/i }));
+    await user.type(screen.getByLabelText("Target Tweet ID"), "999");
+    await user.type(screen.getByLabelText(/draft copy/i), "hello world");
+    await user.click(screen.getByRole("button", { name: "Open on X" }));
 
-    expect(onBuildIntent).toHaveBeenCalledTimes(1);
-    expect(
-      screen.getByText("https://x.com/intent/post?in_reply_to=999&text=hello%20world")
-    ).toBeInTheDocument();
+    expect(onBuildIntent).toHaveBeenCalledWith(
+      { type: "reply", text: "hello world", tweet_id: "999", thread_url: null },
+      false
+    );
+
+    await user.click(screen.getByRole("button", { name: "Open in Chrome" }));
+    expect(onBuildIntent).toHaveBeenCalledWith(
+      { type: "reply", text: "hello world", tweet_id: "999", thread_url: null },
+      true
+    );
   });
 
-  it("requires explicit confirmation modal before arming Autonomous Growth Mode", async () => {
+  it("toggles Autonomous Mode and Headless Snapshot from Sidebar Runtime footer", async () => {
     const user = userEvent.setup();
-    const onUpdate = vi.fn();
+    const onUpdateSettings = vi.fn();
 
     render(
-      <SettingsView
+      <Sidebar
+        batches={[]}
+        selectedBatchId={null}
+        onSelectBatch={vi.fn()}
+        onRefresh={vi.fn()}
+        isRefreshing={false}
+        activeNav="queue"
+        onSelectNav={vi.fn()}
+        stats={{
+          pendingQueue: 5,
+          pendingLikes: 6,
+          sparesCount: 2,
+          primeCount: 1,
+          sentCount: 3,
+          batchStatus: "in_progress",
+        }}
         settings={SAMPLE_SETTINGS}
-        isLoading={false}
-        isSaving={false}
-        onUpdate={onUpdate}
+        onUpdateSettings={onUpdateSettings}
+        isCheckingBrowser={false}
+        onCheckBrowser={vi.fn()}
+        mobileOpen={false}
+        onCloseMobile={vi.fn()}
       />
     );
 
-    const autoSwitch = screen.getByRole("switch", { name: /enable autonomous execution/i });
-    await user.click(autoSwitch);
+    await user.click(screen.getByLabelText("Autonomous Mode"));
+    expect(onUpdateSettings).toHaveBeenCalledWith({ autonomous_mode: true });
 
-    // Modal should appear before onUpdate is called
-    expect(onUpdate).not.toHaveBeenCalled();
-    expect(screen.getByRole("dialog")).toHaveTextContent(/enable autonomous growth mode/i);
-
-    await user.click(screen.getByRole("button", { name: /arm autonomous mode/i }));
-    expect(onUpdate).toHaveBeenCalledWith({ autonomous_mode: true });
+    await user.click(screen.getByLabelText("Headless Snapshot"));
+    expect(onUpdateSettings).toHaveBeenCalledWith({ headless_mode: false });
   });
 });

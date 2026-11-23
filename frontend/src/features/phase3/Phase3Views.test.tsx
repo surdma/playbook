@@ -5,10 +5,10 @@ import { LikesView } from "../likes/LikesView";
 import { ReportView } from "../report/ReportView";
 import { SparesView } from "../spares/SparesView";
 
-describe("Phase 3 views (Spares, Likes, Report)", () => {
+describe("Phase 3 views (exact 1:1 translation)", () => {
   it("renders SparesView empty state", () => {
     render(<SparesView items={[]} isLoading={false} onCopy={vi.fn()} />);
-    expect(screen.getByText(/no spare targets in this batch/i)).toBeInTheDocument();
+    expect(screen.getByText(/no spare drafts in this batch/i)).toBeInTheDocument();
   });
 
   it("renders LikesView items and toggles Mark Done", async () => {
@@ -32,24 +32,28 @@ describe("Phase 3 views (Spares, Likes, Report)", () => {
       />
     );
     expect(screen.getByText("@levelsio")).toBeInTheDocument();
-    expect(screen.getByText("0/1 done")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /mark done/i }));
+    expect(screen.getByText("Pending")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Mark Done" }));
     expect(onUpdateLike).toHaveBeenCalledWith(7, "done");
   });
 
-  it("renders ReportView markdown and copies on click", async () => {
+  it("renders ReportView prose markdown and copies on click", async () => {
     const user = userEvent.setup();
     const onCopy = vi.fn();
     render(
       <ReportView
-        reportMd={"# AuraVibe Report\n\nAll signals live."}
-        generated={false}
+        reportMd={"# AuraVibe Report\n\nAll **signals** live."}
+        reportFilename="report_2026-11-23_ondemand.md"
         isLoading={false}
         onCopy={onCopy}
       />
     );
-    expect(screen.getByText(/imported report/i)).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /copy markdown/i }));
-    expect(onCopy).toHaveBeenCalledWith("# AuraVibe Report\n\nAll signals live.");
+    expect(screen.getByText("report_2026-11-23_ondemand.md")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "AuraVibe Report" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Copy Markdown" }));
+    expect(onCopy).toHaveBeenCalledWith(
+      "# AuraVibe Report\n\nAll **signals** live.",
+      "Copied Markdown report"
+    );
   });
 });

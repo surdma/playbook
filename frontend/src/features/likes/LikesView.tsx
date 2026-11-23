@@ -1,10 +1,6 @@
-import { CheckCircle2, ExternalLink, Heart, MonitorPlay } from "lucide-react";
+import { useState } from "react";
 import type { LikeStatus, LikeTarget } from "../../api/types";
-import { Badge } from "../../components/Badge";
-import { Button } from "../../components/Button";
-import { Card } from "../../components/Card";
-import { Progress } from "../../components/Progress";
-import { Skeleton } from "../../components/Skeleton";
+import { PaginationBar, paginateList, type PageSize } from "../../components/PaginationBar";
 
 export interface LikesViewProps {
   likes: LikeTarget[];
@@ -21,116 +17,119 @@ export function LikesView({
   onOpenInChrome,
   busyLikeId = null,
 }: LikesViewProps) {
+  const [page, setPage] = useState(1);
+  const [size, setSize] = useState<PageSize>(5);
+
   if (isLoading) {
     return (
-      <div className="space-y-2.5" aria-label="Loading like targets">
-        {[0, 1, 2, 3].map((i) => (
-          <Card key={i} className="flex items-center justify-between p-4">
-            <div className="space-y-2">
-              <Skeleton className="h-4 w-36" />
-              <Skeleton className="h-3.5 w-64" />
-            </div>
-            <Skeleton className="h-9 w-28" />
-          </Card>
+      <div className="space-y-3" aria-label="Loading like targets">
+        {[1, 2, 3].map((n) => (
+          <div
+            key={n}
+            className="bg-surface border border-line rounded-[10px] px-5 py-4 h-16 animate-pulse"
+          />
         ))}
       </div>
     );
   }
 
-  if (likes.length === 0) {
+  if (!likes.length) {
     return (
-      <Card className="flex flex-col items-center justify-center px-6 py-14 text-center">
-        <div className="flex h-11 w-11 items-center justify-center rounded-card border border-obsidian-border-default bg-obsidian-elevated text-zinc-300">
-          <Heart className="h-5 w-5" strokeWidth={1.6} />
-        </div>
-        <h2 className="mt-4 text-base font-semibold text-zinc-100">No like targets in this batch</h2>
-        <p className="mt-1.5 max-w-md text-sm text-zinc-400">
-          Warm-up like targets for authors in this batch will show up here for one-click engagement.
-        </p>
-      </Card>
+      <div className="bg-surface border border-dashed border-lineDefault rounded-[10px] p-10 text-center text-xs text-zinc-500">
+        No like targets in this batch.
+      </div>
     );
   }
 
-  const doneCount = likes.filter((l) => l.status === "done").length;
+  const pg = paginateList(likes, page, size);
 
   return (
-    <section aria-label="Like Targets" className="space-y-4">
-      <Card className="space-y-2 p-4">
-        <div className="flex items-center justify-between text-xs">
-          <span className="font-medium text-zinc-300">Like Targets Progress</span>
-          <span className="font-mono text-zinc-400 tabular-nums">
-            {doneCount}/{likes.length} done
-          </span>
-        </div>
-        <Progress value={doneCount} max={likes.length} label="Like targets completed" />
-      </Card>
-
-      <div className="space-y-2.5">
-        {likes.map((like) => {
-          const isDone = like.status === "done";
-          const isBusy = busyLikeId === like.id;
-          return (
-            <Card
-              key={like.id}
-              className="flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center"
-            >
-              <div className="min-w-0 space-y-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-sm font-medium text-zinc-100">
-                    @{like.handle}
-                  </span>
-                  <Badge tone={isDone ? "prime" : "neutral"} className="capitalize">
-                    {like.status}
-                  </Badge>
-                  <span className="font-mono text-[11px] text-zinc-500 tabular-nums">
-                    {like.tweet_id}
-                  </span>
-                </div>
-                {like.why && (
-                  <p className="text-xs leading-relaxed text-zinc-400">{like.why}</p>
-                )}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                <Button
-                  variant={isDone ? "ghost" : "secondary"}
-                  size="sm"
-                  disabled={isBusy}
-                  onClick={() => onUpdateLike(like.id, isDone ? "unsent" : "done")}
-                >
-                  <CheckCircle2
-                    className={isDone ? "h-3.5 w-3.5 text-signal-prime" : "h-3.5 w-3.5"}
-                    strokeWidth={1.7}
-                  />
-                  <span>{isDone ? "Mark Unsent" : "Mark Done"}</span>
-                </Button>
-
-                {onOpenInChrome && (
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    disabled={isBusy}
-                    onClick={() => onOpenInChrome(like.tap_link)}
-                  >
-                    <MonitorPlay className="h-3.5 w-3.5" strokeWidth={1.7} />
-                    <span>Chrome</span>
-                  </Button>
-                )}
-
+    <div className="space-y-3">
+      {pg.slice.map((l) => {
+        const done = l.status === "done";
+        const h = String(l.handle || "").replace(/^@/, "");
+        const isBusy = busyLikeId === l.id;
+        return (
+          <article
+            key={l.id}
+            className={`bg-surface border border-line hover:border-lineDefault rounded-[10px] px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 transition ${
+              done ? "opacity-60" : ""
+            }`}
+          >
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <a
-                  href={like.tap_link}
+                  href={`https://x.com/${h}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-control border border-vermilion bg-vermilion px-3 py-1.5 text-xs font-medium text-white transition-colors duration-150 hover:bg-vermilion-hover active:bg-vermilion-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion"
+                  className="text-sm font-semibold text-zinc-100 hover:underline"
                 >
-                  <span>Like on X</span>
-                  <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.7} />
+                  @{h}
                 </a>
+                <span className="font-mono text-xs text-zinc-500">ID {l.tweet_id}</span>
+                <span
+                  className={`inline-flex items-center gap-1.5 text-xs ${
+                    done ? "text-emerald-400" : "text-zinc-400"
+                  }`}
+                >
+                  {done ? "Done" : "Pending"}
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      done ? "bg-emerald-400" : "bg-zinc-500"
+                    }`}
+                  />
+                </span>
               </div>
-            </Card>
-          );
-        })}
-      </div>
-    </section>
+              {l.why && <p className="text-xs text-zinc-400 mt-1">{l.why}</p>}
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <a
+                href={l.tap_link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-8 px-3.5 rounded-md bg-accent hover:bg-accent-hover text-white text-xs font-semibold inline-flex items-center"
+              >
+                Like on X
+              </a>
+              {onOpenInChrome && (
+                <button
+                  type="button"
+                  disabled={isBusy}
+                  onClick={() => onOpenInChrome(l.tap_link)}
+                  className="h-8 px-3 rounded-md bg-elevated hover:bg-hover border border-lineDefault text-xs text-zinc-200 cursor-pointer disabled:opacity-50"
+                >
+                  Open in Chrome
+                </button>
+              )}
+              <button
+                type="button"
+                disabled={isBusy}
+                onClick={() => onUpdateLike(l.id, done ? "unsent" : "done")}
+                className={`h-8 px-2.5 rounded-md text-xs ${
+                  done ? "text-emerald-400" : "text-zinc-400 hover:text-zinc-100"
+                } hover:bg-elevated cursor-pointer disabled:opacity-50`}
+              >
+                {done ? "Undo" : "Mark Done"}
+              </button>
+            </div>
+          </article>
+        );
+      })}
+
+      <PaginationBar
+        meta={pg.meta}
+        noun="like targets"
+        sizeOptions={[5, 10, "all"]}
+        onPageChange={(p) => {
+          setPage(p);
+          window.scrollTo?.({ top: 0, behavior: "smooth" });
+        }}
+        onSizeChange={(s) => {
+          setSize(s);
+          setPage(1);
+        }}
+      />
+    </div>
   );
 }

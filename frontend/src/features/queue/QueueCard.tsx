@@ -1,38 +1,12 @@
-import {
-  AlertTriangle,
-  BadgeCheck,
-  Check,
-  CheckCircle2,
-  Clock,
-  Copy,
-  ExternalLink,
-  Flame,
-  MonitorPlay,
-  RotateCcw,
-  Save,
-  ShieldAlert,
-  ShieldCheck,
-  SkipForward,
-  Sparkles,
-} from "lucide-react";
 import { useState } from "react";
-import type { EnrichedItem, GradeTone, ItemStatus } from "../../api/types";
-import { Badge } from "../../components/Badge";
-import { Button } from "../../components/Button";
-import { Card } from "../../components/Card";
-import { cn } from "../../lib/cn";
-import { formatAge, formatCompact, formatKindLabel } from "../../lib/format";
-
-function GradeIcon({ tone }: { tone: GradeTone }) {
-  if (tone === "prime") return <Flame className="h-3.5 w-3.5" strokeWidth={1.7} />;
-  if (tone === "strong") return <Sparkles className="h-3.5 w-3.5" strokeWidth={1.7} />;
-  if (tone === "moderate") return <Clock className="h-3.5 w-3.5" strokeWidth={1.7} />;
-  return <AlertTriangle className="h-3.5 w-3.5" strokeWidth={1.7} />;
-}
+import type { EnrichedItem, ItemStatus } from "../../api/types";
+import { DraftChecksRow } from "../../components/DraftChecksRow";
+import { IntelPane } from "../../components/IntelPane";
+import { getDraftChecks, getInitials, qualityPillClasses } from "../../lib/format";
 
 export interface QueueCardProps {
   item: EnrichedItem;
-  onCopy: (text: string) => void;
+  onCopy: (text: string, toastMsg: string) => void;
   onUpdateStatus?: (itemId: number, status: ItemStatus, text?: string) => void;
   onOpenInChrome?: (tapLink: string, itemId: number) => void;
   isBusy?: boolean;
@@ -51,362 +25,281 @@ export function QueueCard({
         {
           label: "Option 1",
           angle: "Primary",
-          text: item.text,
-          tap_link: item.tap_link,
+          text: item.text || "",
+          tap_link: item.tap_link || "",
         },
       ];
 
-  const [variantIdx, setVariantIdx] = useState(0);
-  const [draftText, setDraftText] = useState<string>(variants[0].text);
-  const [copied, setCopied] = useState(false);
+  const [activeVarIdx, setActiveVarIdx] = useState(0);
+  const current = variants[Math.min(activeVarIdx, variants.length - 1)];
+  const checks = getDraftChecks(current.text);
 
-  const activeVariant = variants[Math.min(variantIdx, variants.length - 1)];
-  const isDirty = draftText.trim() !== activeVariant.text.trim();
-  const charCount = draftText.length;
+  const st = item.item_status || "unsent";
+  const stLabel = st === "unsent" ? "Pending" : st === "sent" ? "Sent" : "Skipped";
+  const stDot =
+    st === "sent" ? "bg-emerald-400" : st === "skipped" ? "bg-red-400" : "bg-zinc-500";
+  const type = item.kind || "reply";
+  const idx = String(item.n).padStart(2, "0");
+
+  const ai = item.author_intel;
+  const handleRaw = String(ai.handle || item.author_handle || "surdma").replace(/^@/, "");
+  const displayName = ai.display_name || handleRaw;
+  const initials = getInitials(displayName, handleRaw);
   const ti = item.thread_intel;
-  const growth = item.growth;
-  const isSafe = growth?.bot_safety === "Human spacing OK";
-
-  const handleVariantChange = (idx: number) => {
-    setVariantIdx(idx);
-    setDraftText(variants[idx].text);
-  };
-
-  const handleCopy = () => {
-    onCopy(draftText);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
-  };
-
-  const statusTone =
-    item.item_status === "sent"
-      ? "prime"
-      : item.item_status === "skipped"
-        ? "stale"
-        : "neutral";
-
-  const primaryCtaLabel =
-    item.kind === "quote" || item.kind === "spare_quote"
-      ? "Quote on X"
-      : item.kind === "original"
-        ? "Post Original"
-        : "Reply on X";
-
-  const effectiveTapLink = activeVariant.tap_link || item.tap_link;
+  const primaryLabel = type === "quote" ? "Quote on X" : "Reply on X";
+  const effectiveTapLink = current.tap_link || item.tap_link;
 
   return (
-    <Card className="overflow-hidden transition-colors duration-150 hover:border-obsidian-border-default">
-      {/* Top signal header bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-obsidian-border-subtle bg-obsidian-inset px-4 py-2.5">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="font-mono text-xs font-semibold text-zinc-400 tabular-nums">
-            #{item.n}
-          </span>
-          <Badge tone="neutral">{formatKindLabel(item.kind)}</Badge>
-          {item.section && (
-            <span className="text-xs text-zinc-400">{item.section}</span>
-          )}
-          {item.send_at && (
-            <span className="inline-flex items-center gap-1 font-mono text-xs text-zinc-400 tabular-nums">
-              <Clock className="h-3.5 w-3.5 text-zinc-500" strokeWidth={1.6} />
-              {item.send_at} WAT
-            </span>
-          )}
-          <Badge tone={statusTone} className="capitalize">
-            {item.item_status}
-          </Badge>
-          {item.verified_on_x && (
-            <Badge tone="prime">
-              <BadgeCheck className="h-3.5 w-3.5" strokeWidth={1.7} />
-              <span>Verified on X</span>
-            </Badge>
-          )}
+    <article
+      className={`bg-surface border border-line hover:border-lineDefault rounded-[10px] overflow-hidden transition ${
+        st === "sent" ? "opacity-75" : st === "skipped" ? "opacity-55" : ""
+      }`}
+    >
+      {/* Card Header Strip */}
+      <div className="px-4 py-2.5 border-b border-line bg-white/[0.015] flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex items-center gap-2.5 min-w-0">
+          <div className="w-8 h-8 rounded-md bg-elevated border border-lineDefault font-mono text-xs font-semibold grid place-items-center text-zinc-200 shrink-0">
+            {initials}
+          </div>
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="font-mono text-[11px] text-zinc-500 tabular-nums">#{idx}</span>
+              <span
+                className={`px-1.5 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider ${
+                  type === "quote"
+                    ? "bg-accent/15 border border-accent/40 text-orange-300"
+                    : "bg-elevated border border-lineDefault text-zinc-300"
+                }`}
+              >
+                {type}
+              </span>
+              <a
+                href={`https://x.com/${handleRaw}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-semibold text-zinc-100 hover:underline tracking-tight"
+              >
+                {displayName}
+              </a>
+              {ai.cohort && (
+                <span className="px-1.5 py-0.5 rounded bg-elevated border border-lineDefault text-[10.5px] font-medium text-zinc-300">
+                  {ai.cohort}
+                </span>
+              )}
+              {ai.prior_engaged && (
+                <span className="px-1.5 py-0.5 rounded border border-dashed border-lineDefault text-[10px] text-zinc-500">
+                  Prior
+                </span>
+              )}
+            </div>
+            <div className="flex flex-wrap items-center gap-2 mt-0.5 text-xs text-zinc-500">
+              {item.section && <span className="text-zinc-400">{item.section}</span>}
+              <span className="font-mono text-[11px] tabular-nums">
+                Send {item.send_at || ""} WAT
+              </span>
+              {ai.followers ? (
+                <span className="font-mono text-[11px] tabular-nums">
+                  · {Number(ai.followers).toLocaleString()} followers
+                </span>
+              ) : null}
+              {item.flag_over_45 && (
+                <span className="px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-[10px] font-semibold text-amber-300">
+                  &gt;45m OLD
+                </span>
+              )}
+            </div>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          {growth ? (
-            <Badge
-              tone={growth.tone}
-              title={growth.why}
-              className="font-mono tabular-nums"
+        <div className="flex items-center gap-2.5 shrink-0">
+          {item.verified_on_x && (
+            <a
+              href={item.verified_url || "#"}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 h-6 px-2 rounded-md bg-emerald-500/12 border border-emerald-500/35 text-[11px] font-medium text-emerald-300 hover:bg-emerald-500/20 transition"
+              title="Confirmed live on @surdma's X profile"
             >
-              <GradeIcon tone={growth.tone} />
-              <span>{growth.score}</span>
-              <span className="font-sans font-medium">{growth.grade}</span>
-            </Badge>
-          ) : (
-            <Badge tone="neutral">Original Post</Badge>
+              <svg
+                className="w-3 h-3"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+              <span>Verified on X</span>
+            </a>
           )}
           {ti && (
-            <span className="font-mono text-xs text-zinc-400 tabular-nums">
-              Q:{ti.quality_score}
+            <span
+              className={`inline-flex items-center gap-1.5 h-6 px-2 rounded-md border text-[11.5px] font-medium ${qualityPillClasses(
+                item.growth?.tone || ti.grade_tone
+              )}`}
+              title={`Growth priority: ${item.growth?.why || "ranked by growth potential"}`}
+            >
+              <span className="font-mono font-semibold tabular-nums">
+                {item.growth?.score ?? ti.quality_score}
+              </span>
+              <span>{item.growth?.grade || ti.grade}</span>
             </span>
           )}
+          <span
+            className={`inline-flex items-center gap-1.5 text-xs font-medium ${
+              st === "sent"
+                ? "text-emerald-400"
+                : st === "skipped"
+                  ? "text-zinc-500"
+                  : "text-zinc-300"
+            }`}
+          >
+            {stLabel}
+            <span className={`w-1.5 h-1.5 rounded-full ${stDot}`} />
+          </span>
         </div>
       </div>
 
-      {/* Split-Body Editorial Decision Dossier */}
-      <div className="grid grid-cols-1 divide-y divide-obsidian-border-subtle lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-        {/* Left Pane: Author + Source Tweet + Telemetry */}
-        <div className="space-y-3 p-4 lg:col-span-6">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-semibold text-zinc-100">
-                  {item.author_intel.display_name}
-                </span>
-                <span className="font-mono text-xs text-zinc-400">
-                  @{item.author_intel.handle}
-                </span>
-              </div>
-              <div className="mt-0.5 flex flex-wrap items-center gap-2 text-xs text-zinc-400">
-                <span>{item.author_intel.cohort}</span>
-                {item.author_intel.followers !== null && (
-                  <span className="font-mono tabular-nums">
-                    {formatCompact(item.author_intel.followers)} followers
-                  </span>
-                )}
-                {item.author_intel.prior_engaged && (
-                  <Badge tone="prime">Prior engaged</Badge>
-                )}
-              </div>
-            </div>
+      {/* Horizontal Split Body (stacks cleanly at xl, side-by-side at 2xl) */}
+      <div className="grid grid-cols-1 2xl:grid-cols-[minmax(0,1fr)_minmax(0,1.08fr)]">
+        <IntelPane item={item} />
 
-            {item.thread_url && (
-              <a
-                href={item.thread_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[36px] items-center gap-1 rounded-control border border-obsidian-border-default bg-obsidian-elevated px-2.5 py-1 text-xs font-medium text-zinc-200 transition-colors duration-150 hover:border-obsidian-border-strong hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion"
+        {/* Right Pane: 3 Read-Only Draft Versions */}
+        <div className="flex flex-col justify-between bg-surface">
+          {/* Draft Variant Tabs Header */}
+          <div className="px-4 border-b border-line flex items-center justify-between gap-2 bg-white/[0.01]">
+            <div
+              className="flex items-center gap-0.5 -mb-px"
+              role="tablist"
+              aria-label={`Draft versions for item #${idx}`}
+            >
+              {variants.map((v, i) => (
+                <button
+                  key={`${v.label}-${i}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === activeVarIdx}
+                  onClick={() => setActiveVarIdx(i)}
+                  className={`flex-1 sm:flex-none px-3 py-2 text-xs font-medium border-b-2 transition cursor-pointer inline-flex items-center justify-center gap-1.5 ${
+                    i === activeVarIdx
+                      ? "border-accent text-zinc-100 bg-white/[0.02]"
+                      : "border-transparent text-zinc-500 hover:text-zinc-300 hover:bg-white/[0.01]"
+                  }`}
+                >
+                  <span>V{i + 1}</span>
+                  <span className="text-[10.5px] opacity-75 font-normal">{v.angle}</span>
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() =>
+                onCopy(current.text, `Copied #${idx} V${activeVarIdx + 1} (${current.angle})`)
+              }
+              className="h-[26px] px-2 py-0.5 rounded bg-elevated hover:bg-hover border border-lineDefault text-[11px] font-medium text-zinc-300 hover:text-zinc-100 inline-flex items-center gap-1.5 transition cursor-pointer shrink-0"
+            >
+              <svg
+                className="w-3 h-3"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
               >
-                <span>Open Thread</span>
-                <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.6} />
-              </a>
-            )}
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+              </svg>
+              <span>Copy</span>
+            </button>
           </div>
 
-          {item.source_tweet?.text ? (
-            <blockquote className="rounded-control border border-obsidian-border-subtle bg-obsidian-input p-3 text-sm leading-relaxed text-zinc-200 whitespace-pre-wrap">
-              {item.source_tweet.text}
-            </blockquote>
-          ) : item.context ? (
-            <p className="rounded-control border border-obsidian-border-subtle bg-obsidian-input p-3 text-sm leading-relaxed text-zinc-300">
-              {item.context}
-            </p>
-          ) : null}
-
-          {ti && (
-            <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
-              {[
-                { label: "Views", value: ti.views },
-                { label: "Likes", value: ti.likes },
-                { label: "Replies", value: ti.replies },
-                { label: "Age", value: formatAge(ti.age_min) },
-                { label: "Views/m", value: ti.views_per_min },
-                { label: "Thread", value: ti.saturation_label },
-              ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-control border border-obsidian-border-subtle bg-obsidian-inset px-2.5 py-1.5"
-                >
-                  <div className="text-[11px] text-zinc-400">{stat.label}</div>
-                  <div className="mt-0.5 font-mono text-xs font-medium text-zinc-100 tabular-nums">
-                    {stat.value}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {/* Anti-bot safety & risk flags */}
-          {growth && (
-            <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-              <Badge tone={isSafe ? "prime" : "moderate"}>
-                {isSafe ? (
-                  <ShieldCheck className="h-3.5 w-3.5" strokeWidth={1.7} />
-                ) : (
-                  <ShieldAlert className="h-3.5 w-3.5" strokeWidth={1.7} />
-                )}
-                <span>{growth.bot_safety}</span>
-              </Badge>
-              {growth.risk_flags.map((flag) => (
-                <Badge key={flag} tone="stale">
-                  {flag}
-                </Badge>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {/* Right Pane: Draft Variants + Editable Draft + Actions */}
-        <div className="flex flex-col justify-between gap-3 p-4 lg:col-span-6">
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div
-                role="tablist"
-                aria-label={`Draft variants for item ${item.n}`}
-                className="inline-flex rounded-control border border-obsidian-border-subtle bg-obsidian-inset p-0.5"
-              >
-                {variants.map((v, idx) => {
-                  const selected = idx === variantIdx;
-                  return (
-                    <button
-                      key={`${v.label}-${idx}`}
-                      role="tab"
-                      type="button"
-                      aria-selected={selected}
-                      onClick={() => handleVariantChange(idx)}
-                      className={cn(
-                        "min-h-[32px] rounded-tag px-2.5 py-1 text-xs font-medium transition-colors duration-150 cursor-pointer",
-                        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion",
-                        selected
-                          ? "bg-obsidian-elevated text-zinc-100"
-                          : "text-zinc-400 hover:text-zinc-200"
-                      )}
-                    >
-                      {v.angle || v.label}
-                    </button>
-                  );
-                })}
+          {/* Read-Only Draft Body + Strategic Angle */}
+          <div className="p-3.5 sm:p-4 flex-1 flex flex-col justify-between gap-3">
+            {item.context && (
+              <div className="text-xs text-zinc-400 leading-relaxed border-l-2 border-lineStrong pl-2.5">
+                <span className="text-zinc-300 font-medium">Angle:</span> {item.context}
               </div>
+            )}
 
-              <div className="flex items-center gap-2">
-                {isDirty && onUpdateStatus && (
-                  <>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      disabled={isBusy}
-                      onClick={() => setDraftText(activeVariant.text)}
-                      aria-label="Reset draft changes"
-                    >
-                      <RotateCcw className="h-3.5 w-3.5" strokeWidth={1.7} />
-                      <span>Reset</span>
-                    </Button>
-                    <Button
-                      variant="secondary"
-                      size="sm"
-                      disabled={isBusy}
-                      onClick={() => onUpdateStatus(item.id, item.item_status, draftText)}
-                    >
-                      <Save className="h-3.5 w-3.5" strokeWidth={1.7} />
-                      <span>Save Edit</span>
-                    </Button>
-                  </>
-                )}
-                <span
-                  className={cn(
-                    "font-mono text-xs tabular-nums",
-                    charCount > 280 ? "text-signal-danger" : "text-zinc-400"
-                  )}
-                >
-                  {charCount}/280
-                </span>
-              </div>
-            </div>
-
-            <label className="sr-only" htmlFor={`draft-${item.id}`}>
-              Draft text for item #{item.n}
-            </label>
-            <textarea
-              id={`draft-${item.id}`}
-              rows={3}
-              value={draftText}
-              onChange={(e) => setDraftText(e.target.value)}
-              className="w-full resize-y rounded-control border border-obsidian-border-default bg-obsidian-input p-3 text-sm leading-relaxed text-zinc-100 placeholder:text-zinc-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion"
-            />
-
-            {item.context && item.source_tweet?.text && (
-              <p className="text-xs leading-relaxed text-zinc-400">
-                <span className="font-medium text-zinc-300">Angle:</span> {item.context}
+            {/* Clean Read-Only Editorial Draft Card */}
+            <div className="rounded-lg bg-input border border-line p-3.5 flex-1 flex flex-col justify-between gap-2.5">
+              <p className="text-[14.5px] leading-[1.6] text-zinc-100 whitespace-pre-line break-words select-all">
+                {current.text}
               </p>
-            )}
-          </div>
+              <div className="pt-2 border-t border-line/70 flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  <DraftChecksRow checks={checks} />
+                </div>
+                <span
+                  className={`font-mono text-[11px] tabular-nums ${
+                    checks.len > 280
+                      ? "text-red-400 font-semibold"
+                      : checks.len >= 260
+                        ? "text-amber-400"
+                        : "text-zinc-500"
+                  }`}
+                >
+                  {checks.len} / 280 · {checks.words}w
+                </span>
+              </div>
+            </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-obsidian-border-subtle pt-3">
-            <div className="flex flex-wrap items-center gap-1.5">
-              <Button variant="secondary" size="sm" onClick={handleCopy}>
-                {copied ? (
-                  <>
-                    <Check className="h-3.5 w-3.5 text-signal-prime" strokeWidth={1.8} />
-                    <span>Copied</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="h-3.5 w-3.5" strokeWidth={1.7} />
-                    <span>Copy Draft</span>
-                  </>
+            {/* Disciplined Action Footer */}
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <a
+                  href={effectiveTapLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-8 px-3.5 rounded-md bg-accent hover:bg-accent-hover active:bg-accent-pressed text-white text-xs font-semibold inline-flex items-center transition"
+                >
+                  {primaryLabel}
+                </a>
+                {onOpenInChrome && (
+                  <button
+                    type="button"
+                    disabled={isBusy}
+                    onClick={() => onOpenInChrome(effectiveTapLink, item.id)}
+                    className="h-8 px-3 rounded-md bg-elevated hover:bg-hover border border-lineDefault hover:border-lineStrong text-zinc-100 text-xs font-medium transition cursor-pointer disabled:opacity-50"
+                  >
+                    Open in Chrome
+                  </button>
                 )}
-              </Button>
+              </div>
 
               {onUpdateStatus && (
-                <>
-                  <Button
-                    variant={item.item_status === "sent" ? "ghost" : "secondary"}
-                    size="sm"
+                <div className="flex items-center gap-1">
+                  <button
+                    type="button"
                     disabled={isBusy}
                     onClick={() =>
-                      onUpdateStatus(
-                        item.id,
-                        item.item_status === "sent" ? "unsent" : "sent",
-                        isDirty ? draftText : undefined
-                      )
+                      onUpdateStatus(item.id, st === "sent" ? "unsent" : "sent", current.text)
                     }
+                    className={`h-8 px-2.5 rounded-md text-xs font-medium ${
+                      st === "sent" ? "text-emerald-400" : "text-zinc-400 hover:text-zinc-100"
+                    } hover:bg-elevated transition cursor-pointer disabled:opacity-50`}
                   >
-                    <CheckCircle2
-                      className={cn(
-                        "h-3.5 w-3.5",
-                        item.item_status === "sent" ? "text-signal-prime" : ""
-                      )}
-                      strokeWidth={1.7}
-                    />
-                    <span>{item.item_status === "sent" ? "Mark Unsent" : "Mark Sent"}</span>
-                  </Button>
-
-                  <Button
-                    variant={item.item_status === "skipped" ? "ghost" : "danger"}
-                    size="sm"
+                    {st === "sent" ? "Mark Unsent" : "Mark Sent"}
+                  </button>
+                  <button
+                    type="button"
                     disabled={isBusy}
                     onClick={() =>
-                      onUpdateStatus(
-                        item.id,
-                        item.item_status === "skipped" ? "unsent" : "skipped"
-                      )
+                      onUpdateStatus(item.id, st === "skipped" ? "unsent" : "skipped", current.text)
                     }
+                    className="h-8 px-2.5 rounded-md text-xs font-medium text-zinc-400 hover:text-zinc-100 hover:bg-elevated transition cursor-pointer disabled:opacity-50"
                   >
-                    <SkipForward className="h-3.5 w-3.5" strokeWidth={1.7} />
-                    <span>{item.item_status === "skipped" ? "Unskip" : "Skip"}</span>
-                  </Button>
-                </>
+                    {st === "skipped" ? "Restore" : "Skip"}
+                  </button>
+                </div>
               )}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-1.5">
-              {onOpenInChrome && (
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  disabled={isBusy}
-                  onClick={() => onOpenInChrome(effectiveTapLink, item.id)}
-                >
-                  <MonitorPlay className="h-3.5 w-3.5" strokeWidth={1.7} />
-                  <span>Open in Chrome</span>
-                </Button>
-              )}
-
-              <a
-                href={effectiveTapLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-[36px] items-center justify-center gap-1.5 rounded-control border border-vermilion bg-vermilion px-3.5 py-1.5 text-xs font-medium text-white transition-colors duration-150 hover:bg-vermilion-hover active:bg-vermilion-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vermilion focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian-canvas"
-              >
-                <span>{primaryCtaLabel}</span>
-                <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.7} />
-              </a>
             </div>
           </div>
         </div>
       </div>
-    </Card>
+    </article>
   );
 }

@@ -1,87 +1,58 @@
-import { Check, Copy, FileText } from "lucide-react";
-import { useState } from "react";
-import { Badge } from "../../components/Badge";
-import { Button } from "../../components/Button";
-import { Card } from "../../components/Card";
-import { Skeleton } from "../../components/Skeleton";
+import { useMemo } from "react";
+import { renderMarkdownHtml } from "../../lib/format";
 
 export interface ReportViewProps {
   reportMd: string | null | undefined;
-  generated?: boolean;
+  reportFilename?: string;
   isLoading: boolean;
-  onCopy: (text: string) => void;
+  onCopy: (text: string, toastMsg: string) => void;
 }
 
 export function ReportView({
   reportMd,
-  generated = false,
+  reportFilename = "report.md",
   isLoading,
   onCopy,
 }: ReportViewProps) {
-  const [copied, setCopied] = useState(false);
+  const html = useMemo(() => (reportMd ? renderMarkdownHtml(reportMd) : ""), [reportMd]);
 
   if (isLoading) {
     return (
-      <Card className="space-y-3 p-6" aria-label="Loading batch report">
-        <Skeleton className="h-6 w-64" />
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="h-4 w-5/6" />
-        <Skeleton className="h-32 w-full" />
-      </Card>
+      <div
+        className="bg-surface border border-line rounded-[10px] p-6 sm:p-7 space-y-3 animate-pulse"
+        aria-label="Loading batch report"
+      >
+        <div className="h-5 w-48 bg-elevated rounded" />
+        <div className="h-4 w-full bg-elevated rounded" />
+        <div className="h-32 w-full bg-elevated rounded" />
+      </div>
     );
   }
 
   if (!reportMd || !reportMd.trim()) {
     return (
-      <Card className="flex flex-col items-center justify-center px-6 py-14 text-center">
-        <div className="flex h-11 w-11 items-center justify-center rounded-card border border-obsidian-border-default bg-obsidian-elevated text-zinc-300">
-          <FileText className="h-5 w-5" strokeWidth={1.6} />
-        </div>
-        <h2 className="mt-4 text-base font-semibold text-zinc-100">No report available</h2>
-        <p className="mt-1.5 max-w-md text-sm text-zinc-400">
-          Select an imported batch to view or export its Markdown report.
-        </p>
-      </Card>
+      <div className="bg-surface border border-dashed border-lineDefault rounded-[10px] p-10 text-center text-xs text-zinc-500">
+        No matching Markdown report for this batch.
+      </div>
     );
   }
 
-  const handleCopy = () => {
-    onCopy(reportMd);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
-  };
-
   return (
-    <section aria-label="Batch Report" className="space-y-3.5">
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-card border border-obsidian-border-subtle bg-obsidian-surface px-4 py-2.5">
-        <div className="flex items-center gap-2">
-          <FileText className="h-4 w-4 text-zinc-400" strokeWidth={1.7} />
-          <span className="text-xs font-medium text-zinc-200">Batch Markdown Report</span>
-          <Badge tone={generated ? "moderate" : "prime"}>
-            {generated ? "Synthesized from SQLite" : "Imported Report"}
-          </Badge>
-        </div>
-
-        <Button variant="secondary" size="sm" onClick={handleCopy}>
-          {copied ? (
-            <>
-              <Check className="h-3.5 w-3.5 text-signal-prime" strokeWidth={1.8} />
-              <span>Copied Markdown</span>
-            </>
-          ) : (
-            <>
-              <Copy className="h-3.5 w-3.5" strokeWidth={1.7} />
-              <span>Copy Markdown</span>
-            </>
-          )}
-        </Button>
+    <div className="bg-surface border border-line rounded-[10px] p-6 sm:p-7">
+      <div className="flex items-center justify-between pb-4 mb-5 border-b border-line">
+        <span className="font-mono text-xs text-zinc-400">{reportFilename}</span>
+        <button
+          type="button"
+          onClick={() => onCopy(reportMd, "Copied Markdown report")}
+          className="h-8 px-3 rounded-md bg-elevated hover:bg-hover border border-lineDefault text-xs text-zinc-200 cursor-pointer"
+        >
+          Copy Markdown
+        </button>
       </div>
-
-      <Card className="p-5 sm:p-6">
-        <div className="max-w-[72ch] space-y-2 font-mono text-xs leading-relaxed text-zinc-200 whitespace-pre-wrap break-words">
-          {reportMd}
-        </div>
-      </Card>
-    </section>
+      <div
+        className="prose-md max-w-[74ch]"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+    </div>
   );
 }

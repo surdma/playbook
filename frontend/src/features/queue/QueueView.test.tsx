@@ -96,197 +96,112 @@ const SAMPLE_ITEMS: EnrichedItem[] = [
     id: 2,
     batch_id: 1,
     n: 2,
-    kind: "reply",
-    section: "Crypto / Backend",
-    send_at: "11:48",
-    tweet_id: "2124803678414516461",
-    thread_url: "https://x.com/CoinDesk/status/2124803678414516461",
-    author_handle: "CoinDesk",
-    author_followers: 100000,
-    posted_at_lagos: "10:54 WAT",
-    posted_at_utc: "2026-11-23T09:54:08Z",
-    age_when_found_min: 110,
+    kind: "original",
+    section: "Backend",
+    send_at: "12:20",
+    tweet_id: null,
+    thread_url: null,
+    author_handle: "surdma",
+    author_followers: null,
+    posted_at_lagos: null,
+    posted_at_utc: null,
+    age_when_found_min: null,
     age_note: null,
-    flag_over_45: true,
-    context: "Circuit breaker take",
-    text: "thin fiat pairs need circuit breakers",
-    item_status: "sent",
-    tap_link: "https://x.com/intent/post?in_reply_to=2&text=test",
+    flag_over_45: false,
+    context: "Original banter",
+    text: "idempotency keys save weekends",
+    item_status: "unsent",
+    tap_link: "https://x.com/intent/post?text=idempotency%20keys%20save%20weekends",
     verified_on_x: false,
     verified_url: null,
     author_intel: {
-      display_name: "CoinDesk",
-      handle: "CoinDesk",
-      cohort: "Crypto / Web3 Media",
-      feed_source: "following",
+      display_name: "surdma",
+      handle: "surdma",
+      cohort: "Your Account",
+      feed_source: "original",
       prior_engaged: true,
-      followers: 100000,
+      followers: null,
     },
-    source_tweet: {
-      text: "Kraken CAD pair wicked down",
-      posted_at_lagos: "10:54 WAT",
-      posted_at_utc: "2026-11-23T09:54:08Z",
-      url: "https://x.com/CoinDesk/status/2124803678414516461",
-    },
-    thread_intel: {
-      views: "12K",
-      views_num: 12000,
-      likes: "20",
-      likes_num: 20,
-      replies: "90",
-      replies_num: 90,
-      retweets: "3",
-      retweets_num: 3,
-      age_min: 110,
-      age_when_found_min: 27,
-      synced_at_utc: null,
-      views_per_min: "109",
-      views_per_min_num: 109,
-      engagement_rate: "0.9%",
-      saturation_label: "Crowded",
-      freshness_label: "Stale",
-      quality_score: 48,
-      grade: "Stale / Risky",
-      grade_tone: "stale",
-      freshness_score: 28,
-      openness_score: 38,
-      traction_score: 92,
-      verdict: "Aging (110m)",
-    },
+    source_tweet: null,
+    thread_intel: null,
     draft_variants: [
       {
         label: "Option 1",
         angle: "Primary",
-        text: "thin fiat pairs need circuit breakers",
-        tap_link: "https://x.com/intent/post?in_reply_to=2&text=v1",
+        text: "idempotency keys save weekends",
+        tap_link: "https://x.com/intent/post?text=idempotency%20keys%20save%20weekends",
       },
     ],
-    growth: {
-      score: 32,
-      grade: "Low / Risky",
-      tone: "stale",
-      base: 68,
-      risk: 36,
-      risk_flags: ["110m stale", "crowded 90 replies"],
-      bot_safety: "Tight cadence (8m)",
-      components: { reach: 30, opportunity: 4, freshness: 0, momentum: 10, fit: 9 },
-      why: "Reach 30 + Open 4 + Fresh 0 + Momentum 10 + Fit 9 - Risk 36",
-    },
+    growth: null,
   },
 ];
 
-describe("QueueView", () => {
+describe("QueueView (exact 1:1 translation)", () => {
   it("renders skeleton when loading", () => {
     render(
       <QueueView
         items={[]}
         isLoading={true}
-        error={null}
-        onRetry={vi.fn()}
-        onCopy={vi.fn()}
         hasBatch={true}
+        onCopy={vi.fn()}
       />
     );
     expect(screen.getByLabelText("Loading queue items")).toBeInTheDocument();
   });
 
-  it("renders inline alert with retry on error", async () => {
-    const user = userEvent.setup();
-    const onRetry = vi.fn();
+  it("renders empty state when no batches exist", () => {
     render(
       <QueueView
         items={[]}
         isLoading={false}
-        error={new Error("Backend unreachable")}
-        onRetry={onRetry}
-        onCopy={vi.fn()}
-        hasBatch={true}
-      />
-    );
-    expect(screen.getByRole("alert")).toHaveTextContent("Backend unreachable");
-    await user.click(screen.getByRole("button", { name: /retry/i }));
-    expect(onRetry).toHaveBeenCalledTimes(1);
-  });
-
-  it("renders composed empty state when no batch exists", () => {
-    render(
-      <QueueView
-        items={[]}
-        isLoading={false}
-        error={null}
-        onRetry={vi.fn()}
-        onCopy={vi.fn()}
         hasBatch={false}
+        onCopy={vi.fn()}
       />
     );
-    expect(screen.getByText(/no batches imported yet/i)).toBeInTheDocument();
+    expect(screen.getByText(/no auravibe batches yet/i)).toBeInTheDocument();
   });
 
-  it("sorts by Growth Priority by default, cycles sort, filters, and switches variants", async () => {
-    const user = userEvent.setup();
-    const onCopy = vi.fn();
-    render(
-      <QueueView
-        items={SAMPLE_ITEMS}
-        isLoading={false}
-        error={null}
-        onRetry={vi.fn()}
-        onCopy={onCopy}
-        hasBatch={true}
-      />
-    );
-
-    expect(screen.getByText("Prime Signal")).toBeInTheDocument();
-    expect(screen.getByText("110m stale")).toBeInTheDocument();
-
-    // Switch draft variant on item #1
-    await user.click(screen.getByRole("tab", { name: "Punchy" }));
-    expect(screen.getByLabelText("Draft text for item #1")).toHaveValue(
-      "nothing validates a blocklist faster than a tor flood"
-    );
-
-    // Filter to unsent only
-    await user.click(screen.getByRole("button", { name: "unsent" }));
-    expect(screen.getByText("1 / 2 shown")).toBeInTheDocument();
-
-    // Cycle sort button
-    const sortBtn = screen.getByRole("button", { name: /sort order: growth priority/i });
-    await user.click(sortBtn);
-    expect(screen.getByText("Sort: Schedule")).toBeInTheDocument();
-  });
-
-  it("wires Mark Sent, Skip, inline edit save, and Open in Chrome callbacks", async () => {
+  it("splits replies into main stream and originals into right aside, switches V1/V2, and fires callbacks", async () => {
     const user = userEvent.setup();
     const onUpdateStatus = vi.fn();
     const onOpenInChrome = vi.fn();
     render(
       <QueueView
-        items={[SAMPLE_ITEMS[0]]}
+        items={SAMPLE_ITEMS}
         isLoading={false}
-        error={null}
-        onRetry={vi.fn()}
+        hasBatch={true}
         onCopy={vi.fn()}
         onUpdateStatus={onUpdateStatus}
         onOpenInChrome={onOpenInChrome}
-        hasBatch={true}
       />
     );
 
-    // Edit draft text and save
-    const editor = screen.getByLabelText("Draft text for item #1");
-    await user.clear(editor);
-    await user.type(editor, "updated edge blocking reply");
-    await user.click(screen.getByRole("button", { name: /save edit/i }));
-    expect(onUpdateStatus).toHaveBeenCalledWith(1, "unsent", "updated edge blocking reply");
+    // Main queue has Pieter Levels reply + Growth pill + Original Posts aside has original item
+    expect(screen.getByText("Prime Signal")).toBeInTheDocument();
+    expect(screen.getByText("Original Posts")).toBeInTheDocument();
+    expect(screen.getByText("idempotency keys save weekends")).toBeInTheDocument();
 
-    // Mark sent
-    await user.click(screen.getByRole("button", { name: /mark sent/i }));
-    expect(onUpdateStatus).toHaveBeenCalledWith(1, "sent", "updated edge blocking reply");
+    // Switch variant tab V2 Punchy
+    await user.click(screen.getByRole("tab", { name: /V2\s*Punchy/i }));
+    expect(
+      screen.getByText("nothing validates a blocklist faster than a tor flood")
+    ).toBeInTheDocument();
 
-    // Open in Chrome
-    await user.click(screen.getByRole("button", { name: /open in chrome/i }));
+    // Cycle sort button
+    await user.click(screen.getByRole("button", { name: /sort: growth priority/i }));
+    expect(screen.getByRole("button", { name: /sort: schedule/i })).toBeInTheDocument();
+
+    // Mark Sent + Open in Chrome
+    await user.click(screen.getByRole("button", { name: "Mark Sent" }));
+    expect(onUpdateStatus).toHaveBeenCalledWith(
+      1,
+      "sent",
+      "nothing validates a blocklist faster than a tor flood"
+    );
+
+    await user.click(screen.getByRole("button", { name: "Open in Chrome" }));
     expect(onOpenInChrome).toHaveBeenCalledWith(
-      "https://x.com/intent/post?in_reply_to=1&text=v1",
+      "https://x.com/intent/post?in_reply_to=1&text=v2",
       1
     );
   });
