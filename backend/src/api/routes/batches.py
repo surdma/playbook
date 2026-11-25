@@ -1,9 +1,12 @@
-"""Batch and enriched items read routes."""
+"""Batch and enriched items read/pull/purge routes."""
 
 from __future__ import annotations
 
+from datetime import timedelta, timezone
+from typing import Literal
+
 from fastapi import APIRouter, Depends, Query
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from src.api.deps import get_app_settings, get_db
@@ -12,8 +15,10 @@ from src.db.models import BatchORM
 from src.domain.exceptions import BatchNotFoundError
 from src.domain.schemas import BatchDetailDTO, BatchSummaryDTO, EnrichedItemDTO, LikeTargetDTO
 from src.repositories.batches import BatchRepository
+from src.repositories.events import EventRepository
 from src.services.enrichment import enrich_items
 from src.services.live_sync import sync_batch_metrics, verify_batch_on_x_cdp
+from src.services.pull import pull_live_queue, purge_stale_batches
 from src.services.reporting import get_or_generate_batch_report
 
 router = APIRouter(prefix="/batches", tags=["batches"])
@@ -51,9 +56,41 @@ class BatchReportResponse(BaseModel):
     generated: bool
 
 
-def _to_summary(batch: BatchORM) -> BatchSummaryDTO:
+class BatchPullRequest(BaseModel):
+    source: Literal["cdp", "api", "playwright"] = "cdp"
+    max_items: int = Field(default=8, ge=1, le=20)
+    weekend: bool = False
+
+
+class BatchPullResponse(BaseModel):
+    batch: BatchSummaryDTO
+    purged_batches: int
+    collected_count: int
+    kept_count: int
+    dropped_count: int
+    spares_count: int
+    likes_count: int
+    draft_engine: str
+    pulled_at_utc: str
+    expires_at_utc: str
+
+
+class BatchPurgeRequest(BaseModel):
+    all: bool = False
+
+
+class BatchPurgeResponse(BaseModel):
+    purged_count: int
+    purged_ids: list[int]
+
+
+def _to_summary(batch: BatchORM, *, max_age_minutes: int = 60) -> BatchSummaryDTO:
     queue_items = [i for i in batch.items if not i.kind.startswith("spare_")]
     spares = [i for i in batch.items if i.kind.startswith("spare_")]
+    created = batch.created_at
+    if created.tzinfo is None:
+        created = created.replace(tzinfo=timezone.utc)
+    expires_at = created + timedelta(minutes=max(1, max_age_minutes))
     return BatchSummaryDTO(
         id=batch.id,
         run=batch.run,
@@ -66,7 +103,8 @@ def _to_summary(batch: BatchORM) -> BatchSummaryDTO:
         note=batch.note,
         goal=batch.goal,
         imported_from=batch.imported_from,
-        created_at=batch.created_at,
+        created_at=created,
+        expires_at=expires_at,
         queue_count=len(queue_items),
         sent_count=sum(1 for i in queue_items if i.item_status == "sent"),
         skipped_count=sum(1 for i in queue_items if i.item_status == "skipped"),
@@ -76,17 +114,67 @@ def _to_summary(batch: BatchORM) -> BatchSummaryDTO:
 
 
 @router.get("", response_model=list[BatchSummaryDTO])
-def list_batches(db: Session = Depends(get_db)) -> list[BatchSummaryDTO]:
+def list_batches(
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_app_settings),
+) -> list[BatchSummaryDTO]:
+    purge_stale_batches(db, settings=settings)
     batches = BatchRepository(db).list_all()
-    return [_to_summary(b) for b in batches]
+    return [_to_summary(b, max_age_minutes=settings.queue_max_age_minutes) for b in batches]
+
+
+@router.post("/pull", response_model=BatchPullResponse)
+def post_pull_batch(
+    payload: BatchPullRequest | None = None,
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_app_settings),
+) -> BatchPullResponse:
+    req = payload or BatchPullRequest()
+    result = pull_live_queue(
+        db,
+        source=req.source,
+        max_items=req.max_items,
+        weekend=req.weekend,
+        settings=settings,
+    )
+    batch_orm: BatchORM = result.pop("batch")
+    return BatchPullResponse(
+        batch=_to_summary(batch_orm, max_age_minutes=settings.queue_max_age_minutes),
+        **result,
+    )
+
+
+@router.post("/purge", response_model=BatchPurgeResponse)
+def post_purge_batches(
+    payload: BatchPurgeRequest | None = None,
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_app_settings),
+) -> BatchPurgeResponse:
+    req = payload or BatchPurgeRequest()
+    if req.all:
+        purged_ids = BatchRepository(db).purge_all_except(keep_batch_id=None)
+        if purged_ids:
+            EventRepository(db).record(
+                action="batches_purged",
+                detail=f"Manually purged all {len(purged_ids)} batch(es): {purged_ids}",
+            )
+            db.commit()
+    else:
+        purged_ids = purge_stale_batches(db, settings=settings)
+    return BatchPurgeResponse(purged_count=len(purged_ids), purged_ids=purged_ids)
 
 
 @router.get("/{batch_id}", response_model=BatchDetailDTO)
-def get_batch(batch_id: int, db: Session = Depends(get_db)) -> BatchDetailDTO:
+def get_batch(
+    batch_id: int,
+    db: Session = Depends(get_db),
+    settings: Settings = Depends(get_app_settings),
+) -> BatchDetailDTO:
+    purge_stale_batches(db, settings=settings)
     batch = BatchRepository(db).get(batch_id)
     if batch is None:
         raise BatchNotFoundError(f"Batch #{batch_id} not found")
-    summary = _to_summary(batch)
+    summary = _to_summary(batch, max_age_minutes=settings.queue_max_age_minutes)
     return BatchDetailDTO(
         **summary.model_dump(),
         report_md=batch.report_md,
@@ -101,6 +189,7 @@ def get_batch_items(
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_app_settings),
 ) -> BatchItemsResponse:
+    purge_stale_batches(db, settings=settings)
     batch = BatchRepository(db).get(batch_id)
     if batch is None:
         raise BatchNotFoundError(f"Batch #{batch_id} not found")

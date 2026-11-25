@@ -26,8 +26,10 @@ export interface QueueViewProps {
   onUpdateStatus?: (itemId: number, status: ItemStatus, text?: string) => void;
   onOpenInChrome?: (tapLink: string, itemId: number) => void;
   onOpenComposer?: () => void;
+  onPullQueue?: () => void;
   onSyncLive?: () => void;
   onVerifyOnX?: () => void;
+  isPulling?: boolean;
   isSyncing?: boolean;
   isVerifying?: boolean;
   busyItemId?: number | null;
@@ -41,8 +43,10 @@ export function QueueView({
   onUpdateStatus,
   onOpenInChrome,
   onOpenComposer,
+  onPullQueue,
   onSyncLive,
   onVerifyOnX,
+  isPulling = false,
   isSyncing = false,
   isVerifying = false,
   busyItemId = null,
@@ -116,18 +120,37 @@ export function QueueView({
       <Card className="bg-surface border-dashed border-lineDefault rounded-[10px] p-10 text-center flex flex-col items-center gap-2 shadow-none">
         <h3 className="text-sm font-semibold text-zinc-100">No AuraVibe batches yet</h3>
         <p className="text-xs text-zinc-500">
-          Run an on-demand scout (<code className="font-mono text-zinc-300">start auravibe</code>) and click Refresh.
+          Queues auto-purge after 1 hour. Pull a fresh crawl from X or run{" "}
+          <code className="font-mono text-zinc-300">start auravibe</code> in chat.
         </p>
-        {onOpenComposer && (
-          <Button
-            type="button"
-            size="sm"
-            onClick={onOpenComposer}
-            className="mt-2 h-8 px-4 rounded-md bg-accent hover:bg-accent-hover text-white text-xs font-semibold shadow-none"
-          >
-            Open Composer
-          </Button>
-        )}
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+          {onPullQueue && (
+            <Button
+              type="button"
+              size="sm"
+              disabled={isPulling}
+              onClick={onPullQueue}
+              className="h-8 px-4 rounded-md bg-accent hover:bg-accent-hover text-white text-xs font-semibold shadow-none"
+            >
+              {isPulling ? "Pulling from X…" : "Pull Fresh Queue"}
+            </Button>
+          )}
+          {onOpenComposer && (
+            <Button
+              type="button"
+              variant={onPullQueue ? "outline" : "default"}
+              size="sm"
+              onClick={onOpenComposer}
+              className={
+                onPullQueue
+                  ? "h-8 px-4 rounded-md bg-elevated hover:bg-hover border-lineDefault text-zinc-200 hover:text-zinc-100 text-xs font-medium shadow-none"
+                  : "h-8 px-4 rounded-md bg-accent hover:bg-accent-hover text-white text-xs font-semibold shadow-none"
+              }
+            >
+              Open Composer
+            </Button>
+          )}
+        </div>
       </Card>
     );
   }
@@ -220,6 +243,37 @@ export function QueueView({
           >
             Sort: {SORT_MODE_LABELS[sortMode]}
           </Button>
+
+          {onPullQueue && (
+            <Button
+              type="button"
+              size="sm"
+              disabled={isPulling}
+              onClick={onPullQueue}
+              title="Crawl fresh X targets and purge previous queues (1h max age)"
+              className="h-[34px] px-3 rounded-md bg-accent hover:bg-accent-hover text-xs font-semibold text-white shadow-none gap-1.5 [&_svg]:size-3.5"
+            >
+              {isPulling ? (
+                <span className="font-mono text-[11px] text-white">Pulling…</span>
+              ) : (
+                <>
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  <span>Pull Queue</span>
+                </>
+              )}
+            </Button>
+          )}
 
           {onSyncLive && (
             <Button

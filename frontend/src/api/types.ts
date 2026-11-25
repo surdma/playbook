@@ -131,6 +131,7 @@ export interface BatchSummary {
   goal: string | null;
   imported_from: string | null;
   created_at: string;
+  expires_at?: string | null;
   queue_count: number;
   sent_count: number;
   skipped_count: number;
@@ -195,6 +196,25 @@ export interface BatchSyncResponse {
   synced_at_utc: string;
 }
 
+export interface BatchPullPayload {
+  source?: "cdp" | "api" | "playwright";
+  max_items?: number;
+  weekend?: boolean;
+}
+
+export interface BatchPullResponse {
+  batch: BatchSummary;
+  purged_batches: number;
+  collected_count: number;
+  kept_count: number;
+  dropped_count: number;
+  spares_count: number;
+  likes_count: number;
+  draft_engine: string;
+  pulled_at_utc: string;
+  expires_at_utc: string;
+}
+
 export interface BatchVerifyResponse {
   batch_id: number;
   verified_count: number;
@@ -243,6 +263,56 @@ export interface IntentBuildPayload {
 export interface IntentBuildResponse {
   ok: boolean;
   tap_link: string;
+}
+
+export interface ComposerStatusResponse {
+  provider: string;
+  model: string;
+  live: boolean;
+}
+
+export interface ComposerInspectPayload {
+  tweet_id?: string | null;
+  thread_url?: string | null;
+}
+
+export interface ComposerInspectResponse {
+  found: boolean;
+  source: string;
+  tweet_id: string | null;
+  handle: string | null;
+  display_name?: string | null;
+  thread_url: string | null;
+  text: string | null;
+  posted_at_lagos?: string | null;
+  likes?: number | null;
+  replies?: number | null;
+  note?: string | null;
+}
+
+export interface ComposerDraftAudit {
+  length: number;
+  words: number;
+  under280: boolean;
+  noHashtag: boolean;
+  noEmDash: boolean;
+  noAiTells: boolean;
+  issues: string[];
+  passed: boolean;
+}
+
+export interface ComposerDraftVariant {
+  label: string;
+  angle: string;
+  text: string;
+  audit: ComposerDraftAudit;
+  tap_link: string | null;
+}
+
+export interface ComposerToolDraftsOutput {
+  actionType: ComposerIntentType;
+  engine: string;
+  variants: ComposerDraftVariant[];
 }
 
 export interface SettingsPatchPayload {

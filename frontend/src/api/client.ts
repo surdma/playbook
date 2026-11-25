@@ -2,12 +2,17 @@ import type {
   AppSettings,
   BatchDetail,
   BatchItemsResponse,
+  BatchPullPayload,
+  BatchPullResponse,
   BatchReportResponse,
   BatchSummary,
   BatchSyncResponse,
   BatchVerifyResponse,
   BrowserCheckResponse,
   BrowserExecuteResponse,
+  ComposerInspectPayload,
+  ComposerInspectResponse,
+  ComposerStatusResponse,
   HealthResponse,
   IntentBuildPayload,
   IntentBuildResponse,
@@ -19,7 +24,7 @@ import type {
 } from "./types";
 
 const API_ORIGIN = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
-const API_BASE = `${API_ORIGIN}/api/v1`;
+export const API_BASE = `${API_ORIGIN}/api/v1`;
 
 export class ApiError extends Error {
   status: number;
@@ -78,6 +83,11 @@ export const apiClient = {
       method: "POST",
       body: JSON.stringify({ force }),
     }),
+  pullBatch: (payload: BatchPullPayload = {}) =>
+    request<BatchPullResponse>("/batches/pull", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
   verifyBatch: (batchId: number) =>
     request<BatchVerifyResponse>(`/batches/${batchId}/verify`, {
       method: "POST",
@@ -109,6 +119,12 @@ export const apiClient = {
     }),
   buildIntent: (payload: IntentBuildPayload) =>
     request<IntentBuildResponse>("/intent/build", {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
+  getComposerStatus: () => request<ComposerStatusResponse>("/composer/status"),
+  inspectComposerTarget: (payload: ComposerInspectPayload) =>
+    request<ComposerInspectResponse>("/composer/inspect", {
       method: "POST",
       body: JSON.stringify(payload),
     }),

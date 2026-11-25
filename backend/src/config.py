@@ -33,6 +33,7 @@ class Settings(BaseSettings):
     browser_session: str = Field(default="auravibe-b225eeac6ef5")
     account: str = Field(default="surdma")
     user_id: str = Field(default="4143323021")
+    queue_max_age_minutes: int = Field(default=60, ge=1)
     log_level: str = Field(default="INFO")
     cors_origins: str = Field(
         default=(
@@ -87,6 +88,18 @@ class Settings(BaseSettings):
     @property
     def resources_dir(self) -> Path:
         return RESOURCES_DIR
+
+    @property
+    def prompts_dir(self) -> Path:
+        return RESOURCES_DIR / "prompts"
+
+    @property
+    def system_prompt_path(self) -> Path:
+        return self.prompts_dir / "SYSTEM_PROMPT.md"
+
+    @property
+    def playbook_path(self) -> Path:
+        return self.prompts_dir / "AURAVIBE_PLAYBOOK.md"
 
     @property
     def draft_schema_path(self) -> Path:

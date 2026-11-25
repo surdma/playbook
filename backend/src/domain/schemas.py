@@ -140,6 +140,7 @@ class BatchSummaryDTO(BaseModel):
     goal: str | None = None
     imported_from: str | None = None
     created_at: datetime
+    expires_at: datetime | None = None
     queue_count: int = 0
     sent_count: int = 0
     skipped_count: int = 0

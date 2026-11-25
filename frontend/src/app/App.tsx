@@ -13,6 +13,7 @@ import {
   useCheckBrowser,
   useExecuteInBrowser,
   useHealth,
+  usePullBatch,
   useSettings,
   useSyncBatch,
   useUpdateItemStatus,
@@ -38,7 +39,7 @@ const VIEW_META: Record<NavSection, { title: string; showProgress: boolean }> = 
   likes: { title: "Like Targets", showProgress: false },
   spares: { title: "Spare Drafts", showProgress: false },
   report: { title: "Scouting Report", showProgress: false },
-  composer: { title: "Manual Composer", showProgress: false },
+  composer: { title: "Composer Studio", showProgress: false },
 };
 
 export function App() {
@@ -54,7 +55,10 @@ export function App() {
   const settingsQuery = useSettings();
 
   const batches = batchesQuery.data ?? [];
-  const effectiveBatchId = selectedBatchId ?? batches[0]?.id ?? null;
+  const effectiveBatchId =
+    selectedBatchId !== null && batches.some((b) => b.id === selectedBatchId)
+      ? selectedBatchId
+      : (batches[0]?.id ?? null);
   const batchDetailQuery = useBatchDetail(effectiveBatchId);
   const itemsQuery = useBatchItems(effectiveBatchId);
   const reportQuery = useBatchReport(activeNav === "report" ? effectiveBatchId : null);
@@ -63,6 +67,7 @@ export function App() {
   const updateLikeMutation = useUpdateLikeStatus(effectiveBatchId);
   const updateSettingsMutation = useUpdateSettings();
   const buildIntentMutation = useBuildIntent();
+  const pullMutation = usePullBatch();
   const syncMutation = useSyncBatch(effectiveBatchId);
   const verifyMutation = useVerifyBatch(effectiveBatchId);
   const browserCheckMutation = useCheckBrowser();
@@ -81,16 +86,19 @@ export function App() {
     }
   }, [browserCheckMutation]);
 
-  // 60-second background refresh when tab is visible
+  // 60-second background refresh when tab is visible (also enforces 1h auto-purge)
   useEffect(() => {
     const id = window.setInterval(() => {
-      if (!document.hidden && effectiveBatchId !== null) {
-        itemsQuery.refetch();
-        batchDetailQuery.refetch();
+      if (!document.hidden) {
+        batchesQuery.refetch();
+        if (effectiveBatchId !== null) {
+          itemsQuery.refetch();
+          batchDetailQuery.refetch();
+        }
       }
     }, 60_000);
     return () => window.clearInterval(id);
-  }, [effectiveBatchId, itemsQuery, batchDetailQuery]);
+  }, [effectiveBatchId, batchesQuery, itemsQuery, batchDetailQuery]);
 
   const handleRefresh = useCallback(async () => {
     await Promise.all([
@@ -192,6 +200,24 @@ export function App() {
     [buildIntentMutation, handleOpenInChrome, showToast]
   );
 
+  const handlePullQueue = useCallback(() => {
+    pullMutation.mutate(
+      { source: "cdp" },
+      {
+        onSuccess: (res) => {
+          setSelectedBatchId(res.batch.id);
+          setLastSyncUtc(res.pulled_at_utc);
+          const purgeNote =
+            res.purged_batches > 0 ? ` · purged ${res.purged_batches} old` : "";
+          showToast(
+            `Pulled ${res.kept_count} fresh target${res.kept_count === 1 ? "" : "s"} from X${purgeNote}`
+          );
+        },
+        onError: (err) => showToast(`Pull failed: ${err.message}`),
+      }
+    );
+  }, [pullMutation, showToast]);
+
   const handleSyncLive = () => {
     if (effectiveBatchId === null) return;
     syncMutation.mutate(true, {
@@ -240,6 +266,12 @@ export function App() {
     const usedCount = health.data?.used_ids_count ?? 0;
     if (!activeBatch) return `${usedCount} used IDs · No active batch`;
     const win = activeBatch.window ? `Window ${activeBatch.window}` : activeBatch.date;
+    let ttlLabel = "";
+    const expiresIso = activeBatch.expires_at;
+    if (expiresIso) {
+      const remMin = Math.max(0, Math.ceil((new Date(expiresIso).getTime() - Date.now()) / 60_000));
+      ttlLabel = remMin > 0 ? ` · Expires in ${remMin}m` : " · Expiring soon";
+    }
     let syncLabel = "";
     const ts =
       lastSyncUtc ||
@@ -256,7 +288,7 @@ export function App() {
         // ignore timezone format error
       }
     }
-    return `${win} · ${usedCount} used IDs${syncLabel}`;
+    return `${win}${ttlLabel} · ${usedCount} used IDs${syncLabel}`;
   }, [activeBatch, health.data, lastSyncUtc, queueItems]);
 
   const apiError = (batchesQuery.error || itemsQuery.error) as Error | null;
@@ -327,6 +359,8 @@ export function App() {
           onSelectBatch={setSelectedBatchId}
           onRefresh={handleRefresh}
           isRefreshing={batchesQuery.isFetching || itemsQuery.isFetching}
+          onPullQueue={handlePullQueue}
+          isPulling={pullMutation.isPending}
           activeNav={activeNav}
           onSelectNav={setActiveNav}
           stats={stats}
@@ -401,8 +435,10 @@ export function App() {
                 onUpdateStatus={handleUpdateStatus}
                 onOpenInChrome={handleOpenInChrome}
                 onOpenComposer={() => setActiveNav("composer")}
+                onPullQueue={handlePullQueue}
                 onSyncLive={handleSyncLive}
                 onVerifyOnX={handleVerifyOnX}
+                isPulling={pullMutation.isPending}
                 isSyncing={syncMutation.isPending}
                 isVerifying={verifyMutation.isPending}
                 busyItemId={busyItemId}
@@ -445,6 +481,7 @@ export function App() {
             {activeNav === "composer" && (
               <ComposerView
                 onBuildIntent={handleBuildManualIntent}
+                onCopy={handleCopy}
                 isBuilding={buildIntentMutation.isPending}
               />
             )}

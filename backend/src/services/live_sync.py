@@ -25,27 +25,27 @@ from src.repositories.settings import SettingsRepository
 
 EXTRACT_SURDMA_POSTS_JS = r"""
 (() => {
-  const articles = Array.from(document.querySelectorAll('article[data-testid="tweet"]'));
+  const articles = Array.from(document.querySelectorAll('article'));
   const results = [];
   for (const a of articles.slice(0, 25)) {
-    const timeEls = Array.from(a.querySelectorAll('time'));
     const statusLinks = Array.from(a.querySelectorAll('a[href*="/status/"]'))
       .map(el => el.href)
       .filter(Boolean);
     const uniqueLinks = Array.from(new Set(statusLinks));
-    const surdmaLink = uniqueLinks.find(u => /x\.com\/surdma\/status\/\d+/i.test(u)) || '';
+    const surdmaLink = uniqueLinks.find(u => /^https:\/\/x\.com\/surdma\/status\/\d+$/i.test(u)) || '';
     const otherLinks = uniqueLinks.filter(u => !/x\.com\/surdma\/status\/\d+/i.test(u));
-    const textEl = a.querySelector('[data-testid="tweetText"]');
-    const text = textEl ? textEl.innerText.trim() : '';
+    const langDivs = Array.from(a.querySelectorAll('div[lang]'));
+    const text = langDivs.map(d => d.innerText.trim()).filter(Boolean).join('\n');
     const mSelf = surdmaLink.match(/status\/(\d+)/);
+    const selfId = mSelf ? mSelf[1] : '';
     const otherIds = otherLinks
       .map(u => { const m = u.match(/status\/(\d+)/); return m ? m[1] : null; })
       .filter(Boolean);
-    const dt = timeEls.length ? timeEls[timeEls.length - 1].getAttribute('datetime') : '';
+    const dt = selfId ? new Date(Number((BigInt(selfId) >> 22n) + 1288834974657n)).toISOString() : '';
     if (surdmaLink || otherIds.length) {
       results.push({
         self_url: surdmaLink,
-        self_id: mSelf ? mSelf[1] : '',
+        self_id: selfId,
         referenced_ids: Array.from(new Set(otherIds)),
         text,
         datetime: dt,

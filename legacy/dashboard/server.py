@@ -388,17 +388,19 @@ def _build_draft_variants(item: dict[str, Any]) -> list[dict[str, Any]]:
     thread_url = item.get("thread_url")
     base_text = str(item.get("text") or "").strip()
 
+    default_tones = ("Raw Field Notes", "Dry / Deadpan Wit", "Gist & Banter")
     out: list[dict[str, Any]] = []
     if isinstance(raw_variants, list) and raw_variants:
         for idx, v in enumerate(raw_variants[:3]):
+            fallback_angle = default_tones[min(idx, len(default_tones) - 1)]
             if isinstance(v, str):
                 v_text = v.strip()
                 v_label = f"Option {idx + 1}"
-                v_angle = "Primary" if idx == 0 else "Alt"
+                v_angle = fallback_angle
             elif isinstance(v, dict):
                 v_text = str(v.get("text") or "").strip()
                 v_label = str(v.get("label") or f"Option {idx + 1}")
-                v_angle = str(v.get("angle") or ("Primary" if idx == 0 else "Alt"))
+                v_angle = str(v.get("angle") or fallback_angle)
             else:
                 continue
             if not v_text:
@@ -414,7 +416,7 @@ def _build_draft_variants(item: dict[str, Any]) -> list[dict[str, Any]]:
             v_link = build_intent_link(item_type, text=base_text, tweet_id=tweet_id, thread_url=thread_url)
         except ValueError:
             v_link = item.get("tap_link") or ""
-        out.append({"label": "Option 1", "angle": "Primary", "text": base_text, "tap_link": v_link})
+        out.append({"label": "Option 1", "angle": default_tones[0], "text": base_text, "tap_link": v_link})
     return out
 
 

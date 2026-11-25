@@ -1,60 +1,484 @@
 {
-  "https://x.com/levelsio/status/2124806688947781738": [
+  "https://x.com/theo/status/2124974048728019201": [
     {
+      "handle": "theo",
       "index": 0,
-      "metrics": {
-        "like": "76",
-        "reply": "10",
-        "retweet": "9"
-      },
-      "text": "A big Tor flood attack today on my block list while I was sleeping\n\nAI spammers are very very very angry we're uncovering their massive spam network on X!",
-      "user": "@levelsio @levelsio"
+      "like_aria": "213 Likes. Like",
+      "repost_aria": "3 reposts. Repost",
+      "text": "I used to think this was the dumbest project ever. Agents have fundamentally changed my math. Now I’m hyped to have another real browser engine!\nLadybird is now in alpha 🐞\n\nDownloads for macOS and Linux available on our website.\n\nladybird.org/posts/alpha/",
+      "views": "9,161\nViews"
+    },
+    {
+      "handle": "ladybirdbrowser",
+      "index": 1,
+      "like_aria": "",
+      "repost_aria": "",
+      "text": "Ladybird is now in alpha 🐞\n\nDownloads for macOS and Linux available on our website.\n\nladybird.org/posts/alpha/",
+      "views": ""
+    },
+    {
+      "handle": "mattbroadstreet",
+      "index": 2,
+      "like_aria": "1 Like. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "We use browsers so much now. I like to segment my workflows across different browsers to isolate them from ew h other. ARC got zero usage, but I think I will  try this. Thanks.",
+      "views": "407"
+    },
+    {
+      "handle": "revezsilva",
+      "index": 3,
+      "like_aria": "0 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "Does he use AI?",
+      "views": "238"
+    },
+    {
+      "handle": "Sagarvd01",
+      "index": 4,
+      "like_aria": "0 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "WPT is basically a giant pass/fail spec, which is exactly the kind of grind agents are good at. the fuzzing side is what i'd want to see keep up",
+      "views": "4"
+    },
+    {
+      "handle": "rejkedev",
+      "index": 5,
+      "like_aria": "0 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "Imagine running e2e test on headless browser with supersonic speeds? \n\nCould be a dream, that can come true",
+      "views": "100"
+    },
+    {
+      "handle": "weirdwavesu",
+      "index": 6,
+      "like_aria": "1 Like. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "so the bet is agents handle the boring browser work now and we just get a third engine out of it?",
+      "views": "249"
+    },
+    {
+      "handle": "stablequan",
+      "index": 7,
+      "like_aria": "0 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "last week i was thinking if i should port chromium to rust but seems like there is no need anymore 😭",
+      "views": "131"
     }
   ],
-  "https://x.com/Cointelegraph/status/2124809427643428925": [
+  "https://x.com/Cointelegraph/status/2124971217169874961": [
     {
+      "handle": "Cointelegraph",
       "index": 0,
-      "metrics": {
-        "like": "19",
-        "reply": "6",
-        "retweet": "4"
-      },
-      "text": " INSIGHT: Robert Kiyosaki backs buying Bitcoin and Ether directly, rather than through ETFs, as a hedge against money printing and currency debasement.\n\nHe warns the next financial crash could be worse than 2008.",
-      "user": "Cointelegraph @Cointelegraph"
+      "like_aria": "11 Likes. Like",
+      "repost_aria": "5 reposts. Repost",
+      "text": "⚡️ UPDATE: Base is prioritizing quantum security in 2027, with its upcoming Everest upgrade laying the groundwork for quantum-resistant wallets. \n\nCreator Jesse Pollak also outlined plans to expand trading, payments, lending and AI-powered finance.",
+      "views": "16.1K\nViews"
+    },
+    {
+      "handle": "notmetalface",
+      "index": 1,
+      "like_aria": "0 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "Base is protecting wallets from quantum computers while I'm still the biggest threat to mine.",
+      "views": "19"
+    },
+    {
+      "handle": "DylanTeil",
+      "index": 2,
+      "like_aria": "0 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "Quantum resistance is something every serious blockchain should be thinking about now.",
+      "views": "16"
+    },
+    {
+      "handle": "P7RIM3",
+      "index": 3,
+      "like_aria": "0 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "smart move. make the signature swappable now so nobody has to change addresses later. doing that after quantum actually shows up would be chaos",
+      "views": "24"
+    },
+    {
+      "handle": "Cointelegraph",
+      "index": 4,
+      "like_aria": "162 Likes. Like",
+      "repost_aria": "24 reposts. Repost",
+      "text": "🚨 LATEST: Anthropic’s demand for computing power is so high that SpaceX needed to complete new data centers by October to fulfill its orders, according to NYT.",
+      "views": "29K"
     }
   ],
-  "https://x.com/CoinDesk/status/2124803678414516461": {
-    "error": "Command '['C:\\\\Users\\\\olaitan\\\\AppData\\\\Roaming\\\\npm\\\\agent-browser.CMD', '--session', 'auravibe-b225eeac6ef5', '--auto-connect', '--pin-tab', 'open', 'https://x.com/CoinDesk/status/2124803678414516461']' timed out after 25 seconds"
-  },
-  "https://x.com/cyrilXBT/status/2124805207393767474": {
-    "error": "Command '['C:\\\\Users\\\\olaitan\\\\AppData\\\\Roaming\\\\npm\\\\agent-browser.CMD', '--session', 'auravibe-b225eeac6ef5', '--auto-connect', '--pin-tab', 'open', 'https://x.com/cyrilXBT/status/2124805207393767474']' timed out after 25 seconds"
-  },
-  "https://x.com/RoundtableSpace/status/2124801378673721584": {
-    "error": "Command '['C:\\\\Users\\\\olaitan\\\\AppData\\\\Roaming\\\\npm\\\\agent-browser.CMD', '--session', 'auravibe-b225eeac6ef5', '--auto-connect', '--pin-tab', 'open', 'https://x.com/RoundtableSpace/status/2124801378673721584']' timed out after 25 seconds"
-  },
-  "https://x.com/Tech_babby/status/2124799689870430341": [
+  "https://x.com/Cointelegraph/status/2124976505428025683": [
     {
+      "handle": "Cointelegraph",
       "index": 0,
-      "metrics": {
-        "like": "11",
-        "reply": "2",
-        "retweet": "2"
-      },
-      "text": "If you plan to succeed in the Tech space in 2027, please AI to whatever you do.\n\nThe industry has changed. Let me break down a few things you should start doing",
-      "user": "Tech_baby @Tech_babby"
+      "like_aria": "13 Likes. Like",
+      "repost_aria": "2 reposts. Repost",
+      "text": "🚨 ALERT: Citadel Securities warns that current market conditions resemble 2018, citing a hawkish Fed, weakening growth outlook and rising risks surrounding AI stocks that could lead to a deeper equity market correction.",
+      "views": "12.2K\nViews"
+    },
+    {
+      "handle": "TheDeFiGravity",
+      "index": 1,
+      "like_aria": "0 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "the 2018 parallel leans on the fed staying hawkish. today showed how fast one headline can flip the mood",
+      "views": "1"
+    },
+    {
+      "handle": "Ai50916",
+      "index": 2,
+      "like_aria": "0 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "Their shorts are going to get blown up.",
+      "views": "2"
+    },
+    {
+      "handle": "Cointelegraph",
+      "index": 3,
+      "like_aria": "162 Likes. Like",
+      "repost_aria": "24 reposts. Repost",
+      "text": "🚨 LATEST: Anthropic’s demand for computing power is so high that SpaceX needed to complete new data centers by October to fulfill its orders, according to NYT.",
+      "views": "29K"
     }
   ],
-  "https://x.com/Cointelegraph/status/2124797846427689378": [
+  "https://x.com/levelsio/status/2124968153512112447": [
     {
+      "handle": "levelsio",
       "index": 0,
-      "metrics": {
-        "like": "314",
-        "reply": "55",
-        "retweet": "41"
-      },
-      "text": " NEW: Ripple's \n$RLUSD\n overtakes Trump's USD1 stablecoin by circulating supply, hitting a record $2.87B.",
-      "user": "Cointelegraph @Cointelegraph"
+      "like_aria": "94 Likes. Like",
+      "repost_aria": "4 reposts. Repost",
+      "text": "Now it's all fully AI agents appealing to be removed from the AI spam list \n\nYou can't make this up, it's like Moltbook 😂\nI love reading the appeals\n\nAlmost every single appeal is fully AI bot spam replies but people flat out lie about it thinking I won't actually check the appeals\n\nI check every single one of them",
+      "views": "11.5K\nViews"
+    },
+    {
+      "handle": "levelsio",
+      "index": 1,
+      "like_aria": "",
+      "repost_aria": "",
+      "text": "I love reading the appeals\n\nAlmost every single appeal is fully AI bot spam replies but people flat out lie about it thinking I won't actually check the appeals\n\nI check every single one of them",
+      "views": ""
+    },
+    {
+      "handle": "GetConcordAI",
+      "index": 2,
+      "like_aria": "0 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "robots filing appeals to a robot judge. i am just here for the popcorn",
+      "views": "10"
+    },
+    {
+      "handle": "luisgnet",
+      "index": 3,
+      "like_aria": "1 Like. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "yo you should make the appeals public then let others sign in with X to vote on the appeals of others!\n\nI want to vote on some of these, the evidence is so bad and stacked against them lol\n\nthis is how the society holds each other accountable and we rebuild a high trust society",
+      "views": "80"
+    },
+    {
+      "handle": "levelsio",
+      "index": 4,
+      "like_aria": "3 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "I'd love to but there's so much abuse now\n\nLike multi IP swarms that are untrackable for me, so they could just approve each other in mass",
+      "views": "121"
+    },
+    {
+      "handle": "jonnygravity",
+      "index": 5,
+      "like_aria": "6 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "\"that's a mute button with branding\" 🤣🤣🤣\n\nYou damn right it is! Hold the line, dude. You're doing a fantastic job.",
+      "views": "317"
+    },
+    {
+      "handle": "OverJumpRally",
+      "index": 6,
+      "like_aria": "2 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "\"It's not a block list, it's a witch hunt.\"",
+      "views": "109"
+    },
+    {
+      "handle": "DmitriyLeybel",
+      "index": 7,
+      "like_aria": "2 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "One hell of a fight against the parasitic forces of entropy \n\nX really needs to sort these spammers out",
+      "views": "132"
     }
   ],
-  "https://x.com/techbooky/status/2124810361035472903": []
+  "https://x.com/lyraxana/status/2124972141388955666": [
+    {
+      "handle": "lyraxana",
+      "index": 0,
+      "like_aria": "25 Likes. Like",
+      "repost_aria": "1 repost. Repost",
+      "text": "Jacob actually knows his stuff when it comes to design. Starting from screenshots with image models and adding sections before handing it off to a coding agent works so well, way better than using skills trying to give the model good UI taste. Also really curious to see how their own UI model turns out. x.com/pwnies/status/…",
+      "views": "1,732\nViews"
+    },
+    {
+      "handle": "dummerspast39",
+      "index": 1,
+      "like_aria": "2 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "18m GIF 1 2",
+      "views": "64"
+    },
+    {
+      "handle": "lyraxana",
+      "index": 2,
+      "like_aria": "1 Like. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "17m GIF 1 1",
+      "views": "67"
+    },
+    {
+      "handle": "_mohansolo",
+      "index": 3,
+      "like_aria": "6161 Likes. Like",
+      "repost_aria": "657 reposts. Repost",
+      "text": "Resetting Gemini quotas for everyone on Antigravity because we’re upgrading models across tiers!\n\nPaid Pro users will now have access to Carbon and Hydrogen will be available to all users as promised!\n\nAnd as always, keep swarming with Neon 🚀",
+      "views": "160K"
+    },
+    {
+      "handle": "kimmonismus",
+      "index": 4,
+      "like_aria": "1877 Likes. Like",
+      "repost_aria": "83 reposts. Repost",
+      "text": "Gemini 4 Helium incoming. No pause from Google. They are on a run. Super excited for this one!\nA new subscription tier called Helium has been added to Gemini Web. The same name that was already teased as the next model in this video.",
+      "views": "56K"
+    },
+    {
+      "handle": "lyraxana",
+      "index": 5,
+      "like_aria": "",
+      "repost_aria": "",
+      "text": "A new subscription tier called Helium has been added to Gemini Web. The same name that was already teased as the next model in this video.",
+      "views": ""
+    },
+    {
+      "handle": "ChatGPT",
+      "index": 6,
+      "like_aria": "4038 Likes. Like",
+      "repost_aria": "343 reposts. Repost",
+      "text": "We’re rolling out a version of GPT-6.2 Sol in the Chat tab, optimized for everyday conversation.\n\nIt’s much better at handling complex requests, especially when you give it detailed instructions or ask it to find information online. \n\nA few improvements you might notice in Show more",
+      "views": "183K"
+    },
+    {
+      "handle": "patloeber",
+      "index": 7,
+      "like_aria": "3497 Likes. Like",
+      "repost_aria": "46 reposts. Repost",
+      "text": "my feed is full of people loving Gemini 4 Neon! nice :)",
+      "views": "69K"
+    }
+  ],
+  "https://x.com/DejiBigBag/status/2124968491224805728": [
+    {
+      "handle": "DejiBigBag",
+      "index": 0,
+      "like_aria": "13 Likes. Like",
+      "repost_aria": "1 repost. Repost",
+      "text": "I spent around 5-6 hours today making a motion design on After Effects, but using scripts from Claude Code.\n\nMind you, I did not touch a single layer on AE, not even the sounds.",
+      "views": "528\nViews"
+    },
+    {
+      "handle": "Creek1606",
+      "index": 1,
+      "like_aria": "1 Like. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "All on that macbook?",
+      "views": "45"
+    },
+    {
+      "handle": "DejiBigBag",
+      "index": 2,
+      "like_aria": "0 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "On the macbook oooo",
+      "views": "28"
+    },
+    {
+      "handle": "queenmoon1337",
+      "index": 3,
+      "like_aria": "1 Like. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "honestly this is the future",
+      "views": "37"
+    },
+    {
+      "handle": "DejiBigBag",
+      "index": 4,
+      "like_aria": "0 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "Would be sharing it rq",
+      "views": "22"
+    },
+    {
+      "handle": "hile_oxs",
+      "index": 5,
+      "like_aria": "1 Like. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "35m 👨‍🍳👨‍🍳 1 1",
+      "views": "42"
+    },
+    {
+      "handle": "DejiBigBag",
+      "index": 6,
+      "like_aria": "0 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "posted it🩵",
+      "views": "23"
+    },
+    {
+      "handle": "Abdulmujeeb1259",
+      "index": 7,
+      "like_aria": "0 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "AI makes life easier",
+      "views": "4"
+    }
+  ],
+  "https://x.com/m4lkxx/status/2124966348841173044": [
+    {
+      "handle": "m4lkxx",
+      "index": 0,
+      "like_aria": "50 Likes. Like",
+      "repost_aria": "1 repost. Repost",
+      "text": "this new Anthropic paper on agent memory is f*cking gold...\n\nClaude now \"dreams\". Between sessions it rereads its own logs, fixes wrong notes and rebuilds its memory\n\nSonnet 3.7 saved 413 memory files across 225 folders and earned 1 Pokemon badge. Fable 5 kept 9 files and a global.md and earned 4\n\nMore memory didn't make the agent better. Better memory did\n\nPurpose → salience → small top layer → dreaming → wiki → one agent per source\n\nThe 6 rules:\n\nRule 1 → Tell it what memory is for, not how to use it\n\nJust giving Opus 5 a memory folder lifted its score from 0.564 to 0.828\nA fixed rule like \"record only failures\" took most of that boost away\n\nRule 2 → Only save what it can't see again\n\nMoney and position were on screen every turn, so saving them was waste\nPlans, strategies and tested rules disappear unless the agent writes them down\n\nRule 3 → Keep the top layer tiny\n\nClaude Code loads only the first 200 lines or 25 KB of MEMORY.md into every session\nEverything else sits in the layers below and gets read or searched only when needed\n\nRule 4 → Let it dream\n\nThe agent checks its notes against the real transcripts and rewrites the wrong ones\nIt fell off the same ledge in Mt. Moon 3 times. One corrected note got it through to Cerulean City\n\nRule 5 → Build a wiki, keep search\n\nFrom 2 dreaming sessions to 128, the score went from 13% to 48%\nWiki plus search scored 61% vs 53% for search alone and saved about 20,000 tokens per question\n\nRule 6 → One agent per source, quote it word for word\n\nSeveral agents on one shared table overwrote each other: 41 of 57 facts survived\nOne agent per contract, terms quoted exactly: 57 of 57\n\nThe model gets the credit. Memory decides if it ever gets better\n\nHarness, loop and graph decide how the agent works today. Memory decides what it knows tomorrow\n\nThat's the 4th layer. The first three are broken down in this article below ↓\nYour agent passed every test\n\nThe issue is still open\n\nA better prompt won't fix it, because the model isn't the broken part\n\nI broke down the harness, loop and graph around it: what each one owns, how they nest, and which one to fix first ↓",
+      "views": "526\nViews"
+    },
+    {
+      "handle": "0xwhrrari",
+      "index": 1,
+      "like_aria": "",
+      "repost_aria": "",
+      "text": "Your agent passed every test\n\nThe issue is still open\n\nA better prompt won't fix it, because the model isn't the broken part\n\nI broke down the harness, loop and graph around it: what each one owns, how they nest, and which one to fix first ↓",
+      "views": ""
+    },
+    {
+      "handle": "0xwhrrari",
+      "index": 2,
+      "like_aria": "2 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "harness dreams 💤",
+      "views": "57"
+    },
+    {
+      "handle": "m4lkxx",
+      "index": 3,
+      "like_aria": "1 Like. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "your article is what it dreams about",
+      "views": "15"
+    },
+    {
+      "handle": "deeponailabs",
+      "index": 4,
+      "like_aria": "0 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "does the dream pass read the raw logs or its own notes?",
+      "views": "8"
+    },
+    {
+      "handle": "m4lkxx",
+      "index": 5,
+      "like_aria": "0 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "both. notes first, then it checks them against the raw transcripts and rewrites the wrong ones",
+      "views": "9"
+    },
+    {
+      "handle": "dialectforge",
+      "index": 6,
+      "like_aria": "1 Like. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "the part i'd want is seeing what it changed. flowstatemcp keeps the old decision around and points the new one at it, so a \"fix\" can't quietly erase something",
+      "views": "5"
+    },
+    {
+      "handle": "FarisBrni",
+      "index": 7,
+      "like_aria": "1 Like. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "the 200 line cap is the part people miss. everything past line 200 is just a file it might search",
+      "views": "6"
+    }
+  ],
+  "https://x.com/CoinDesk/status/2124963581985014179": [
+    {
+      "handle": "CoinDesk",
+      "index": 0,
+      "like_aria": "161 Likes. Like",
+      "repost_aria": "43 reposts. Repost",
+      "text": "LATEST: Avalanche has announced a more focused strategy centered on institutional finance, productive tokenized assets and embedded payments.\n\nThe network also plans to make AVAX increasingly integral to its ecosystem by developing new mechanisms to align network incentives and drive adoption.",
+      "views": "16.7K\nViews"
+    },
+    {
+      "handle": "avax",
+      "index": 1,
+      "like_aria": "18 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "50m 🥳🥳 2 18",
+      "views": "587"
+    },
+    {
+      "handle": "Breno_wave",
+      "index": 2,
+      "like_aria": "0 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "focusing is the right call. the hard part of embedded payments was never the chain, it's the compliance and support layer around it. whoever ships that boring part first gets the institutions",
+      "views": "13"
+    },
+    {
+      "handle": "Homero23G",
+      "index": 3,
+      "like_aria": "0 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "Need timelines and dates or its just bullshit",
+      "views": "43"
+    },
+    {
+      "handle": "ArduousAtaraxia",
+      "index": 4,
+      "like_aria": "0 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "@grok whatever happened with @avax suing their competition?",
+      "views": "36"
+    },
+    {
+      "handle": "CharleyCooper01",
+      "index": 5,
+      "like_aria": "10 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "That’s the plan",
+      "views": "121"
+    },
+    {
+      "handle": "DanielleOnChain",
+      "index": 6,
+      "like_aria": "3 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "Bullish on Avalanche 🔺👏",
+      "views": "78"
+    }
+  ],
+  "https://x.com/saad_abdulgafar/status/2124970290501271761": [
+    {
+      "handle": "saad_abdulgafar",
+      "index": 0,
+      "like_aria": "0 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "hot take: most AI apps are built for people with fast wifi and the latest iPhone.\n\nthe average shop owner here in Nigeria? an old Android, data that runs out mid-month, and customer debts written in a notebook.\n\nthat's who I'm building for.\n\nwho are you building for?",
+      "views": "11\nViews"
+    },
+    {
+      "handle": "saad_abdulgafar",
+      "index": 1,
+      "like_aria": "0 Likes. Like",
+      "repost_aria": "0 reposts. Repost",
+      "text": "real question:\n\nwhat's one app you open every single day that you wish was simpler?\n\nfor me it's chat apps. I just want to text my people. I didn't ask for channels, AI buttons and a whole shopping mall inside.",
+      "views": "18"
+    }
+  ]
 }

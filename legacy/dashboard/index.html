@@ -773,7 +773,7 @@
     function getSelectedVariant(item) {
       const variants = (item.draft_variants && item.draft_variants.length)
         ? item.draft_variants
-        : [{ label: "Option 1", angle: "Primary", text: item.text || "", tap_link: item.tap_link || "" }];
+        : [{ label: "Option 1", angle: "Raw Field Notes", text: item.text || "", tap_link: item.tap_link || "" }];
       const idx = Math.min(state.selectedVariant[item.n] || 0, variants.length - 1);
       return { variants, idx, current: variants[idx] };
     }

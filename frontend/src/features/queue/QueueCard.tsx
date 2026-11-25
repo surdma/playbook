@@ -31,7 +31,7 @@ export function QueueCard({
     : [
         {
           label: "Option 1",
-          angle: "Primary",
+          angle: "Raw Field Notes",
           text: item.text || "",
           tap_link: item.tap_link || "",
         },

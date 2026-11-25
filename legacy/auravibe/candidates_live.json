@@ -1,754 +1,1788 @@
 {
-  "scouted_at_utc": "2026-11-23T10:21:41.368118+00:00",
-  "count": 44,
+  "scouted_at_utc": "2026-11-23T21:22:47.200455+00:00",
+  "count": 99,
   "candidates": [
     {
-      "datetime": "2026-11-23T10:20:41.000Z",
-      "handle": "techbooky",
-      "is_repost": false,
-      "metrics": {
-        "like": "",
-        "reply": "",
-        "retweet": "",
-        "views": ""
-      },
-      "text": "Lagos is targeting a 6,000km fibre network and wants startups to receive 10% of public procurement. The proposals could reshape connectivity and open new opportunities for local technology companies.\n\nRead: \nhttps://\ntechbooky.com/lagos-targets-\n6000km-fibre-network-and-10-startup-procurement/\n…\n\n#Lagos #NigeriaTech #Startups",
-      "tweet_id": "2124810361035472903",
-      "url": "https://x.com/techbooky/status/2124810361035472903",
-      "user_header": "TechBooky @techbooky · 24s",
-      "source": "naija_tech",
-      "age_min": 1
-    },
-    {
-      "datetime": "2026-11-23T10:20:08.000Z",
-      "handle": "Ike_Biafra7777",
-      "is_repost": false,
-      "metrics": {
-        "like": "",
-        "reply": "",
-        "retweet": "",
-        "views": "5"
-      },
-      "text": "When you're putting up this statement also indicate who send you to issuing them. Don't link Simon Ekpa or Nnamdi Kanu to your statement as they have no interest in Nigeria election and won't tell Biafrans either to vote or abstain. INEC had already rig the election via INEC AI.",
-      "tweet_id": "2124810220585042074",
-      "url": "https://x.com/Ike_Biafra7777/status/2124810220585042074",
-      "user_header": "Ike_Biafra7777 @Ike_Biafra7777 · 57s",
-      "source": "naija_tech",
-      "age_min": 1
-    },
-    {
-      "datetime": "2026-11-23T10:18:53.000Z",
-      "handle": "maiheartisopen",
-      "is_repost": false,
-      "metrics": {
-        "like": "",
-        "reply": "1",
-        "retweet": "",
-        "views": "1"
-      },
-      "text": "When Healthcare Becomes Another Financial and Emotional Burden\nAt this point, I honestly don't know what to make of the state of healthcare in Nigeria, both in public and private hospitals.\nIn public hospitals, you are often confronted with long queues, delays,",
-      "tweet_id": "2124809908352590007",
-      "url": "https://x.com/maiheartisopen/status/2124809908352590007",
-      "user_header": "Systems Integrator, Tech Solution and a Farmer @maiheartisopen · 2m",
-      "source": "naija_tech",
-      "age_min": 2
-    },
-    {
-      "datetime": "2026-11-23T10:17:17.000Z",
-      "handle": "Mrjags__",
-      "is_repost": false,
-      "metrics": {
-        "like": "",
-        "reply": "",
-        "retweet": "",
-        "views": "4"
-      },
-      "text": "In case you want to know more about the progress and setback of President Bola Ahmed Tinubu GCFR administration, an inbuilt AI that answer you based on your questions about Nigeria President achievements, is in the City boy movement Elite app, you don't have to be member of APC",
-      "tweet_id": "2124809503950381088",
-      "url": "https://x.com/Mrjags__/status/2124809503950381088",
-      "user_header": "Rabil A JAGS @Mrjags__ · 3m",
-      "source": "naija_tech",
-      "age_min": 4
-    },
-    {
-      "datetime": "2026-11-23T10:16:59.000Z",
+      "created_at": "2026-11-23T21:20:53.705Z",
+      "display_name": "Cointelegraph",
       "handle": "Cointelegraph",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "16\n17",
-        "reply": "5",
-        "retweet": "3",
-        "views": "14K"
+        "like": 3,
+        "reply": 1,
+        "retweet": 1,
+        "views": "10K"
       },
-      "text": " INSIGHT: Robert Kiyosaki backs buying Bitcoin and Ether directly, rather than through ETFs, as a hedge against money printing and currency debasement.\n\nHe warns the next financial crash could be worse than 2008.",
-      "tweet_id": "2124809427643428925",
-      "url": "https://x.com/Cointelegraph/status/2124809427643428925",
-      "user_header": "Cointelegraph @Cointelegraph · 4m",
+      "text": "🚨 ALERT: Citadel Securities warns that current market conditions resemble 2018, citing a hawkish Fed, weakening growth outlook and rising risks surrounding AI stocks that could lead to a deeper equity market correction.",
+      "tweet_id": "2124976505428025683",
+      "url": "https://x.com/Cointelegraph/status/2124976505428025683",
       "source": "crypto_web3",
+      "age_min": 1
+    },
+    {
+      "created_at": "2026-11-23T21:18:11.162Z",
+      "display_name": "News Central TV",
+      "handle": "NewsCentralTV",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": "837"
+      },
+      "text": "Nigeria has the talent and a growing startup ecosystem.\n\nBut can stronger ties with U.S. investors unlock new opportunities for Nigerian startups to compete globally?\n\nFind out in Bridging the Atlantic: Inside the U.S.–Nigeria Commercial and Investment Partnership.\n\nShowing tomorrow at 7 PM WAT.",
+      "tweet_id": "2124975823673516470",
+      "url": "https://x.com/NewsCentralTV/status/2124975823673516470",
+      "source": "naija_tech",
       "age_min": 4
     },
     {
-      "datetime": "2026-11-23T10:16:34.000Z",
-      "handle": "LETUSGO_KAMOME",
+      "created_at": "2026-11-23T21:16:56.037Z",
+      "display_name": "PsudoMike 🇨🇦",
+      "handle": "PsudoMike",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "2",
-        "reply": "",
-        "retweet": "",
-        "views": "33"
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": "38"
       },
-      "text": "Okiemute, congratulations on reaching 7,000!!! \n\nHe sometimes leaves comments from Nigeria—he’s polite, witty, and makes me feel that positive energy that used to be common among Japanese people back in the day. That’s why I like him.",
-      "tweet_id": "2124809322094076089",
-      "url": "https://x.com/LETUSGO_KAMOME/status/2124809322094076089",
-      "user_header": "KAMOME｜海事代理士｜行政書士｜TOEIC930｜AI @LETUSGO_KAMOME · 4m",
+      "text": "Passage, Martin Basiri's startup, was meant to help foreign workers finance a move to Canada to fill skilled labour gaps. Ottawa's clampdown on international students and immigration starting in 2024 forced a pivot, and now it has bought Toronto's Kira Talent to go deeper into Show more",
+      "tweet_id": "2124975508576174495",
+      "url": "https://x.com/PsudoMike/status/2124975508576174495",
       "source": "naija_tech",
       "age_min": 5
     },
     {
-      "datetime": "2026-11-23T10:15:32.000Z",
-      "handle": "levelsio",
+      "created_at": "2026-11-23T21:15:21.852Z",
+      "display_name": "SALAHUDDEEN ⁉️",
+      "handle": "GS_ARDO",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "26",
-        "reply": "3",
-        "retweet": "2",
-        "views": "3.4K"
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": "6"
       },
-      "text": "The very kind \n@robj3d3\n and \n@tibo_maker\n have graciously donated their domain to me which was originally gifted to them by \n@daniel_nguyenx\n who registered it first \n\n \nhttps://\nBlockedForAIReply.com\n\nPlease share it with your friends and make the 𝕏 reply section human again!",
-      "tweet_id": "2124809062022095119",
-      "url": "https://x.com/levelsio/status/2124809062022095119",
-      "user_header": "@levelsio @levelsio · 5m",
-      "source": "ai_dev_seeds",
-      "age_min": 6
-    },
-    {
-      "datetime": "2026-11-23T10:13:00.000Z",
-      "handle": "pocketfing",
-      "is_repost": false,
-      "metrics": {
-        "like": "",
-        "reply": "",
-        "retweet": "",
-        "views": "3"
-      },
-      "text": " Create a Smoother Payment Journey with PocketFi!\n\nA great customer experience starts with a seamless payment process. From offering flexible payment options to ensuring secure transactions, every step matters.\n\nWith PocketFi, make payments simple, secure and hassle-free while",
-      "tweet_id": "2124808425901048044",
-      "url": "https://x.com/pocketfing/status/2124808425901048044",
-      "user_header": "PocketFi Nigeria @pocketfing · 8m",
+      "text": "Fresh from securing historic European Union intelligence-sharing and advanced counter-terrorism frameworks in Brussels the Hon. Minister of Defence Gen. Christopher Musa is clinically dismantling insurgent networks at the root, silencing malicious opposition propaganda and Show more",
+      "tweet_id": "2124975113535635533",
+      "url": "https://x.com/GS_ARDO/status/2124975113535635533",
       "source": "naija_tech",
-      "age_min": 8
+      "age_min": 7
     },
     {
-      "datetime": "2026-11-23T10:06:06.000Z",
-      "handle": "levelsio",
+      "created_at": "2026-11-23T21:13:28.746Z",
+      "display_name": "Akingbade Kayode Emmanuel",
+      "handle": "maximuskay34",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "72",
-        "reply": "9",
-        "retweet": "8",
-        "views": "7K"
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": "8"
       },
-      "text": "A big Tor flood attack today on my block list while I was sleeping\n\nAI spammers are very very very angry we're uncovering their massive spam network on X!",
-      "tweet_id": "2124806688947781738",
-      "url": "https://x.com/levelsio/status/2124806688947781738",
-      "user_header": "@levelsio @levelsio · 15m",
+      "text": "Economies do not grow from the top down; they grow from the velocity of money at the bottom.\nlook at how the UK and Canada structure their economies, the biggest difference isn't just that they have tech companies or banks—it is that their floor is high. A cleaner, a delivery Show more",
+      "tweet_id": "2124974639134675422",
+      "url": "https://x.com/maximuskay34/status/2124974639134675422",
+      "source": "naija_tech",
+      "age_min": 9
+    },
+    {
+      "created_at": "2026-11-23T21:11:07.982Z",
+      "display_name": "Theo - t3.gg",
+      "handle": "theo",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 183,
+        "reply": 22,
+        "retweet": 3,
+        "views": "6.8K"
+      },
+      "text": "I used to think this was the dumbest project ever. Agents have fundamentally changed my math. Now I’m hyped to have another real browser engine!\nLadybird is now in alpha 🐞\n\nDownloads for macOS and Linux available on our website.\n\nladybird.org/posts/alpha/",
+      "tweet_id": "2124974048728019201",
+      "url": "https://x.com/theo/status/2124974048728019201",
       "source": "ai_dev_seeds",
-      "age_min": 15
+      "age_min": 11
     },
     {
-      "datetime": "2026-11-23T10:01:32.000Z",
-      "handle": "Cointelegraph",
+      "created_at": "2026-11-23T21:05:00.627Z",
+      "display_name": "Watcher Guru",
+      "handle": "WatcherGuru",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "65",
-        "reply": "29",
-        "retweet": "7",
-        "views": "19K"
+        "like": 1319,
+        "reply": 107,
+        "retweet": 152,
+        "views": "97K"
       },
-      "text": "HODL.",
-      "tweet_id": "2124805540064928127",
-      "url": "https://x.com/Cointelegraph/status/2124805540064928127",
-      "user_header": "Cointelegraph @Cointelegraph · 19m",
+      "text": "JUST IN: 🇺🇸 $3.3 trillion added to the US stock market today.",
+      "tweet_id": "2124972507929145677",
+      "url": "https://x.com/WatcherGuru/status/2124972507929145677",
       "source": "crypto_web3",
-      "age_min": 20
+      "age_min": 17
     },
     {
-      "datetime": "2026-11-23T10:00:13.000Z",
-      "handle": "cyrilXBT",
+      "created_at": "2026-11-23T21:04:07.808Z",
+      "display_name": "Xdezigna.mp4",
+      "handle": "Xdezigna_",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "22",
-        "reply": "4",
-        "retweet": "11",
-        "views": "2.1K"
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": "7"
       },
-      "text": "   You no longer need to know Blender to create 3D models\n\nBlender’s core team distilled the whole 3D pipeline modeling, materials, lighting, and rendering into a set of 28 “Skills.”\n\nInstall the pack, then just tell Claude Code or Codex (in plain English) what you want to see.",
-      "tweet_id": "2124805207393767474",
-      "url": "https://x.com/cyrilXBT/status/2124805207393767474",
-      "user_header": "CyrilXBT @cyrilXBT · 21m",
+      "text": "Pick a city. We'll take it over for your brand.\n\nLondon? New York? Dubai? Paris? Lagos?\n\nReply with yours. We're making the next one for the city with the most replies.\n\n#AIads #Marketing\n\n(AI-made. Glow House is fictional.)",
+      "tweet_id": "2124972286390206825",
+      "url": "https://x.com/Xdezigna_/status/2124972286390206825",
+      "source": "naija_tech",
+      "age_min": 18
+    },
+    {
+      "created_at": "2026-11-23T21:03:28.868Z",
+      "display_name": "Stephanie Iniidara | AI Creator",
+      "handle": "StephanieInii",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 10,
+        "reply": 1,
+        "retweet": 4,
+        "views": "414"
+      },
+      "text": "Hello, My name is Stephanie Iniidara from Nigeria. 🇳🇬 \n\nI am Packaging Designer and an AI video creator.\n\nHire me for next project.",
+      "tweet_id": "2124972123064009125",
+      "url": "https://x.com/StephanieInii/status/2124972123064009125",
+      "source": "naija_tech",
+      "age_min": 19
+    },
+    {
+      "created_at": "2026-11-23T21:03:07.177Z",
+      "display_name": "36Mag",
+      "handle": "Somto_is_coming",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": "2"
+      },
+      "text": "So many tech-savy users here making me regret why I was born in an underprivileged country called Nigeria.\nIn case anyone is curious:\n\nWe’ve had a ~pixel-perfect world model since last year, which is critical for synthetic data generation. \n\nThe (much) smaller version of that in the car is a conditional mean-flow model, based on the recent sequence of Tesla Universal Vision Encoder",
+      "tweet_id": "2124972032085627109",
+      "url": "https://x.com/Somto_is_coming/status/2124972032085627109",
+      "source": "naija_tech",
+      "age_min": 19
+    },
+    {
+      "created_at": "2026-11-23T21:03:33.237Z",
+      "display_name": "lyra",
+      "handle": "lyraxana",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 22,
+        "reply": 1,
+        "retweet": 1,
+        "views": "1.5K"
+      },
+      "text": "Jacob actually knows his stuff when it comes to design. Starting from screenshots with image models and adding sections before handing it off to a coding agent works so well, way better than using skills trying to give the model good UI taste. Also really curious to see how their own UI model turns out. x.com/pwnies/status/…",
+      "tweet_id": "2124972141388955666",
+      "url": "https://x.com/lyraxana/status/2124972141388955666",
       "source": "backend_ai",
-      "age_min": 21
+      "age_min": 19
     },
     {
-      "datetime": "2026-11-23T09:54:08.000Z",
-      "handle": "CoinDesk",
+      "created_at": "2026-11-23T20:59:57.440Z",
+      "display_name": "SportsPredict.com",
+      "handle": "_Sportspredict",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "23",
-        "reply": "27",
-        "retweet": "3",
-        "views": "12K"
+        "like": 1,
+        "reply": 0,
+        "retweet": 0,
+        "views": "18"
       },
-      "text": "LATEST: \n@krakenfx\n's Canadian dollar order book broke down overnight, sending \n$BTC\n as low as C$24,250 ($17K) while global prices held near $58K.\n\nThe exchange confirms all trades stand and will not be unwound.",
-      "tweet_id": "2124803678414516461",
-      "url": "https://x.com/CoinDesk/status/2124803678414516461",
-      "user_header": "CoinDesk @CoinDesk · 27m",
+      "text": "We sponsored an episode of The Supercycle. It reached 1.32 million views, and many people assumed we were a sports gambling company.\n\nThe reaction gave us the clearest read yet on how the world sees forecasting, and what we need to say about it.",
+      "tweet_id": "2124971236270932367",
+      "url": "https://x.com/_Sportspredict/status/2124971236270932367",
+      "source": "naija_tech",
+      "age_min": 22
+    },
+    {
+      "created_at": "2026-11-23T21:00:27.483Z",
+      "display_name": "mirku",
+      "handle": "mirku21",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 10,
+        "reply": 1,
+        "retweet": 0,
+        "views": "437"
+      },
+      "text": "Andrej Karpathy, Research Lead at Anthropic, just shared an official tip before Fable 5.5 ships\n\nThe setup: split your workload across Opus 5.5, Sonnet 5.5, and Haiku 5.5 across parallel git worktrees, and let each model hack in an isolated directory\n\nZero branch collision Show more",
+      "tweet_id": "2124971362280206393",
+      "url": "https://x.com/mirku21/status/2124971362280206393",
+      "source": "backend_ai",
+      "age_min": 22
+    },
+    {
+      "created_at": "2026-11-23T20:59:52.886Z",
+      "display_name": "Cointelegraph",
+      "handle": "Cointelegraph",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 11,
+        "reply": 13,
+        "retweet": 5,
+        "views": "15K"
+      },
+      "text": "⚡️ UPDATE: Base is prioritizing quantum security in 2027, with its upcoming Everest upgrade laying the groundwork for quantum-resistant wallets. \n\nCreator Jesse Pollak also outlined plans to expand trading, payments, lending and AI-powered finance.",
+      "tweet_id": "2124971217169874961",
+      "url": "https://x.com/Cointelegraph/status/2124971217169874961",
       "source": "crypto_web3",
-      "age_min": 27
+      "age_min": 22
     },
     {
-      "datetime": "2026-11-23T09:53:30.000Z",
-      "handle": "im_dronnie",
+      "created_at": "2026-11-23T20:57:54.242Z",
+      "display_name": "Sonny Iroche",
+      "handle": "IrocheSonny",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "1",
-        "reply": "",
-        "retweet": "",
-        "views": "97"
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": "2"
       },
-      "text": "@yazid_ohiare\n if you wanted my attention, you have it 100%, if you have more negative things to say to me directly, i'm active and available right here, right now, let's trash everything that is actually disturbing you because it seems there's actually something wrong",
-      "tweet_id": "2124803517575565713",
-      "url": "https://x.com/im_dronnie/status/2124803517575565713",
-      "user_header": "RonnieDre | Tech Recruiter @im_dronnie · 27m",
-      "source": "home_following",
-      "age_min": 28
+      "text": "Nigeria&#8217;s power crisis threatens AI ambitions as data centres demand more electricity – Iroche",
+      "tweet_id": "2124970719541154125",
+      "url": "https://x.com/IrocheSonny/status/2124970719541154125",
+      "source": "naija_tech",
+      "age_min": 24
     },
     {
-      "datetime": "2026-11-23T09:48:07.000Z",
-      "handle": "falconhere1",
+      "created_at": "2026-11-23T20:56:11.951Z",
+      "display_name": "Sa'ad Abdulgafar",
+      "handle": "saad_abdulgafar",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "22",
-        "reply": "6",
-        "retweet": "",
-        "views": "526"
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": "11"
       },
-      "text": "holy sh*t, nobody is talking about this setup\n\nAndrej Karpathy, OpenAI co-founder now at Anthropic: \"Obsidian is the IDE; the LLM is the programmer; the wiki is the codebase.\"\n\nSources → Claude Code → Fable 5.2 → Obsidian → Lint → Knowledge That Compounds\n\nyou drop an",
-      "tweet_id": "2124802164497240287",
-      "url": "https://x.com/falconhere1/status/2124802164497240287",
-      "user_header": "falcon @falconhere1 · 33m",
+      "text": "hot take: most AI apps are built for people with fast wifi and the latest iPhone.\n\nthe average shop owner here in Nigeria? an old Android, data that runs out mid-month, and customer debts written in a notebook.\n\nthat's who I'm building for.\n\nwho are you building for?",
+      "tweet_id": "2124970290501271761",
+      "url": "https://x.com/saad_abdulgafar/status/2124970290501271761",
+      "source": "naija_tech",
+      "age_min": 26
+    },
+    {
+      "created_at": "2026-11-23T20:56:36.474Z",
+      "display_name": "Kensei",
+      "handle": "0xKense1",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 15,
+        "reply": 4,
+        "retweet": 0,
+        "views": "485"
+      },
+      "text": "THIS IS F*CKING INSANE...\n\nYou're still rigging, animating and exporting your 3D characters by hand while Claude Code and free open source tools can turn one person into an entire animation studio.\n\nOne rigs the body. One animates it. One captures the motion. One adds the Show more",
+      "tweet_id": "2124970393358475545",
+      "url": "https://x.com/0xKense1/status/2124970393358475545",
+      "source": "backend_ai",
+      "age_min": 26
+    },
+    {
+      "created_at": "2026-11-23T20:53:46.102Z",
+      "display_name": "Cooler",
+      "handle": "coolerwave",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 28,
+        "reply": 8,
+        "retweet": 3,
+        "views": "859"
+      },
+      "text": "GTA 6 made $3.8B in a day. Now it's your turn. Let 6 Grok Bots run your clip factory and make you money.",
+      "tweet_id": "2124969678766317916",
+      "url": "https://x.com/coolerwave/status/2124969678766317916",
+      "source": "backend_ai",
+      "age_min": 29
+    },
+    {
+      "created_at": "2026-11-23T20:52:29.228Z",
+      "display_name": "ALEXYZ",
+      "handle": "Alexvx_nft",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 24,
+        "reply": 3,
+        "retweet": 0,
+        "views": "242"
+      },
+      "text": "YOUR AI AGENTS JUST GOT THEIR OWN GROUP CHAT\n\nVercel dropped Board and my whole timeline is talking about it today\n\nOne shared board where agents pick up tasks, pass context and hand work to each other\n\n> Claude Code, Codex, Mastra, LangChain and others work on the same board Show more",
+      "tweet_id": "2124969356333625468",
+      "url": "https://x.com/Alexvx_nft/status/2124969356333625468",
+      "source": "backend_ai",
+      "age_min": 30
+    },
+    {
+      "created_at": "2026-11-23T20:51:17.233Z",
+      "display_name": "Seif Alsaatie",
+      "handle": "seifalsaatie",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 0,
+        "reply": 1,
+        "retweet": 0,
+        "views": "7"
+      },
+      "text": "Quick question for web designers 🤔\n\nWhich part of finding clients eats more of your week?\n\nFinding the right businesses to write to.\n\nOr writing something personal enough that they answer.\n\nCurious which one it is for you. 👇",
+      "tweet_id": "2124969054364385506",
+      "url": "https://x.com/seifalsaatie/status/2124969054364385506",
+      "source": "home_tech_founders",
+      "age_min": 31
+    },
+    {
+      "created_at": "2026-11-23T20:49:52.885Z",
+      "display_name": "Uncle C 👑",
+      "handle": "nero__c",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": "14"
+      },
+      "text": "You press person breast dem catch you in 4K you run release press statement say na AI.\nNigeria done finish Walahi 😅",
+      "tweet_id": "2124968700583592328",
+      "url": "https://x.com/nero__c/status/2124968700583592328",
+      "source": "naija_tech",
+      "age_min": 32
+    },
+    {
+      "created_at": "2026-11-23T20:49:02.970Z",
+      "display_name": "chukwuDEJI",
+      "handle": "DejiBigBag",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 13,
+        "reply": 5,
+        "retweet": 1,
+        "views": "482"
+      },
+      "text": "I spent around 5-6 hours today making a motion design on After Effects, but using scripts from Claude Code.\n\nMind you, I did not touch a single layer on AE, not even the sounds.",
+      "tweet_id": "2124968491224805728",
+      "url": "https://x.com/DejiBigBag/status/2124968491224805728",
       "source": "backend_ai",
       "age_min": 33
     },
     {
-      "datetime": "2026-11-23T09:45:00.000Z",
-      "handle": "RoundtableSpace",
+      "created_at": "2026-11-23T20:47:42.453Z",
+      "display_name": "@levelsio",
+      "handle": "levelsio",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "20",
-        "reply": "7",
-        "retweet": "",
-        "views": "14K"
+        "like": 88,
+        "reply": 19,
+        "retweet": 4,
+        "views": "10K"
       },
-      "text": "Every time a new model drops, open your messiest project in Claude Code or Codex and paste this:\n\n\"Read the whole project before you touch anything. List what's broken, duplicated, unused or slower than it needs to be, ranked by impact. Delete before you simplify, and simplify",
-      "tweet_id": "2124801378673721584",
-      "url": "https://x.com/RoundtableSpace/status/2124801378673721584",
-      "user_header": "0xMarioNawfal @RoundtableSpace · 36m",
-      "source": "backend_ai",
-      "age_min": 36
-    },
-    {
-      "datetime": "2026-11-23T09:38:17.000Z",
-      "handle": "Tech_babby",
-      "is_repost": false,
-      "metrics": {
-        "like": "10",
-        "reply": "2",
-        "retweet": "2",
-        "views": "1.5K"
-      },
-      "text": "If you plan to succeed in the Tech space in 2027, please AI to whatever you do.\n\nThe industry has changed. Let me break down a few things you should start doing",
-      "tweet_id": "2124799689870430341",
-      "url": "https://x.com/Tech_babby/status/2124799689870430341",
-      "user_header": "Tech_baby @Tech_babby · 42m",
-      "source": "home_following",
-      "age_min": 43
-    },
-    {
-      "datetime": "2026-11-23T09:30:58.000Z",
-      "handle": "Cointelegraph",
-      "is_repost": false,
-      "metrics": {
-        "like": "287\n289",
-        "reply": "53",
-        "retweet": "37",
-        "views": "26K"
-      },
-      "text": " NEW: Ripple's \n$RLUSD\n overtakes Trump's USD1 stablecoin by circulating supply, hitting a record $2.87B.",
-      "tweet_id": "2124797846427689378",
-      "url": "https://x.com/Cointelegraph/status/2124797846427689378",
-      "user_header": "Cointelegraph @Cointelegraph · 50m",
-      "source": "crypto_web3",
-      "age_min": 50
-    },
-    {
-      "datetime": "2026-11-23T09:18:51.000Z",
-      "handle": "DataChaz",
-      "is_repost": false,
-      "metrics": {
-        "like": "44",
-        "reply": "14",
-        "retweet": "16",
-        "views": "1.2K"
-      },
-      "text": "Holy sh*t  your whole team on Claude Code, with the same context.\n\nConfigure files, skills and MCP once for everyone. Pick up a teammate’s session where they left off.\n\nFREE. Open-source.\n\nSelf-host with no seat limit.\n\nRepo in thread ↓",
-      "tweet_id": "2124794799626821652",
-      "url": "https://x.com/DataChaz/status/2124794799626821652",
-      "user_header": "Charly Wargnier @DataChaz · 1h",
-      "source": "backend_ai",
-      "age_min": 62
-    },
-    {
-      "datetime": "2026-11-23T09:11:47.000Z",
-      "handle": "dhh",
-      "is_repost": false,
-      "metrics": {
-        "like": "302",
-        "reply": "40",
-        "retweet": "21",
-        "views": "12K"
-      },
-      "text": "Computers should be cool for their own sake. They should brighten your day with awesome ascii effects. Frivolous 90s demo-culture fun for everyone! \nhttps://\nyoutube.com/watch?v=TtOoLa\nnFzGw\n…",
-      "tweet_id": "2124793022508564979",
-      "url": "https://x.com/dhh/status/2124793022508564979",
-      "user_header": "DHH @dhh · 1h",
+      "text": "Now it's all fully AI agents appealing to be removed from the AI spam list \n\nYou can't make this up, it's like Moltbook 😂\nI love reading the appeals\n\nAlmost every single appeal is fully AI bot spam replies but people flat out lie about it thinking I won't actually check the appeals\n\nI check every single one of them",
+      "tweet_id": "2124968153512112447",
+      "url": "https://x.com/levelsio/status/2124968153512112447",
       "source": "ai_dev_seeds",
+      "age_min": 35
+    },
+    {
+      "created_at": "2026-11-23T20:42:10.832Z",
+      "display_name": "Kirisando",
+      "handle": "kirisando",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 10,
+        "reply": 5,
+        "retweet": 3,
+        "views": "309"
+      },
+      "text": "f*ck. Anthropic just let Claude approve pull requests\n\nthe Claude Code team, where Claude already writes most of the code, wanted everything after the pull request to move just as fast\n\ntheir answer:\n\n\"Claude can now review pull requests, fix them, and approve the ones that a Show more\nIntroducing Claude Ship (beta): Claude can review your pull requests, work on fixes, and approve the ones your team's policy allows.\n\nThe goal is to help you ship code as fast as you can write it.",
+      "tweet_id": "2124966762592850320",
+      "url": "https://x.com/kirisando/status/2124966762592850320",
+      "source": "backend_ai",
+      "age_min": 40
+    },
+    {
+      "created_at": "2026-11-23T20:40:55.889Z",
+      "display_name": "Cointelegraph",
+      "handle": "Cointelegraph",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 61,
+        "reply": 15,
+        "retweet": 5,
+        "views": "20K"
+      },
+      "text": "⚡️ SAYLOR: “We don’t need a ₿ailout.”",
+      "tweet_id": "2124966448258818319",
+      "url": "https://x.com/Cointelegraph/status/2124966448258818319",
+      "source": "crypto_web3",
+      "age_min": 41
+    },
+    {
+      "created_at": "2026-11-23T20:40:32.186Z",
+      "display_name": "m4lka",
+      "handle": "m4lkxx",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 49,
+        "reply": 6,
+        "retweet": 1,
+        "views": "512"
+      },
+      "text": "this new Anthropic paper on agent memory is f*cking gold...\n\nClaude now \"dreams\". Between sessions it rereads its own logs, fixes wrong notes and rebuilds its memory\n\nSonnet 3.7 saved 413 memory files across 225 folders and earned 1 Pokemon badge. Fable 5 kept 9 files and a Show more\nYour agent passed every test\n\nThe issue is still open\n\nA better prompt won't fix it, because the model isn't the broken part\n\nI broke down the harness, loop and graph around it: what each one owns, how they nest, and which one to fix first ↓",
+      "tweet_id": "2124966348841173044",
+      "url": "https://x.com/m4lkxx/status/2124966348841173044",
+      "source": "backend_ai",
+      "age_min": 42
+    },
+    {
+      "created_at": "2026-11-23T20:33:42.734Z",
+      "display_name": "Yumzlef",
+      "handle": "Yumzlef",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 24,
+        "reply": 5,
+        "retweet": 0,
+        "views": "366"
+      },
+      "text": "STOP HIRING LAUNCH AGENCIES. ONE TERMINAL COMMAND SPINS UP A 6-BOT SWARM THAT RUNS YOUR ENTIRE PRODUCT LAUNCH ON FULL AUTOPILOT. \n\nHere is the exact open-source GitHub stack with direct links so you can clone and wire this up tonight:\n\n1. Multi-Agent Orchestration (`Launch Lead` Show more",
+      "tweet_id": "2124964631475294558",
+      "url": "https://x.com/Yumzlef/status/2124964631475294558",
+      "source": "backend_ai",
+      "age_min": 49
+    },
+    {
+      "created_at": "2026-11-23T20:30:00.618Z",
+      "display_name": "Neha Kathare",
+      "handle": "Nehakathare",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 9,
+        "reply": 9,
+        "retweet": 0,
+        "views": "230"
+      },
+      "text": "Which is the best place for Marketing on early stage ?",
+      "tweet_id": "2124963699853271287",
+      "url": "https://x.com/Nehakathare/status/2124963699853271287",
+      "source": "home_for_you",
+      "age_min": 52
+    },
+    {
+      "created_at": "2026-11-23T20:29:32.516Z",
+      "display_name": "CoinDesk",
+      "handle": "CoinDesk",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 153,
+        "reply": 26,
+        "retweet": 43,
+        "views": "16K"
+      },
+      "text": "LATEST: Avalanche has announced a more focused strategy centered on institutional finance, productive tokenized assets and embedded payments.\n\nThe network also plans to make AVAX increasingly integral to its ecosystem by developing new mechanisms to align network incentives and drive adoption.",
+      "tweet_id": "2124963581985014179",
+      "url": "https://x.com/CoinDesk/status/2124963581985014179",
+      "source": "crypto_web3",
+      "age_min": 53
+    },
+    {
+      "created_at": "2026-11-23T20:22:53.383Z",
+      "display_name": "Omoni ✞",
+      "handle": "OmoniYBNL",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 2,
+        "reply": 0,
+        "retweet": 1,
+        "views": "37"
+      },
+      "text": "📢 APPLE MUSIC USERS, THIS ONE IS FOR YOU. Dont miss out",
+      "tweet_id": "2124961907899556028",
+      "url": "https://x.com/OmoniYBNL/status/2124961907899556028",
+      "source": "home_for_you",
+      "age_min": 59
+    },
+    {
+      "created_at": "2026-11-23T20:20:54.169Z",
+      "display_name": "Cointelegraph",
+      "handle": "Cointelegraph",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 52,
+        "reply": 25,
+        "retweet": 11,
+        "views": "22K"
+      },
+      "text": "🚨 BIG: Tokenized equities on Solana hit a record $1.8 billion in weekly spot trading volume, accounting for 43% of all onchain equities volume.",
+      "tweet_id": "2124961407879839753",
+      "url": "https://x.com/Cointelegraph/status/2124961407879839753",
+      "source": "crypto_web3",
+      "age_min": 61
+    },
+    {
+      "created_at": "2026-11-23T20:16:56.953Z",
+      "display_name": "Cointelegraph",
+      "handle": "Cointelegraph",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 113,
+        "reply": 31,
+        "retweet": 21,
+        "views": "27K"
+      },
+      "text": "🚨 ALERT: Over $600,000 in crypto was reportedly stolen from Trezor and Exodus wallets used on the same iPhone 17 Pro Max, according to an investigation by Onchain Lens.",
+      "tweet_id": "2124960412924027067",
+      "url": "https://x.com/Cointelegraph/status/2124960412924027067",
+      "source": "crypto_web3",
+      "age_min": 65
+    },
+    {
+      "created_at": "2026-11-23T20:13:04.189Z",
+      "display_name": "ClaudeDevs",
+      "handle": "ClaudeDevs",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": ""
+      },
+      "text": "Introducing Claude Ship (beta): Claude can review your pull requests, work on fixes, and approve the ones your team's policy allows.\n\nThe goal is to help you ship code as fast as you can write it.",
+      "tweet_id": "2124959436640858475",
+      "url": "https://x.com/ClaudeDevs/status/2124959436640858475",
+      "source": "backend_ai",
       "age_min": 69
     },
     {
-      "datetime": "2026-11-23T09:04:04.000Z",
-      "handle": "nobodylikesoc",
+      "created_at": "2026-11-23T20:01:02.565Z",
+      "display_name": "Justin \"Results\" French 🥷🚀",
+      "handle": "JustinRFrench",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "69",
-        "reply": "18",
-        "retweet": "50",
-        "views": "1.5K"
+        "like": 2,
+        "reply": 1,
+        "retweet": 0,
+        "views": "85"
       },
-      "text": "no cap this guy don beg 80% of Nigerians on X ",
-      "tweet_id": "2124791080206180760",
-      "url": "https://x.com/nobodylikesoc/status/2124791080206180760",
-      "user_header": "OC @nobodylikesoc · 1h",
+      "text": "Guess who’s back 🔥🥷",
+      "tweet_id": "2124956409930666433",
+      "url": "https://x.com/JustinRFrench/status/2124956409930666433",
       "source": "home_following",
-      "age_min": 77
-    },
-    {
-      "datetime": "2026-11-23T09:01:17.000Z",
-      "handle": "Cointelegraph",
-      "is_repost": false,
-      "metrics": {
-        "like": "127",
-        "reply": "62",
-        "retweet": "16",
-        "views": "28K"
-      },
-      "text": " LATEST: Pres. Trump says his support for crypto is aimed at keeping the United States ahead of China, speaking at a gala for \n$TRUMP\n memecoin holders.",
-      "tweet_id": "2124790379413131762",
-      "url": "https://x.com/Cointelegraph/status/2124790379413131762",
-      "user_header": "Cointelegraph @Cointelegraph · 1h",
-      "source": "crypto_web3",
-      "age_min": 80
-    },
-    {
-      "datetime": "2026-11-23T09:00:17.000Z",
-      "handle": "cyrilXBT",
-      "is_repost": false,
-      "metrics": {
-        "like": "57",
-        "reply": "13",
-        "retweet": "8",
-        "views": "2.8K"
-      },
-      "text": "Performance tuning specialists just got pink-slipped overnight……GitHub rolled out something so absurdly powerful it feels made up.\n\nKeep 95% of your code exactly as-is, run a single command, and suddenly your app is 116× faster.\n\nREA → Rewrite Everything in Rust → and now",
-      "tweet_id": "2124790127033827777",
-      "url": "https://x.com/cyrilXBT/status/2124790127033827777",
-      "user_header": "CyrilXBT @cyrilXBT · 1h",
-      "source": "backend_ai",
       "age_min": 81
     },
     {
-      "datetime": "2026-11-23T08:56:15.000Z",
-      "handle": "AymWatt",
+      "created_at": "2026-11-23T19:59:53.717Z",
+      "display_name": "Cointelegraph",
+      "handle": "Cointelegraph",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "35",
-        "reply": "37",
-        "retweet": "6",
-        "views": "293"
+        "like": 30,
+        "reply": 20,
+        "retweet": 8,
+        "views": "21K"
       },
-      "text": "Watching developers brainstorm hardware workflows from scratch has been glorious.\n\n​Over in the SlashVibe Discord #developersdk channel, we kicked off an open-source build bounty, and the thread is already getting active:\n\nNative Linux daemons managing local microVMs straight",
-      "tweet_id": "2124789111110111653",
-      "url": "https://x.com/AymWatt/status/2124789111110111653",
-      "user_header": "AymWatt @AymWatt · 1h",
-      "source": "backend_ai",
-      "age_min": 85
+      "text": "🔥 BIG: BNB Smart Chain recorded $261.9 million in tokenized onchain ANT trading volume in less than four days since launch, surpassing Solana, Robinhood Chain and Base.",
+      "tweet_id": "2124956121160896566",
+      "url": "https://x.com/Cointelegraph/status/2124956121160896566",
+      "source": "crypto_web3",
+      "age_min": 82
     },
     {
-      "datetime": "2026-11-23T08:51:49.000Z",
-      "handle": "ivanainai",
+      "created_at": "2026-11-23T19:54:44.245Z",
+      "display_name": "David Sacks",
+      "handle": "DavidSacks",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "22",
-        "reply": "4",
-        "retweet": "1",
-        "views": "585"
+        "like": 5439,
+        "reply": 265,
+        "retweet": 388,
+        "views": "139K"
       },
-      "text": "Gemini 4 Neon is the best deal in frontier AI right now.\n\n61 on the Artificial Analysis Intelligence Index.\n\n59 on their Coding Agent Index, one point over Opus 5.5 on max.\n\n$3 in, $15 out per million tokens.\n\nGoogle's own Carbon costs $4 and $20 and scores lower.\n\nThe mid-tier",
-      "tweet_id": "2124787994984898932",
-      "url": "https://x.com/ivanainai/status/2124787994984898932",
-      "user_header": "Ivana @ivanainai · 1h",
-      "source": "backend_ai",
-      "age_min": 89
+      "text": "This video must be AI generated. I have it on good authority that Jensen reigned at Nvidia through tirades and fear.",
+      "tweet_id": "2124954823141511238",
+      "url": "https://x.com/DavidSacks/status/2124954823141511238",
+      "source": "home_following",
+      "age_min": 88
     },
     {
-      "datetime": "2026-11-23T08:40:24.000Z",
-      "handle": "WatcherGuru",
+      "created_at": "2026-11-23T19:50:53.017Z",
+      "display_name": "DHH",
+      "handle": "dhh",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "1.4K",
-        "reply": "372",
-        "retweet": "185\n186",
-        "views": "208K"
+        "like": 409,
+        "reply": 31,
+        "retweet": 4,
+        "views": "15K"
       },
-      "text": "JUST IN:  President Trump says he supports crypto with his \n$TRUMP\n memecoin to ensure United States stays ahead of China.",
-      "tweet_id": "2124785124071899362",
-      "url": "https://x.com/WatcherGuru/status/2124785124071899362",
-      "user_header": "Watcher Guru @WatcherGuru · 1h",
+      "text": "My first computer was an Amstrad 464. My youngest boy's first desktop has an NVIDIA 5080. Passing on the passion with neon dynasty vibes!",
+      "tweet_id": "2124953853300773127",
+      "url": "https://x.com/dhh/status/2124953853300773127",
+      "source": "ai_dev_seeds",
+      "age_min": 91
+    },
+    {
+      "created_at": "2026-11-23T19:50:57.825Z",
+      "display_name": "Cointelegraph",
+      "handle": "Cointelegraph",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 23,
+        "reply": 11,
+        "retweet": 6,
+        "views": "22K"
+      },
+      "text": "How much real demand is there for tokenized stocks? And how do institutions really feel about crypto?\n\nDr. Han (@Han_Gate), founder of @Gate, takes the tough questions from @itsciaranlyons, live at Digital Assets Summit 2026 London (@blockchaindas). TRADESECRETS\n\n0:00 Intro\n0:50 Show more",
+      "tweet_id": "2124953873467248967",
+      "url": "https://x.com/Cointelegraph/status/2124953873467248967",
+      "source": "crypto_web3",
+      "age_min": 91
+    },
+    {
+      "created_at": "2026-11-23T19:46:40.525Z",
+      "display_name": "praise john",
+      "handle": "praisejohnn",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 2889,
+        "reply": 179,
+        "retweet": 313,
+        "views": "87K"
+      },
+      "text": "Sweet tooth, sweeter presence 🍦..",
+      "tweet_id": "2124952794272518258",
+      "url": "https://x.com/praisejohnn/status/2124952794272518258",
+      "source": "home_following",
+      "age_min": 96
+    },
+    {
+      "created_at": "2026-11-23T19:40:55.138Z",
+      "display_name": "Cointelegraph",
+      "handle": "Cointelegraph",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 67,
+        "reply": 14,
+        "retweet": 16,
+        "views": "26K"
+      },
+      "text": "🚨 NEW: The EU proposes its 22nd sanctions package against Russia, targeting crypto platforms and around 60 Russian banks.\n\n“We are striking harder at Russia’s ways to finance its war,” said Ursula von der Leyen.\n\nAll 27 member states still need to sign off.",
+      "tweet_id": "2124951345614450910",
+      "url": "https://x.com/Cointelegraph/status/2124951345614450910",
       "source": "crypto_web3",
       "age_min": 101
     },
     {
-      "datetime": "2026-11-23T08:38:57.000Z",
-      "handle": "Md_Thowfi16",
+      "created_at": "2026-11-23T19:38:54.385Z",
+      "display_name": "D3VID 🐢",
+      "handle": "DurkioWiz_",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "15",
-        "reply": "10",
-        "retweet": "1",
-        "views": "360"
+        "like": 2409,
+        "reply": 81,
+        "retweet": 260,
+        "views": "66K"
       },
-      "text": "Day 1/100 #Molades100Days \n\nI turned designers' daily math into a video game.\n\nPIXELSMITH: px→rem, contrast, type scales, ratios & grids. Earn XP, unlock quests, slay a low-contrast boss.\n\nBuilt with Claude Code + 8bitcn\n \nhttps://\npixelsmith-calc.vercel.app \n\n\n@rajatpatel2113\n \n@shaihq_",
-      "tweet_id": "2124784758995792128",
-      "url": "https://x.com/Md_Thowfi16/status/2124784758995792128",
-      "user_header": "Thowfi @Md_Thowfi16 · 1h",
-      "source": "backend_ai",
-      "age_min": 102
+      "text": "Davido just dey throw steps as he drove home with his New Gwagon Brabus worth $2.1M, IsrealDMW wan finish OBO with hyping 🙆‍♂️😂😂",
+      "tweet_id": "2124950839139910136",
+      "url": "https://x.com/DurkioWiz_/status/2124950839139910136",
+      "source": "home_for_you",
+      "age_min": 103
     },
     {
-      "datetime": "2026-11-23T08:35:00.000Z",
-      "handle": "TekonBurns",
+      "created_at": "2026-11-23T19:33:35.475Z",
+      "display_name": "DHH",
+      "handle": "dhh",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "27",
-        "reply": "6",
-        "retweet": "1",
-        "views": "1.9K"
+        "like": 2404,
+        "reply": 127,
+        "retweet": 69,
+        "views": "71K"
       },
-      "text": " Claude code users !!\n\nYou can now auto-fix wasted token burn right inside /usage.\n\nPress f in v2.1.305+ and Claude Code applies fixes like /effort high, while a new Prompt cache line tracks hit rate, misses, and likely cause.\n\nClaude Code cost docs: \nhttps://\ncode.claude.com/docs/en/costs.\nmd\n…",
-      "tweet_id": "2124783762647253405",
-      "url": "https://x.com/TekonBurns/status/2124783762647253405",
-      "user_header": "Tekon Burns @TekonBurns · 1h",
-      "source": "backend_ai",
-      "age_min": 106
+      "text": "I don't know how long the largesse with Gemini 4 Neon is going to last, but I literally had it running across 6 computers today as I was optimizing for machines across Intel, AMD, and NVIDIA. I didn't exhaust the session window once. Token overload! So good.",
+      "tweet_id": "2124949501534171477",
+      "url": "https://x.com/dhh/status/2124949501534171477",
+      "source": "ai_dev_seeds",
+      "age_min": 109
     },
     {
-      "datetime": "2026-11-23T08:30:58.000Z",
-      "handle": "Cointelegraph",
+      "created_at": "2026-11-23T19:32:00.221Z",
+      "display_name": "Manchester United",
+      "handle": "ManUtd",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "284",
-        "reply": "112",
-        "retweet": "39",
-        "views": "38K"
+        "like": 3951,
+        "reply": 353,
+        "retweet": 458,
+        "views": "187K"
       },
-      "text": " INSIGHT: Bloomberg analyst Mike McGlone warns crypto could face an NFT-style collapse, with \n$BTC\n potentially falling to $10,000.\n\nHe predicts the \"everything bubble\" will burst, dragging down US stocks, gold and commodities.",
-      "tweet_id": "2124782748577530232",
-      "url": "https://x.com/Cointelegraph/status/2124782748577530232",
-      "user_header": "Cointelegraph @Cointelegraph · 1h",
-      "source": "crypto_web3",
+      "text": "🇵🇹 Lisbon lies in wait on Wednesday.",
+      "tweet_id": "2124949102010286422",
+      "url": "https://x.com/ManUtd/status/2124949102010286422",
+      "source": "home_following",
       "age_min": 110
     },
     {
-      "datetime": "2026-11-23T08:19:15.000Z",
-      "handle": "Belbeljum",
+      "created_at": "2026-11-23T19:25:50.631Z",
+      "display_name": "Gloria Ester",
+      "handle": "GloriaEstezmzr",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "5",
-        "reply": "2",
-        "retweet": "3",
-        "views": "300"
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": "11"
       },
-      "text": "Guess the country ",
-      "tweet_id": "2124779798342070549",
-      "url": "https://x.com/Belbeljum/status/2124779798342070549",
-      "user_header": "Jumoke @Belbeljum · 2h",
+      "text": "What founders get wrong about a first website is thinking it is finished at launch. A short, honest reply within the hour is worth more than a long one on Friday.\n\nFreelance web developer here. Websites, web apps, apps. Follow me for more.",
+      "tweet_id": "2124947551837421589",
+      "url": "https://x.com/GloriaEstezmzr/status/2124947551837421589",
       "source": "home_following",
-      "age_min": 122
+      "age_min": 116
     },
     {
-      "datetime": "2026-11-23T08:09:06.000Z",
-      "handle": "Cointelegraph",
+      "created_at": "2026-11-23T19:18:50.755Z",
+      "display_name": "@levelsio",
+      "handle": "levelsio",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "192",
-        "reply": "62",
-        "retweet": "49",
-        "views": "36K"
+        "like": 105,
+        "reply": 31,
+        "retweet": 3,
+        "views": "28K"
       },
-      "text": " ALERT: \"MoldyRoost\" malware targets iPhones across 47+ countries using 480+ malicious ad domains to steal crypto wallet seed phrases, passwords and messages, according to Confiant.",
-      "tweet_id": "2124777244123910451",
-      "url": "https://x.com/Cointelegraph/status/2124777244123910451",
-      "user_header": "Cointelegraph @Cointelegraph · 2h",
-      "source": "crypto_web3",
-      "age_min": 132
+      "text": "For my 🇧🇷 Brazil house I need to get a guy to come do the electric wiring etc\n\nI also wanna have Home Assistant working\n\nIn Portugal the house came with KNX, then I bought a little box that made KNX work with Home Assistant, but KNX seems like a European system only\n\nWhat system do you suggest for Brazil? Any companies that are legit? This would be in Parana\n\nEssential it works with @home_assistant",
+      "tweet_id": "2124945790749851680",
+      "url": "https://x.com/levelsio/status/2124945790749851680",
+      "source": "ai_dev_seeds",
+      "age_min": 123
     },
     {
-      "datetime": "2026-11-23T07:58:07.000Z",
-      "handle": "TrendingEx",
+      "created_at": "2026-11-23T18:59:26.088Z",
+      "display_name": "Instablog9ja",
+      "handle": "instablog9ja",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "21",
-        "reply": "15",
-        "retweet": "8",
-        "views": "6K"
+        "like": 378,
+        "reply": 36,
+        "retweet": 30,
+        "views": "55K"
       },
-      "text": "“If I’m not on the ballot in 2027, it will be a coronation for Tinubu.”\n\n— Atiku Abubakar",
-      "tweet_id": "2124774480325275761",
-      "url": "https://x.com/TrendingEx/status/2124774480325275761",
-      "user_header": "Trending Explained @TrendingEx · 2h",
-      "source": "home_following",
+      "text": "Man blocks girlfriend after she advises him to downgrade his lifestyle following rent increase from ₦800,000 to ₦1.5m\n\nA man has reportedly blocked his girlfriend after his landlord increased his rent from ₦800,000 to ₦1.5 million. \n\nAccording to his friend, he was ready to Show more",
+      "tweet_id": "2124940905782378721",
+      "url": "https://x.com/instablog9ja/status/2124940905782378721",
+      "source": "home_for_you",
       "age_min": 143
     },
     {
-      "datetime": "2026-11-23T07:37:10.000Z",
-      "handle": "WuBlockchain",
+      "created_at": "2026-11-23T18:40:36.355Z",
+      "display_name": "@levelsio",
+      "handle": "levelsio",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "47",
-        "reply": "35",
-        "retweet": "12",
-        "views": "13K"
+        "like": 342,
+        "reply": 24,
+        "retweet": 14,
+        "views": "25K"
       },
-      "text": "Darkfost: Binance Bitcoin Open Interest Drops Nearly 40%, Marking the Largest Dollar-Denominated Deleveraging in Bitcoin's History\n\nCryptoQuant analyst Darkfost said Binance's Bitcoin open interest has fallen by nearly $4.5 billion over the past year and remains down nearly 40%.",
-      "tweet_id": "2124769211507757462",
-      "url": "https://x.com/WuBlockchain/status/2124769211507757462",
-      "user_header": "Wu Blockchain @WuBlockchain · 2h",
-      "source": "crypto_web3",
-      "age_min": 164
-    },
-    {
-      "datetime": "2026-11-23T07:30:59.000Z",
-      "handle": "Cointelegraph",
-      "is_repost": false,
-      "metrics": {
-        "like": "88",
-        "reply": "52",
-        "retweet": "23",
-        "views": "30K"
-      },
-      "text": " TODAY: Only 8.2% of the $49.6B in tokenized assets is deployed in DeFi, which leaves about $45.5B unused onchain, per Token Terminal.",
-      "tweet_id": "2124767651691950511",
-      "url": "https://x.com/Cointelegraph/status/2124767651691950511",
-      "user_header": "Cointelegraph @Cointelegraph · 2h",
-      "source": "crypto_web3",
-      "age_min": 170
-    },
-    {
-      "datetime": "2026-11-23T05:04:17.000Z",
-      "handle": "swyx",
-      "is_repost": false,
-      "metrics": {
-        "like": "103",
-        "reply": "63",
-        "retweet": "4",
-        "views": "15K"
-      },
-      "text": "incredible founder journey breakdown from founding to acquisition complete with regrets and advice. not enough founders document this! please do, it saves others potentially a lot of pain\n\nhighlights \n- \n@theallinpod\n top ticking saas market\n- IP assignment woes\n- do not brag about",
-      "tweet_id": "2124730733147390347",
-      "url": "https://x.com/swyx/status/2124730733147390347",
-      "user_header": "swyx @swyx · 5h",
+      "text": "Makers vs. Managers\nThere are two types of people. Those who create & do things (Jensen Huang), and those who play an imitative role in a performative game &, on the occasion, execute things.\nBut Markets figured it out.",
+      "tweet_id": "2124936167338791403",
+      "url": "https://x.com/levelsio/status/2124936167338791403",
       "source": "ai_dev_seeds",
-      "age_min": 317
+      "age_min": 162
     },
     {
-      "datetime": "2026-11-23T02:52:28.000Z",
-      "handle": "WatcherGuru",
+      "created_at": "2026-11-23T18:40:29.298Z",
+      "display_name": "Google for Developers",
+      "handle": "googledevs",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "2.4K",
-        "reply": "217",
-        "retweet": "245",
-        "views": "388K"
+        "like": 285,
+        "reply": 11,
+        "retweet": 32,
+        "views": "18K"
       },
-      "text": "JUST IN:  Alice Huang had contact with China's top spy agency during affair with former Nvidia \n$NVDA\n CEO Jensen Huang.",
-      "tweet_id": "2124697562191888456",
-      "url": "https://x.com/WatcherGuru/status/2124697562191888456",
-      "user_header": "Watcher Guru @WatcherGuru · 7h",
-      "source": "home_following",
-      "age_min": 449
+      "text": "New in the Gemini API: Native file slicing controls 📄✂️\n\nPass dense PDFs, Office & OpenDocument files, audio, and video directly to Gemini 4 models, and slice just the pages, cells, or timestamps you need server-side.\n—  Upload once via the Files API, slice across turns\n—  Skim Show more",
+      "tweet_id": "2124936137739542604",
+      "url": "https://x.com/googledevs/status/2124936137739542604",
+      "source": "ai_dev_seeds",
+      "age_min": 162
     },
     {
-      "datetime": "2026-11-23T00:55:49.000Z",
+      "created_at": "2026-11-23T18:26:00.160Z",
+      "display_name": "ThePrimeagen",
       "handle": "ThePrimeagen",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "305",
-        "reply": "35",
-        "retweet": "6",
-        "views": "26K"
+        "like": 107,
+        "reply": 13,
+        "retweet": 0,
+        "views": "10K"
       },
-      "text": "Example. Adding web testing from my phone for my Odin application at home\n\nI just started with simple task, realize it's closer to two, now I develop with a couple different ideas here",
-      "tweet_id": "2124668208091107333",
-      "url": "https://x.com/ThePrimeagen/status/2124668208091107333",
-      "user_header": "ThePrimeagen @ThePrimeagen · 9h",
+      "text": "Streaming my Odin application from South Dakota to my phone in Houston...\n\nReal time touching and everything, crazy",
+      "tweet_id": "2124932492310544722",
+      "url": "https://x.com/ThePrimeagen/status/2124932492310544722",
       "source": "ai_dev_seeds",
-      "age_min": 565
+      "age_min": 176
     },
     {
-      "datetime": "2026-11-23T00:47:46.000Z",
-      "handle": "theo",
+      "created_at": "2026-11-23T18:25:38.867Z",
+      "display_name": "Minister of Jobs",
+      "handle": "emmanuelbasy",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "1.5K",
-        "reply": "248",
-        "retweet": "65",
-        "views": "114K"
+        "like": 27,
+        "reply": 0,
+        "retweet": 0,
+        "views": "4.1K"
       },
-      "text": "Open weight models have never been so behind. At this point, I'm not sure they can catch up.\n\nI'm sure this video will be received well and nobody will hate me for posting it.",
-      "tweet_id": "2124666181147881504",
-      "url": "https://x.com/theo/status/2124666181147881504",
-      "user_header": "Theo - t3.gg @theo · 9h",
+      "text": "Apply for over 20 global remote software engineering roles\n\nUse the link below to apply\njobs.ashbyhq.com/supabase\nI have 20 remote software engineering roles. Salary in USD. Posting all today!",
+      "tweet_id": "2124932403001233691",
+      "url": "https://x.com/emmanuelbasy/status/2124932403001233691",
+      "source": "home_following",
+      "age_min": 177
+    },
+    {
+      "created_at": "2026-11-23T18:22:28.860Z",
+      "display_name": "GitHub",
+      "handle": "github",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 181,
+        "reply": 20,
+        "retweet": 17,
+        "views": "19K"
+      },
+      "text": "GitHub now recognizes ACCESSIBILITY.md files on repo overview pages. Now your project can document its accessibility goals and expectations.\n\nHere's the guidance so you can get started ⬇️",
+      "tweet_id": "2124931606054101489",
+      "url": "https://x.com/github/status/2124931606054101489",
+      "source": "home_following",
+      "age_min": 180
+    },
+    {
+      "created_at": "2026-11-23T18:21:35.039Z",
+      "display_name": "Trending Explained",
+      "handle": "TrendingEx",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 138,
+        "reply": 11,
+        "retweet": 96,
+        "views": "23K"
+      },
+      "text": "NDC youth coordinator murdered in Ughelli, Delta State\nJust In: NDC youth coordinator, Umukoro Efemena and three others have been shot dead by political thugs attempting to assassinate Senator Ovie Omo Agege in Udere, Ugheli Delta State. “It’s Omo Agege we want to kill. It’s Omo Agege we want to kill.” The attackers sang.",
+      "tweet_id": "2124931380312256675",
+      "url": "https://x.com/TrendingEx/status/2124931380312256675",
+      "source": "home_following",
+      "age_min": 181
+    },
+    {
+      "created_at": "2026-11-23T18:03:05.562Z",
+      "display_name": "Trending Explained",
+      "handle": "TrendingEx",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": ""
+      },
+      "text": "Just In: NDC youth coordinator, Umukoro Efemena and three others have been shot dead by political thugs attempting to assassinate Senator Ovie Omo Agege in Udere, Ugheli Delta State. “It’s Omo Agege we want to kill. It’s Omo Agege we want to kill.” The attackers sang.",
+      "tweet_id": "2124926726828372181",
+      "url": "https://x.com/TrendingEx/status/2124926726828372181",
+      "source": "home_following",
+      "age_min": 199
+    },
+    {
+      "created_at": "2026-11-23T17:54:52.635Z",
+      "display_name": "DAMI FOREIGN🥶",
+      "handle": "TheDamiForeign",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 326,
+        "reply": 38,
+        "retweet": 58,
+        "views": "7.9K"
+      },
+      "text": "Bro! Fine girls Dey this world mehn!😩",
+      "tweet_id": "2124924659342647794",
+      "url": "https://x.com/TheDamiForeign/status/2124924659342647794",
+      "source": "home_for_you",
+      "age_min": 207
+    },
+    {
+      "created_at": "2026-11-23T17:46:29.355Z",
+      "display_name": "Concord AI",
+      "handle": "GetConcordAI",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": "16"
+      },
+      "text": "wow levels is hating on ai replies but it just reflects the reality of work right now - everyone's agents is just sending each other messages via their human",
+      "tweet_id": "2124922548433678706",
+      "url": "https://x.com/GetConcordAI/status/2124922548433678706",
+      "source": "home_for_you",
+      "age_min": 216
+    },
+    {
+      "created_at": "2026-11-23T17:44:50.438Z",
+      "display_name": "OpenAI",
+      "handle": "OpenAI",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 3540,
+        "reply": 401,
+        "retweet": 368,
+        "views": "425K"
+      },
+      "text": "Through our new program OpenWorks, we fund local AI experts to help small businesses develop the tools and skills they need to grow their own business, at no cost to them.\n\nWe invite AI experts who love teaching others and small business owners who want to learn to implement AI to join us at openai.com/openworks.\ntwo months ago, i joined @OpenAI. today, we launch openworks.\n\nwe fund local AI experts to work alongside small businesses at no cost to owners.\n\njoin us. openai.com/openworks",
+      "tweet_id": "2124922133545714160",
+      "url": "https://x.com/OpenAI/status/2124922133545714160",
       "source": "ai_dev_seeds",
-      "age_min": 573
+      "age_min": 217
     },
     {
-      "datetime": "2026-11-22T21:42:40.000Z",
-      "handle": "elonmusk",
+      "created_at": "2026-11-23T17:34:49.346Z",
+      "display_name": "ok",
+      "handle": "okey_amy",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "50K",
-        "reply": "8.2K",
-        "retweet": "6.3K",
-        "views": "5.4M"
+        "like": 3,
+        "reply": 2,
+        "retweet": 0,
+        "views": "53"
       },
-      "text": "Consciousness is either an illusion or ubiquitous on a gradient. \n\nDifficult to argue that carbon is conscious, but silicon is not.",
-      "tweet_id": "2124619599882920139",
-      "url": "https://x.com/elonmusk/status/2124619599882920139",
-      "user_header": "Elon Musk @elonmusk · 12h",
-      "source": "home_following",
-      "age_min": 759
+      "text": "don't rewrite it in rust. rewrite the 5% that's slow. fast-anything profiles your python/node/ruby, has your coding agent port the hot functions, proves they behave the same. 3k stars. claude code plugin. mcp server. the rust rewrite fantasy dies here",
+      "tweet_id": "2124919612383093246",
+      "url": "https://x.com/okey_amy/status/2124919612383093246",
+      "source": "home_tech_founders",
+      "age_min": 227
     },
     {
-      "datetime": "2026-11-22T17:30:00.000Z",
-      "handle": "jubileemedia",
+      "created_at": "2026-11-23T17:22:57.691Z",
+      "display_name": "jake 🗺️",
+      "handle": "jakeottiger",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "3.7K",
-        "reply": "298",
-        "retweet": "242",
-        "views": "465K"
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": ""
       },
-      "text": "Blaire White and Blossom discuss trans women in sports #transgender #lgbtqia #sports #surrounded #jubilee \n@BlaireWhite",
-      "tweet_id": "2124556011759706592",
-      "url": "https://x.com/jubileemedia/status/2124556011759706592",
-      "user_header": "Jubilee @jubileemedia · 16h",
-      "source": "home_following",
-      "age_min": 1011
+      "text": "two months ago, i joined @OpenAI. today, we launch openworks.\n\nwe fund local AI experts to work alongside small businesses at no cost to owners.\n\njoin us. openai.com/openworks",
+      "tweet_id": "2124916627485434127",
+      "url": "https://x.com/jakeottiger/status/2124916627485434127",
+      "source": "ai_dev_seeds",
+      "age_min": 239
     },
     {
-      "datetime": "2026-11-22T09:54:53.000Z",
-      "handle": "Hanoji02",
+      "created_at": "2026-11-23T17:19:16.891Z",
+      "display_name": "Edison",
+      "handle": "Edison1HQ",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "1",
-        "reply": "4",
-        "retweet": "",
+        "like": 2393,
+        "reply": 40,
+        "retweet": 255,
+        "views": "97K"
+      },
+      "text": "When I die, bury me in a Jensen Huang jacket. I might just come back.",
+      "tweet_id": "2124915701383352752",
+      "url": "https://x.com/Edison1HQ/status/2124915701383352752",
+      "source": "home_for_you",
+      "age_min": 243
+    },
+    {
+      "created_at": "2026-11-23T17:04:37.152Z",
+      "display_name": "DHH",
+      "handle": "dhh",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 3112,
+        "reply": 63,
+        "retweet": 99,
+        "views": "36K"
+      },
+      "text": "RETURN OF THE KING! 👑\nNVIDIA Board reinstates Jensen Huang as President, CEO and Board Director.\n\nRead the release: nvidianews.nvidia.com/news/nvidia-bo…",
+      "tweet_id": "2124912011490508872",
+      "url": "https://x.com/dhh/status/2124912011490508872",
+      "source": "ai_dev_seeds",
+      "age_min": 258
+    },
+    {
+      "created_at": "2026-11-23T16:40:50.636Z",
+      "display_name": "Minister of Jobs",
+      "handle": "emmanuelbasy",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": ""
+      },
+      "text": "I have 20 remote software engineering roles. Salary in USD. Posting all today!",
+      "tweet_id": "2124906028248576266",
+      "url": "https://x.com/emmanuelbasy/status/2124906028248576266",
+      "source": "home_following",
+      "age_min": 281
+    },
+    {
+      "created_at": "2026-11-23T16:01:19.386Z",
+      "display_name": "ThePrimeagen",
+      "handle": "ThePrimeagen",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": ""
+      },
+      "text": "Streaming my Odin application from South Dakota to my phone in Houston...\n\nReal time touching and everything, crazy",
+      "tweet_id": "2124896082505138680",
+      "url": "https://x.com/ThePrimeagen/status/2124896082505138680",
+      "source": "ai_dev_seeds",
+      "age_min": 321
+    },
+    {
+      "created_at": "2026-11-23T15:59:47.359Z",
+      "display_name": "Ladybird",
+      "handle": "ladybirdbrowser",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": ""
+      },
+      "text": "Ladybird is now in alpha 🐞\n\nDownloads for macOS and Linux available on our website.\n\nladybird.org/posts/alpha/",
+      "tweet_id": "2124895696516202969",
+      "url": "https://x.com/ladybirdbrowser/status/2124895696516202969",
+      "source": "ai_dev_seeds",
+      "age_min": 322
+    },
+    {
+      "created_at": "2026-11-23T15:36:46.712Z",
+      "display_name": "Roger",
+      "handle": "Ruggi005",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 1,
+        "reply": 2,
+        "retweet": 0,
+        "views": "24"
+      },
+      "text": "Name one everyday app or website you still feel lost in, even after years of using it. Mine is the Windows settings menu.",
+      "tweet_id": "2124889905662771367",
+      "url": "https://x.com/Ruggi005/status/2124889905662771367",
+      "source": "home_tech_founders",
+      "age_min": 346
+    },
+    {
+      "created_at": "2026-11-23T15:23:15.292Z",
+      "display_name": "Nassim Nicholas Taleb",
+      "handle": "nntaleb",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": ""
+      },
+      "text": "There are two types of people. Those who create & do things (Jensen Huang), and those who play an imitative role in a performative game &, on the occasion, execute things.\nBut Markets figured it out.",
+      "tweet_id": "2124886502320517448",
+      "url": "https://x.com/nntaleb/status/2124886502320517448",
+      "source": "ai_dev_seeds",
+      "age_min": 359
+    },
+    {
+      "created_at": "2026-11-23T14:50:38.322Z",
+      "display_name": "Lagos Blockchain Week",
+      "handle": "LagosBlockWeek",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 6,
+        "reply": 0,
+        "retweet": 2,
+        "views": "89"
+      },
+      "text": "No Lagos Blockchain Week without the women! 💚\n\nMonday shout-out to the amazing women who joined our last edition.\n\nWe gather again THIS WEEK, 27–28 November!\n\nTag a woman who should be in the room.\n\n🎟️ lagosblockchainweek.ng\n\n#LBW2026 #WomenInBlockchain",
+      "tweet_id": "2124878294193668282",
+      "url": "https://x.com/LagosBlockWeek/status/2124878294193668282",
+      "source": "home_following",
+      "age_min": 392
+    },
+    {
+      "created_at": "2026-11-23T14:42:10.703Z",
+      "display_name": "Watcher Guru",
+      "handle": "WatcherGuru",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 9544,
+        "reply": 424,
+        "retweet": 1386,
+        "views": "772K"
+      },
+      "text": "JUST IN: 🇺🇸 Over $3,000,000,000,000 added to the US stock market in the first 10 minutes of trading today.",
+      "tweet_id": "2124876165085368518",
+      "url": "https://x.com/WatcherGuru/status/2124876165085368518",
+      "source": "home_for_you",
+      "age_min": 400
+    },
+    {
+      "created_at": "2026-11-23T14:25:32.171Z",
+      "display_name": "ADEWALE ADELEKE",
+      "handle": "ChairmanHKN",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 722,
+        "reply": 29,
+        "retweet": 49,
+        "views": "19K"
+      },
+      "text": "God is good🙏🏾\nBREAKING: Nvidia reinstates Jensen Huang as CEO and President\n\nNvidia surges nearly $300,000,000,000.00",
+      "tweet_id": "2124871976938512511",
+      "url": "https://x.com/ChairmanHKN/status/2124871976938512511",
+      "source": "home_following",
+      "age_min": 417
+    },
+    {
+      "created_at": "2026-11-23T14:21:41.975Z",
+      "display_name": "Jyoti Rawat Tech",
+      "handle": "jyotirawattech",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 1,
+        "reply": 1,
+        "retweet": 0,
+        "views": "48"
+      },
+      "text": "Forward-deployed engineer roles keep showing up in my feed this week. Mostly AI companies that need someone sitting with the customer, making the product actually work inside their setup.\n\nThat part sounds familiar. In embedded work I spent way more time working out what a board Show more",
+      "tweet_id": "2124871011426582996",
+      "url": "https://x.com/jyotirawattech/status/2124871011426582996",
+      "source": "home_tech_founders",
+      "age_min": 421
+    },
+    {
+      "created_at": "2026-11-23T14:01:04.711Z",
+      "display_name": "Kalshi",
+      "handle": "Kalshi",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": ""
+      },
+      "text": "BREAKING: Nvidia reinstates Jensen Huang as CEO and President\n\nNvidia surges nearly $300,000,000,000.00",
+      "tweet_id": "2124865821965165035",
+      "url": "https://x.com/Kalshi/status/2124865821965165035",
+      "source": "home_following",
+      "age_min": 441
+    },
+    {
+      "created_at": "2026-11-23T13:58:03.139Z",
+      "display_name": "NVIDIA Newsroom",
+      "handle": "nvidianewsroom",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": ""
+      },
+      "text": "NVIDIA Board reinstates Jensen Huang as President, CEO and Board Director.\n\nRead the release: nvidianews.nvidia.com/news/nvidia-bo…",
+      "tweet_id": "2124865060397019480",
+      "url": "https://x.com/nvidianewsroom/status/2124865060397019480",
+      "source": "ai_dev_seeds",
+      "age_min": 444
+    },
+    {
+      "created_at": "2026-11-23T13:47:36.502Z",
+      "display_name": "DAMI FOREIGN🥶",
+      "handle": "TheDamiForeign",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 4446,
+        "reply": 182,
+        "retweet": 380,
+        "views": "98K"
+      },
+      "text": "Olamide is the Only Nigerian artiste without a baby mama. his wife is really lucky that he doesn’t cheat❤️",
+      "tweet_id": "2124862432090681840",
+      "url": "https://x.com/TheDamiForeign/status/2124862432090681840",
+      "source": "home_following",
+      "age_min": 455
+    },
+    {
+      "created_at": "2026-11-23T13:21:28.319Z",
+      "display_name": "Polymarket",
+      "handle": "Polymarket",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 6849,
+        "reply": 280,
+        "retweet": 508,
+        "views": "293K"
+      },
+      "text": "JUST IN: Anthropic President Daniela Amodei, 39, becomes the youngest woman on the Forbes 400, with an estimated net worth of $21.2 billion.",
+      "tweet_id": "2124855854654738917",
+      "url": "https://x.com/Polymarket/status/2124855854654738917",
+      "source": "home_for_you",
+      "age_min": 481
+    },
+    {
+      "created_at": "2026-11-23T13:11:38.988Z",
+      "display_name": "@levelsio",
+      "handle": "levelsio",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": ""
+      },
+      "text": "I love reading the appeals\n\nAlmost every single appeal is fully AI bot spam replies but people flat out lie about it thinking I won't actually check the appeals\n\nI check every single one of them",
+      "tweet_id": "2124853382821356015",
+      "url": "https://x.com/levelsio/status/2124853382821356015",
+      "source": "ai_dev_seeds",
+      "age_min": 491
+    },
+    {
+      "created_at": "2026-11-23T12:50:42.866Z",
+      "display_name": "KV",
+      "handle": "notkvtwts",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 1975,
+        "reply": 58,
+        "retweet": 114,
+        "views": "351K"
+      },
+      "text": "the 10 youngest self-made billionaires on earth right now.\n\nevery single one of them built in AI or prediction markets.\n\nthis is the era of young billionaires and it's just getting started.",
+      "tweet_id": "2124848114263544130",
+      "url": "https://x.com/notkvtwts/status/2124848114263544130",
+      "source": "home_following",
+      "age_min": 512
+    },
+    {
+      "created_at": "2026-11-23T12:35:27.997Z",
+      "display_name": "Watcher Guru",
+      "handle": "WatcherGuru",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 7032,
+        "reply": 547,
+        "retweet": 772,
+        "views": "848K"
+      },
+      "text": "JUST IN: 🇬🇧 UK to ban crypto exchanges from trading on their own platforms starting October 2027.",
+      "tweet_id": "2124844277025095681",
+      "url": "https://x.com/WatcherGuru/status/2124844277025095681",
+      "source": "home_following",
+      "age_min": 527
+    },
+    {
+      "created_at": "2026-11-23T11:25:16.626Z",
+      "display_name": "Seif Alsaatie",
+      "handle": "seifalsaatie",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 0,
+        "reply": 2,
+        "retweet": 0,
+        "views": "29"
+      },
+      "text": "The most productive looking thing a founder can do is redesign their own landing page.\n\nNew font.\nNew headline.\nNew screenshots.\n\nIt feels like progress all week.\n\nMeanwhile nobody new has seen the product.\n\nPicture the same week spent writing to twenty people who might need it. Show more",
+      "tweet_id": "2124826613254603134",
+      "url": "https://x.com/seifalsaatie/status/2124826613254603134",
+      "source": "home_tech_founders",
+      "age_min": 597
+    },
+    {
+      "created_at": "2026-11-23T10:27:11.580Z",
+      "display_name": "Z.ai",
+      "handle": "Zai_org",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 11452,
+        "reply": 532,
+        "retweet": 1710,
+        "views": "804K"
+      },
+      "text": "Introducing GLM-5.4: Generalized Coding with Our First Loop Transformer.\n\n- Loops existing layers in the GLM-5 base model for deeper reasoning\n- Pushes beyond traditional coding to video, games, 3D shaders, and CAD modeling\n- Adds vision capabilities for stronger visual coding\n\nAPI access will open after safety evaluation. Model weights will be released responsibly.\n\nTech Blog:",
+      "tweet_id": "2124811995912286352",
+      "url": "https://x.com/Zai_org/status/2124811995912286352",
+      "source": "home_following",
+      "age_min": 655
+    },
+    {
+      "created_at": "2026-11-23T10:04:27.714Z",
+      "display_name": "Giulio Piana",
+      "handle": "IndieDevGiulio",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 4,
+        "reply": 0,
+        "retweet": 0,
+        "views": "133"
+      },
+      "text": "25x it's a different species of product.\nThe real question is what breaks first when everything around it is still built for 1x speed.\nCurious to see who adapts fastest.\nSome people thought we meant 25% improvement, no we mean 25 times!\n\nWelcome to the singularity. Hope you’re enjoying your stay.\nFSD V15 is 25x safer than V14\n\nI would have guessed V14 is at MINIMUM 2x safer than a human (probably more).\n\nThese numbers are getting insane. Singularity is here.",
+      "tweet_id": "2124806275443597627",
+      "url": "https://x.com/IndieDevGiulio/status/2124806275443597627",
+      "source": "home_tech_founders",
+      "age_min": 678
+    },
+    {
+      "created_at": "2026-11-23T10:02:15.083Z",
+      "display_name": "Giulio Piana",
+      "handle": "IndieDevGiulio",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 1,
+        "reply": 2,
+        "retweet": 0,
+        "views": "73"
+      },
+      "text": "4,600% is wild. Curious how much came from being cited in ChatGPT/Perplexity answers vs classic SEO. Feels like most startups still ignore AI search entirely.\nGranola, a $1.5B company on how they grew new users from AI search by 4,600% in JUST 7 months",
+      "tweet_id": "2124805719149236680",
+      "url": "https://x.com/IndieDevGiulio/status/2124805719149236680",
+      "source": "home_tech_founders",
+      "age_min": 680
+    },
+    {
+      "created_at": "2026-11-23T09:53:31.693Z",
+      "display_name": "Bilal 🎀⛷️",
+      "handle": "weirdngkid",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 2672,
+        "reply": 54,
+        "retweet": 153,
+        "views": "240K"
+      },
+      "text": "using Ai to create graphics for your brand design is so disgusting, 0/10 tbh.\nthat guy that reviews Nigerian brands on tiktok is the funniest account i’ve discovered this week 🤣🤣",
+      "tweet_id": "2124803523892355169",
+      "url": "https://x.com/weirdngkid/status/2124803523892355169",
+      "source": "home_for_you",
+      "age_min": 689
+    },
+    {
+      "created_at": "2026-11-23T09:45:06.252Z",
+      "display_name": "Bilal 🎀⛷️",
+      "handle": "weirdngkid",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": ""
+      },
+      "text": "that guy that reviews Nigerian brands on tiktok is the funniest account i’ve discovered this week 🤣🤣",
+      "tweet_id": "2124801403918893559",
+      "url": "https://x.com/weirdngkid/status/2124801403918893559",
+      "source": "home_for_you",
+      "age_min": 697
+    },
+    {
+      "created_at": "2026-11-23T09:03:10.285Z",
+      "display_name": "Ogochukwu ❤️",
+      "handle": "TheEmmalez",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 3083,
+        "reply": 329,
+        "retweet": 862,
+        "views": "638K"
+      },
+      "text": "Omo 😂 \nWetin be this 😂",
+      "tweet_id": "2124790851188494392",
+      "url": "https://x.com/TheEmmalez/status/2124790851188494392",
+      "source": "home_for_you",
+      "age_min": 739
+    },
+    {
+      "created_at": "2026-11-23T08:01:37.132Z",
+      "display_name": "Mahnoor Umar",
+      "handle": "mahnouor",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 3,
+        "reply": 0,
+        "retweet": 0,
+        "views": "37"
+      },
+      "text": "Your front desk does a lot: greeting patients, handling payments, health fund questions, and keeping the schedule running. \nThe phone keeps interrupting all of it. What's you take on this?",
+      "tweet_id": "2124775360982343862",
+      "url": "https://x.com/mahnouor/status/2124775360982343862",
+      "source": "home_tech_founders",
+      "age_min": 801
+    },
+    {
+      "created_at": "2026-11-22T23:06:06.075Z",
+      "display_name": "Alchemistai.cc Ai Marketplace",
+      "handle": "Alchemistaiai",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 1,
+        "reply": 1,
+        "retweet": 0,
+        "views": "19"
+      },
+      "text": "43 AI tools in this graphic. My posts use six of them.\n\nClaude for the idea and draft, Claude Code for the visual, ElevenLabs for the voiceover, Buffer to schedule, DMdaddy for replies, Notion to log it.\n\nEverything else stays on the shelf. Pick the path first. Then the tools.",
+      "tweet_id": "2124640593561428224",
+      "url": "https://x.com/Alchemistaiai/status/2124640593561428224",
+      "source": "home_tech_founders",
+      "age_min": 1336
+    },
+    {
+      "created_at": "2026-11-22T15:05:40.492Z",
+      "display_name": "Epi Ludvik",
+      "handle": "LPlus",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 1,
+        "reply": 2,
+        "retweet": 0,
         "views": "41"
+      },
+      "text": "What’s one thing you believe AI should NEVER replace in the workplace and one thing you wish it could take off your plate tomorrow?\n\nI think the real opportunity isn’t AI replacing people.\n\nIt’s AI helping people become better at being human.\n\nWhat’s your take?",
+      "tweet_id": "2124519690303115297",
+      "url": "https://x.com/LPlus/status/2124519690303115297",
+      "source": "home_tech_founders",
+      "age_min": 1817
+    },
+    {
+      "created_at": "2026-11-22T14:22:34.732Z",
+      "display_name": "jam",
+      "handle": "wespreadjam",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": ""
+      },
+      "text": "Granola, a $1.5B company on how they grew new users from AI search by 4,600% in JUST 7 months",
+      "tweet_id": "2124508844839870901",
+      "url": "https://x.com/wespreadjam/status/2124508844839870901",
+      "source": "home_tech_founders",
+      "age_min": 1860
+    },
+    {
+      "created_at": "2026-11-22T11:21:27.422Z",
+      "display_name": "Elon Musk",
+      "handle": "elonmusk",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": ""
+      },
+      "text": "Some people thought we meant 25% improvement, no we mean 25 times!\n\nWelcome to the singularity. Hope you’re enjoying your stay.\nFSD V15 is 25x safer than V14\n\nI would have guessed V14 is at MINIMUM 2x safer than a human (probably more).\n\nThese numbers are getting insane. Singularity is here.",
+      "tweet_id": "2124463264037769352",
+      "url": "https://x.com/elonmusk/status/2124463264037769352",
+      "source": "home_tech_founders",
+      "age_min": 2041
+    },
+    {
+      "created_at": "2026-11-22T11:02:45.302Z",
+      "display_name": "Elon Musk",
+      "handle": "elonmusk",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": ""
+      },
+      "text": "In case anyone is curious:\n\nWe’ve had a ~pixel-perfect world model since last year, which is critical for synthetic data generation. \n\nThe (much) smaller version of that in the car is a conditional mean-flow model, based on the recent sequence of Tesla Universal Vision Encoder",
+      "tweet_id": "2124458557525397780",
+      "url": "https://x.com/elonmusk/status/2124458557525397780",
+      "source": "naija_tech",
+      "age_min": 2060
+    },
+    {
+      "created_at": "2026-11-22T09:54:53.257Z",
+      "display_name": "Đất",
+      "handle": "Hanoji02",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 1,
+        "reply": 4,
+        "retweet": 0,
+        "views": "55"
       },
       "text": "Solo founder note: before adding any growth feature, I audited what already exists. I found a few places where the product made a promise it could not always keep. Fixing those is cheaper than any new feature, and it compounds. Trust is the retention mechanic that scales.",
       "tweet_id": "2124441478131011858",
       "url": "https://x.com/Hanoji02/status/2124441478131011858",
-      "user_header": "Đất @Hanoji02 · Nov 22",
       "source": "home_tech_founders",
-      "age_min": 1466
+      "age_min": 2127
     },
     {
-      "datetime": "2026-11-22T09:46:51.000Z",
+      "created_at": "2026-11-22T09:46:51.596Z",
+      "display_name": "ziva",
       "handle": "ziiivaaa",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "8",
-        "reply": "3",
-        "retweet": "1",
-        "views": "152"
+        "like": 9,
+        "reply": 3,
+        "retweet": 1,
+        "views": "199"
       },
-      "text": "i wanna point out one thing for everyone building out there...\n\nyour users won't compare you to your competitors - at first... but to the best apps on their phone\n\nmake sure your focusing on ux AND UI, cause it really leaves an impression... \n\nsome subtle eye candy or small",
+      "text": "i wanna point out one thing for everyone building out there...\n\nyour users won't compare you to your competitors - at first... but to the best apps on their phone\n\nmake sure your focusing on ux AND UI, cause it really leaves an impression... \n\nsome subtle eye candy or small interactions that give the user a feeling of a small win, go a long way☺️",
       "tweet_id": "2124439457898102861",
       "url": "https://x.com/ziiivaaa/status/2124439457898102861",
-      "user_header": "ziva @ziiivaaa · Nov 22",
       "source": "home_tech_founders",
-      "age_min": 1474
+      "age_min": 2135
     },
     {
-      "datetime": "2026-11-21T17:47:09.000Z",
-      "handle": "_mctrinh",
+      "created_at": "2026-11-21T20:54:16.580Z",
+      "display_name": "Seif Alsaatie",
+      "handle": "seifalsaatie",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "35",
-        "reply": "70",
-        "retweet": "3",
-        "views": "1.9K"
+        "like": 2,
+        "reply": 3,
+        "retweet": 0,
+        "views": "43"
+      },
+      "text": "Business owners do not care about their website.\n\nThey care about their phone ringing.\n\nSo stop saying responsive, modern, clean.\nSay the thing they feel.\nPeople find you, look for your number, and leave before they see it.\n\nSame problem.\nWords they actually buy in.",
+      "tweet_id": "2124245030869025195",
+      "url": "https://x.com/seifalsaatie/status/2124245030869025195",
+      "source": "home_tech_founders",
+      "age_min": 2908
+    },
+    {
+      "created_at": "2026-11-21T17:47:09.574Z",
+      "display_name": "Pinned by Community mods",
+      "handle": "_mctrinh",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 35,
+        "reply": 72,
+        "retweet": 3,
+        "views": "2.1K"
       },
       "text": "What are you building this weekend?",
       "tweet_id": "2124197941393096806",
       "url": "https://x.com/_mctrinh/status/2124197941393096806",
-      "user_header": "Michael Trinh @_mctrinh · Nov 21",
       "source": "home_tech_founders",
-      "age_min": 2434
+      "age_min": 3095
     },
     {
-      "datetime": "2026-11-20T21:48:43.000Z",
-      "handle": "MarkusDerFreie",
+      "created_at": "2026-11-21T12:23:02.759Z",
+      "display_name": "Seif Alsaatie",
+      "handle": "seifalsaatie",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "9",
-        "reply": "14",
-        "retweet": "",
-        "views": "296"
+        "like": 3,
+        "reply": 3,
+        "retweet": 0,
+        "views": "56"
       },
-      "text": "Quit my well-paid corporate job to pursue my startup dreams... starting two at once.\n\nMy fiance's response: at least your following your passion. \n\nWho else feels the same support from their loved ones following their dreams?\n\nLet's connect!",
+      "text": "The best prospect for a web designer is not a business with no website.\n\nIt is a business that already paid for one.\n\nThey know a site matters.\nThey know it costs money.\nThey just stopped believing theirs is working.\n\nYou are not selling the idea of a website.\nYou are selling a second chance at one.",
+      "tweet_id": "2124116375538991196",
+      "url": "https://x.com/seifalsaatie/status/2124116375538991196",
+      "source": "home_tech_founders",
+      "age_min": 3419
+    },
+    {
+      "created_at": "2026-11-20T21:48:43.761Z",
+      "display_name": "Markus Ludwig | AI Agents in Practice",
+      "handle": "MarkusDerFreie",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 9,
+        "reply": 14,
+        "retweet": 0,
+        "views": "332"
+      },
+      "text": "Quit my well-paid corporate job to pursue my startup dreams... starting two at once.\n\nMy fiance's response: at least your following your passion. 💪\n\nWho else feels the same support from their loved ones following their dreams?\n\nLet's connect!",
       "tweet_id": "2123896346553753952",
       "url": "https://x.com/MarkusDerFreie/status/2123896346553753952",
-      "user_header": "Markus Ludwig | AI Agents in Practice @MarkusDerFreie · Nov 20",
       "source": "home_tech_founders",
-      "age_min": 3632
+      "age_min": 4294
     },
     {
-      "datetime": "2026-11-20T18:28:24.000Z",
+      "created_at": "2026-11-20T18:28:24.398Z",
+      "display_name": "Cas | building AfterFirst",
       "handle": "Castah_",
+      "is_promoted": false,
       "is_repost": false,
       "metrics": {
-        "like": "5",
-        "reply": "7",
-        "retweet": "1",
-        "views": "196"
+        "like": 5,
+        "reply": 7,
+        "retweet": 1,
+        "views": "202"
       },
       "text": "question for founders here:\n\ndo you reply to your app store reviews, even the bad ones?\n\nsome people say every reply builds trust, others say it just draws more attention to the complaint. curious what you've seen actually change after replying.",
       "tweet_id": "2123845933691736179",
       "url": "https://x.com/Castah_/status/2123845933691736179",
-      "user_header": "Cas | building AfterFirst @Castah_ · Nov 20",
       "source": "home_tech_founders",
-      "age_min": 3833
+      "age_min": 4494
+    },
+    {
+      "created_at": "2026-11-20T12:05:28.066Z",
+      "display_name": "Đất",
+      "handle": "Hanoji02",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 2,
+        "reply": 7,
+        "retweet": 0,
+        "views": "79"
+      },
+      "text": "Building a mobile game solo taught me to treat app-store review tools as QA: Play's pre-review check caught a manifest issue my tests never would. Shipped the fix in today's update of One Line Fill (Android, offline, 7 languages).",
+      "tweet_id": "2123749563970507134",
+      "url": "https://x.com/Hanoji02/status/2123749563970507134",
+      "source": "home_tech_founders",
+      "age_min": 4877
+    },
+    {
+      "created_at": "2026-11-20T07:30:03.890Z",
+      "display_name": "Jimmy Nguyen",
+      "handle": "jimmy_toan",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 3,
+        "reply": 8,
+        "retweet": 0,
+        "views": "134"
+      },
+      "text": "The tests passed. Codex still missed a repo rule in 26 of 30 runs.\n\nI’d moved that rule past 32 KiB in AGENTS.md. The four runs that followed it read the end of the file themselves.\n\nWhat’s one repo rule you’d enforce with a test?",
+      "tweet_id": "2123680256553037867",
+      "url": "https://x.com/jimmy_toan/status/2123680256553037867",
+      "source": "home_tech_founders",
+      "age_min": 5152
+    },
+    {
+      "created_at": "2026-11-05T13:00:02.093Z",
+      "display_name": "rari🈀",
+      "handle": "0xwhrrari",
+      "is_promoted": false,
+      "is_repost": false,
+      "metrics": {
+        "like": 0,
+        "reply": 0,
+        "retweet": 0,
+        "views": ""
+      },
+      "text": "Your agent passed every test\n\nThe issue is still open\n\nA better prompt won't fix it, because the model isn't the broken part\n\nI broke down the harness, loop and graph around it: what each one owns, how they nest, and which one to fix first ↓",
+      "tweet_id": "2118327478250840140",
+      "url": "https://x.com/0xwhrrari/status/2118327478250840140",
+      "source": "backend_ai",
+      "age_min": 26422
     }
   ]
 }

@@ -1,0 +1,475 @@
+{
+  "run": "on-demand",
+  "date": "2026-11-23",
+  "slot": "late",
+  "window": "22:38-00:08 Africa/Lagos",
+  "account": "surdma",
+  "user_id": "4143323021",
+  "status": "unsent",
+  "note": "70/30 live on-demand batch (7 replies = 70% discovery, 1 quote + 2 originals = 30% timeline authority) scouted from @surdma attached Chrome CDP using X's updated semantic DOM. Strictly in-niche.",
+  "goal": "Grow impressions, engagement, engagement rate, profile visits, and new follows via 70/30 outbound-discovery + timeline-authority split.",
+  "queue": [
+    {
+      "n": 1,
+      "section": "AI / Dev Tools",
+      "type": "reply",
+      "send_at": "22:38",
+      "handle": "theo",
+      "followers": null,
+      "tweet_id": "2124974048728019201",
+      "thread_url": "https://x.com/theo/status/2124974048728019201",
+      "posted_at_lagos": "22:11 WAT",
+      "posted_at_utc": "2026-11-23T21:11:36Z",
+      "age_when_found_min": 11,
+      "age_note": "Prime (11m when scouted, 9.1K views, 213 likes, 22 replies, climbing fast)",
+      "flag_over_45": false,
+      "context": "Theo quotes Ladybird browser alpha saying coding agents changed his math on building a new browser engine. Top replies covered WPT tests, fuzzing, and e2e speed. Leftover angle: legacy web compatibility tail.",
+      "text": "writing the engine was never the only wall, keeping up with twenty years of broken legacy web quirks is where new browsers die, and agents actually make grinding that tail realistic",
+      "variants": [
+        {
+          "label": "Option 1",
+          "angle": "Primary",
+          "text": "writing the engine was never the only wall, keeping up with twenty years of broken legacy web quirks is where new browsers die, and agents actually make grinding that tail realistic",
+          "tap_link": "https://x.com/intent/post?in_reply_to=2124974048728019201&text=writing%20the%20engine%20was%20never%20the%20only%20wall%2C%20keeping%20up%20with%20twenty%20years%20of%20broken%20legacy%20web%20quirks%20is%20where%20new%20browsers%20die%2C%20and%20agents%20actually%20make%20grinding%20that%20tail%20realistic"
+        },
+        {
+          "label": "Option 2",
+          "angle": "Punchy",
+          "text": "building a new browser engine from scratch used to be suicide because of the long tail of weird legacy web quirks. agents actually change that math",
+          "tap_link": "https://x.com/intent/post?in_reply_to=2124974048728019201&text=building%20a%20new%20browser%20engine%20from%20scratch%20used%20to%20be%20suicide%20because%20of%20the%20long%20tail%20of%20weird%20legacy%20web%20quirks.%20agents%20actually%20change%20that%20math"
+        },
+        {
+          "label": "Option 3",
+          "angle": "Builder",
+          "text": "the hard part of a third engine is never the clean spec, it's the thousand broken production sites that only work by accident in chromium. agents are built for that grind",
+          "tap_link": "https://x.com/intent/post?in_reply_to=2124974048728019201&text=the%20hard%20part%20of%20a%20third%20engine%20is%20never%20the%20clean%20spec%2C%20it%27s%20the%20thousand%20broken%20production%20sites%20that%20only%20work%20by%20accident%20in%20chromium.%20agents%20are%20built%20for%20that%20grind"
+        }
+      ],
+      "item_status": "unsent",
+      "tap_link": "https://x.com/intent/post?in_reply_to=2124974048728019201&text=writing%20the%20engine%20was%20never%20the%20only%20wall%2C%20keeping%20up%20with%20twenty%20years%20of%20broken%20legacy%20web%20quirks%20is%20where%20new%20browsers%20die%2C%20and%20agents%20actually%20make%20grinding%20that%20tail%20realistic"
+    },
+    {
+      "n": 2,
+      "section": "Crypto / Payments",
+      "type": "reply",
+      "send_at": "22:48",
+      "handle": "Cointelegraph",
+      "followers": null,
+      "tweet_id": "2124971217169874961",
+      "thread_url": "https://x.com/Cointelegraph/status/2124971217169874961",
+      "posted_at_lagos": "22:00 WAT",
+      "posted_at_utc": "2026-11-23T21:00:21Z",
+      "age_when_found_min": 22,
+      "age_note": "Fresh (22m when scouted, 16.1K views, 13 replies, wide open)",
+      "flag_over_45": false,
+      "context": "Base prioritizing quantum security in 2027 with its Everest upgrade for quantum-resistant wallets plus payments/AI finance. Top replies joked about user error and swappable signatures. Leftover angle: smart-wallet key rotation UX.",
+      "text": "making wallets quantum resistant only works if smart accounts can rotate keys under the hood without forcing normal users to manually migrate funds to new addresses",
+      "variants": [
+        {
+          "label": "Option 1",
+          "angle": "Primary",
+          "text": "making wallets quantum resistant only works if smart accounts can rotate keys under the hood without forcing normal users to manually migrate funds to new addresses",
+          "tap_link": "https://x.com/intent/post?in_reply_to=2124971217169874961&text=making%20wallets%20quantum%20resistant%20only%20works%20if%20smart%20accounts%20can%20rotate%20keys%20under%20the%20hood%20without%20forcing%20normal%20users%20to%20manually%20migrate%20funds%20to%20new%20addresses"
+        },
+        {
+          "label": "Option 2",
+          "angle": "Punchy",
+          "text": "quantum-resistant wallets are easy on paper, the real test is rotating keys without making everyday users move funds across addresses and lose them in the process",
+          "tap_link": "https://x.com/intent/post?in_reply_to=2124971217169874961&text=quantum-resistant%20wallets%20are%20easy%20on%20paper%2C%20the%20real%20test%20is%20rotating%20keys%20without%20making%20everyday%20users%20move%20funds%20across%20addresses%20and%20lose%20them%20in%20the%20process"
+        },
+        {
+          "label": "Option 3",
+          "angle": "Builder",
+          "text": "baking key rotation into account abstraction early is the right move. nobody is going to convince millions of retail users to manually sweep old addresses later",
+          "tap_link": "https://x.com/intent/post?in_reply_to=2124971217169874961&text=baking%20key%20rotation%20into%20account%20abstraction%20early%20is%20the%20right%20move.%20nobody%20is%20going%20to%20convince%20millions%20of%20retail%20users%20to%20manually%20sweep%20old%20addresses%20later"
+        }
+      ],
+      "item_status": "unsent",
+      "tap_link": "https://x.com/intent/post?in_reply_to=2124971217169874961&text=making%20wallets%20quantum%20resistant%20only%20works%20if%20smart%20accounts%20can%20rotate%20keys%20under%20the%20hood%20without%20forcing%20normal%20users%20to%20manually%20migrate%20funds%20to%20new%20addresses"
+    },
+    {
+      "n": 3,
+      "section": "AI / Dev Tools",
+      "type": "reply",
+      "send_at": "22:58",
+      "handle": "lyraxana",
+      "followers": null,
+      "tweet_id": "2124972141388955666",
+      "thread_url": "https://x.com/lyraxana/status/2124972141388955666",
+      "posted_at_lagos": "22:04 WAT",
+      "posted_at_utc": "2026-11-23T21:04:01Z",
+      "age_when_found_min": 19,
+      "age_note": "Fresh & wide open (19m when scouted, 1.7K views, 25 likes, 1 reply)",
+      "flag_over_45": false,
+      "context": "Author says starting from screenshots with image models before handing off to a coding agent beats trying to prompt UI taste via skills. Only 1 GIF reply so far. Leftover angle: text ambiguity vs concrete visual targets.",
+      "text": "text rules are way too vague for spacing and visual hierarchy. handing a coding agent an actual screenshot target stops it from guessing margins and spitting out generic cards",
+      "variants": [
+        {
+          "label": "Option 1",
+          "angle": "Primary",
+          "text": "text rules are way too vague for spacing and visual hierarchy. handing a coding agent an actual screenshot target stops it from guessing margins and spitting out generic cards",
+          "tap_link": "https://x.com/intent/post?in_reply_to=2124972141388955666&text=text%20rules%20are%20way%20too%20vague%20for%20spacing%20and%20visual%20hierarchy.%20handing%20a%20coding%20agent%20an%20actual%20screenshot%20target%20stops%20it%20from%20guessing%20margins%20and%20spitting%20out%20generic%20cards"
+        },
+        {
+          "label": "Option 2",
+          "angle": "Punchy",
+          "text": "prompts are terrible at describing layout taste. a screenshot locks down spacing and hierarchy immediately so the coding agent only has to implement, not guess",
+          "tap_link": "https://x.com/intent/post?in_reply_to=2124972141388955666&text=prompts%20are%20terrible%20at%20describing%20layout%20taste.%20a%20screenshot%20locks%20down%20spacing%20and%20hierarchy%20immediately%20so%20the%20coding%20agent%20only%20has%20to%20implement%2C%20not%20guess"
+        },
+        {
+          "label": "Option 3",
+          "angle": "Builder",
+          "text": "giving the agent a visual spec removes 80% of the back-and-forth on padding and typography. text-only UI guidelines always drift back to default template layouts",
+          "tap_link": "https://x.com/intent/post?in_reply_to=2124972141388955666&text=giving%20the%20agent%20a%20visual%20spec%20removes%2080%25%20of%20the%20back-and-forth%20on%20padding%20and%20typography.%20text-only%20UI%20guidelines%20always%20drift%20back%20to%20default%20template%20layouts"
+        }
+      ],
+      "item_status": "unsent",
+      "tap_link": "https://x.com/intent/post?in_reply_to=2124972141388955666&text=text%20rules%20are%20way%20too%20vague%20for%20spacing%20and%20visual%20hierarchy.%20handing%20a%20coding%20agent%20an%20actual%20screenshot%20target%20stops%20it%20from%20guessing%20margins%20and%20spitting%20out%20generic%20cards"
+    },
+    {
+      "n": 4,
+      "section": "AI / Anti-Abuse",
+      "type": "reply",
+      "send_at": "23:08",
+      "handle": "levelsio",
+      "followers": null,
+      "tweet_id": "2124968153512112447",
+      "thread_url": "https://x.com/levelsio/status/2124968153512112447",
+      "posted_at_lagos": "21:48 WAT",
+      "posted_at_utc": "2026-11-23T20:48:11Z",
+      "age_when_found_min": 35,
+      "age_note": "Active (35m when scouted, 11.5K views, 94 likes, 19 replies, Pieter replying live)",
+      "flag_over_45": false,
+      "context": "Pieter says fully AI agents are now filing appeals to get off his AI spam block list and he checks every one manually; also noted multi-IP swarms abuse voting. Leftover angle: adding lightweight friction/cooldowns to the appeal intake.",
+      "text": "adding a tiny bit of friction to the appeal form like a cooldown or a one-time post verification kills most automated appeal queues before you ever have to read them",
+      "variants": [
+        {
+          "label": "Option 1",
+          "angle": "Primary",
+          "text": "adding a tiny bit of friction to the appeal form like a cooldown or a one-time post verification kills most automated appeal queues before you ever have to read them",
+          "tap_link": "https://x.com/intent/post?in_reply_to=2124968153512112447&text=adding%20a%20tiny%20bit%20of%20friction%20to%20the%20appeal%20form%20like%20a%20cooldown%20or%20a%20one-time%20post%20verification%20kills%20most%20automated%20appeal%20queues%20before%20you%20ever%20have%20to%20read%20them"
+        },
+        {
+          "label": "Option 2",
+          "angle": "Punchy",
+          "text": "once bots realize an appeal endpoint has zero friction, they will happily flood your moderation queue for free all night",
+          "tap_link": "https://x.com/intent/post?in_reply_to=2124968153512112447&text=once%20bots%20realize%20an%20appeal%20endpoint%20has%20zero%20friction%2C%20they%20will%20happily%20flood%20your%20moderation%20queue%20for%20free%20all%20night"
+        },
+        {
+          "label": "Option 3",
+          "angle": "Builder",
+          "text": "you're basically running a rate-limited abuse queue now. a small proof-of-effort check or 7-day cooldown on appeals would cut the bot noise in half",
+          "tap_link": "https://x.com/intent/post?in_reply_to=2124968153512112447&text=you%27re%20basically%20running%20a%20rate-limited%20abuse%20queue%20now.%20a%20small%20proof-of-effort%20check%20or%207-day%20cooldown%20on%20appeals%20would%20cut%20the%20bot%20noise%20in%20half"
+        }
+      ],
+      "item_status": "unsent",
+      "tap_link": "https://x.com/intent/post?in_reply_to=2124968153512112447&text=adding%20a%20tiny%20bit%20of%20friction%20to%20the%20appeal%20form%20like%20a%20cooldown%20or%20a%20one-time%20post%20verification%20kills%20most%20automated%20appeal%20queues%20before%20you%20ever%20have%20to%20read%20them"
+    },
+    {
+      "n": 5,
+      "section": "Naija Tech / AI",
+      "type": "reply",
+      "send_at": "23:18",
+      "handle": "DejiBigBag",
+      "followers": null,
+      "tweet_id": "2124968491224805728",
+      "thread_url": "https://x.com/DejiBigBag/status/2124968491224805728",
+      "posted_at_lagos": "21:49 WAT",
+      "posted_at_utc": "2026-11-23T20:49:31Z",
+      "age_when_found_min": 33,
+      "age_note": "Active Naija creator (33m when scouted, 528 views, 13 likes, 5 replies, author replying to everyone)",
+      "flag_over_45": false,
+      "context": "Naija motion designer spent 5-6 hours building an After Effects motion piece purely via scripts from Claude Code without touching a single layer. Top replies were short hype/MacBook questions. Leftover angle: scripting makes timing tweaks repeatable.",
+      "text": "driving after effects through scripts instead of clicking keyframes means you can tweak timing across the whole comp in one edit instead of dragging forty layers by hand",
+      "variants": [
+        {
+          "label": "Option 1",
+          "angle": "Primary",
+          "text": "driving after effects through scripts instead of clicking keyframes means you can tweak timing across the whole comp in one edit instead of dragging forty layers by hand",
+          "tap_link": "https://x.com/intent/post?in_reply_to=2124968491224805728&text=driving%20after%20effects%20through%20scripts%20instead%20of%20clicking%20keyframes%20means%20you%20can%20tweak%20timing%20across%20the%20whole%20comp%20in%20one%20edit%20instead%20of%20dragging%20forty%20layers%20by%20hand"
+        },
+        {
+          "label": "Option 2",
+          "angle": "Punchy",
+          "text": "once motion graphics turns into code you can version and tweak pacing in seconds instead of hunting through nested AE timelines",
+          "tap_link": "https://x.com/intent/post?in_reply_to=2124968491224805728&text=once%20motion%20graphics%20turns%20into%20code%20you%20can%20version%20and%20tweak%20pacing%20in%20seconds%20instead%20of%20hunting%20through%20nested%20AE%20timelines"
+        },
+        {
+          "label": "Option 3",
+          "angle": "Builder",
+          "text": "the nicest part of scripting AE like that is repeatability. changing one easing curve or duration doesn't mean redoing half the timeline manually",
+          "tap_link": "https://x.com/intent/post?in_reply_to=2124968491224805728&text=the%20nicest%20part%20of%20scripting%20AE%20like%20that%20is%20repeatability.%20changing%20one%20easing%20curve%20or%20duration%20doesn%27t%20mean%20redoing%20half%20the%20timeline%20manually"
+        }
+      ],
+      "item_status": "unsent",
+      "tap_link": "https://x.com/intent/post?in_reply_to=2124968491224805728&text=driving%20after%20effects%20through%20scripts%20instead%20of%20clicking%20keyframes%20means%20you%20can%20tweak%20timing%20across%20the%20whole%20comp%20in%20one%20edit%20instead%20of%20dragging%20forty%20layers%20by%20hand"
+    },
+    {
+      "n": 6,
+      "section": "Backend / AI Agents",
+      "type": "reply",
+      "send_at": "23:28",
+      "handle": "m4lkxx",
+      "followers": null,
+      "tweet_id": "2124966348841173044",
+      "thread_url": "https://x.com/m4lkxx/status/2124966348841173044",
+      "posted_at_lagos": "21:41 WAT",
+      "posted_at_utc": "2026-11-23T20:41:00Z",
+      "age_when_found_min": 42,
+      "age_note": "Active (42m when scouted, 526 views, 50 likes, 6 replies, author replying live)",
+      "flag_over_45": false,
+      "context": "Breakdown of Anthropic's agent memory paper ('Claude dreams', 6 rules). Top replies covered 200-line MEMORY.md cap and diffing changes. Leftover angle: Rule 6 (multi-agent overwrite) is classic database concurrency.",
+      "text": "rule 6 is just classic database concurrency showing up in agent workflows. multiple writers updating one shared table without ownership always silently drops state",
+      "variants": [
+        {
+          "label": "Option 1",
+          "angle": "Primary",
+          "text": "rule 6 is just classic database concurrency showing up in agent workflows. multiple writers updating one shared table without ownership always silently drops state",
+          "tap_link": "https://x.com/intent/post?in_reply_to=2124966348841173044&text=rule%206%20is%20just%20classic%20database%20concurrency%20showing%20up%20in%20agent%20workflows.%20multiple%20writers%20updating%20one%20shared%20table%20without%20ownership%20always%20silently%20drops%20state"
+        },
+        {
+          "label": "Option 2",
+          "angle": "Punchy",
+          "text": "funny how agent memory research keeps rediscovering basic backend rules. shared mutable state with multiple writers always corrupts itself",
+          "tap_link": "https://x.com/intent/post?in_reply_to=2124966348841173044&text=funny%20how%20agent%20memory%20research%20keeps%20rediscovering%20basic%20backend%20rules.%20shared%20mutable%20state%20with%20multiple%20writers%20always%20corrupts%20itself"
+        },
+        {
+          "label": "Option 3",
+          "angle": "Builder",
+          "text": "that 41 of 57 survival rate on a shared table is textbook lost-update concurrency. single-writer ownership fixes it way cleaner than better prompting",
+          "tap_link": "https://x.com/intent/post?in_reply_to=2124966348841173044&text=that%2041%20of%2057%20survival%20rate%20on%20a%20shared%20table%20is%20textbook%20lost-update%20concurrency.%20single-writer%20ownership%20fixes%20it%20way%20cleaner%20than%20better%20prompting"
+        }
+      ],
+      "item_status": "unsent",
+      "tap_link": "https://x.com/intent/post?in_reply_to=2124966348841173044&text=rule%206%20is%20just%20classic%20database%20concurrency%20showing%20up%20in%20agent%20workflows.%20multiple%20writers%20updating%20one%20shared%20table%20without%20ownership%20always%20silently%20drops%20state"
+    },
+    {
+      "n": 7,
+      "section": "Crypto / Payments",
+      "type": "reply",
+      "send_at": "23:38",
+      "handle": "CoinDesk",
+      "followers": null,
+      "tweet_id": "2124963581985014179",
+      "thread_url": "https://x.com/CoinDesk/status/2124963581985014179",
+      "posted_at_lagos": "21:30 WAT",
+      "posted_at_utc": "2026-11-23T20:30:01Z",
+      "age_when_found_min": 53,
+      "age_note": "FLAG >45m (53m when scouted, 16.7K views, 161 likes, 26 replies, still active)",
+      "flag_over_45": true,
+      "context": "Avalanche announces tighter focus on institutional finance, tokenized assets, and embedded payments. Top replies noted compliance/support and timelines. Leftover angle: payments engineers care about predictable finality and reconciliation.",
+      "text": "nobody integrating embedded payments cares which chain settles underneath as long as finality is predictable and reconciliation doesn't break when a transfer retries",
+      "variants": [
+        {
+          "label": "Option 1",
+          "angle": "Primary",
+          "text": "nobody integrating embedded payments cares which chain settles underneath as long as finality is predictable and reconciliation doesn't break when a transfer retries",
+          "tap_link": "https://x.com/intent/post?in_reply_to=2124963581985014179&text=nobody%20integrating%20embedded%20payments%20cares%20which%20chain%20settles%20underneath%20as%20long%20as%20finality%20is%20predictable%20and%20reconciliation%20doesn%27t%20break%20when%20a%20transfer%20retries"
+        },
+        {
+          "label": "Option 2",
+          "angle": "Punchy",
+          "text": "embedded payments live or die on boring settlement reliability and clean reconciliation, not how loud the ecosystem tokenomics sound",
+          "tap_link": "https://x.com/intent/post?in_reply_to=2124963581985014179&text=embedded%20payments%20live%20or%20die%20on%20boring%20settlement%20reliability%20and%20clean%20reconciliation%2C%20not%20how%20loud%20the%20ecosystem%20tokenomics%20sound"
+        },
+        {
+          "label": "Option 3",
+          "angle": "Builder",
+          "text": "if they actually nail predictable finality and clean webhook/reconciliation tooling for embedded payments, teams will use it without caring about the chain branding",
+          "tap_link": "https://x.com/intent/post?in_reply_to=2124963581985014179&text=if%20they%20actually%20nail%20predictable%20finality%20and%20clean%20webhook%2Freconciliation%20tooling%20for%20embedded%20payments%2C%20teams%20will%20use%20it%20without%20caring%20about%20the%20chain%20branding"
+        }
+      ],
+      "item_status": "unsent",
+      "tap_link": "https://x.com/intent/post?in_reply_to=2124963581985014179&text=nobody%20integrating%20embedded%20payments%20cares%20which%20chain%20settles%20underneath%20as%20long%20as%20finality%20is%20predictable%20and%20reconciliation%20doesn%27t%20break%20when%20a%20transfer%20retries"
+    },
+    {
+      "n": 8,
+      "section": "Naija Tech / Product",
+      "type": "quote",
+      "send_at": "23:48",
+      "handle": "saad_abdulgafar",
+      "followers": null,
+      "tweet_id": "2124970290501271761",
+      "thread_url": "https://x.com/saad_abdulgafar/status/2124970290501271761",
+      "posted_at_lagos": "21:56 WAT",
+      "posted_at_utc": "2026-11-23T20:56:40Z",
+      "age_when_found_min": 26,
+      "age_note": "30% timeline post (Quote) — strong Naija product/engineering fit for @surdma's own profile visitors",
+      "flag_over_45": false,
+      "context": "Naija builder points out most AI apps assume fast WiFi and latest iPhones while real Nigerian shop owners run old Androids and spotty data. Great quote to anchor @surdma's timeline.",
+      "text": "half the apps pitched for this market fall apart the moment someone has 2 bars of 4g and a 4gb ram android. offline-first and tiny payloads beat fancy demos every time",
+      "variants": [
+        {
+          "label": "Option 1",
+          "angle": "Primary",
+          "text": "half the apps pitched for this market fall apart the moment someone has 2 bars of 4g and a 4gb ram android. offline-first and tiny payloads beat fancy demos every time",
+          "tap_link": "https://x.com/intent/post?text=half%20the%20apps%20pitched%20for%20this%20market%20fall%20apart%20the%20moment%20someone%20has%202%20bars%20of%204g%20and%20a%204gb%20ram%20android.%20offline-first%20and%20tiny%20payloads%20beat%20fancy%20demos%20every%20time%20https%3A%2F%2Fx.com%2Fsaad_abdulgafar%2Fstatus%2F2124970290501271761"
+        },
+        {
+          "label": "Option 2",
+          "angle": "Punchy",
+          "text": "building for real users here means assuming the network will drop mid-request and the phone is already low on storage. most shiny ai demos never survive that",
+          "tap_link": "https://x.com/intent/post?text=building%20for%20real%20users%20here%20means%20assuming%20the%20network%20will%20drop%20mid-request%20and%20the%20phone%20is%20already%20low%20on%20storage.%20most%20shiny%20ai%20demos%20never%20survive%20that%20https%3A%2F%2Fx.com%2Fsaad_abdulgafar%2Fstatus%2F2124970290501271761"
+        },
+        {
+          "label": "Option 3",
+          "angle": "Builder",
+          "text": "if your app needs fast fiber and a flagship phone just to load the home screen, you're building for twitter screenshots, not actual shop owners in lagos",
+          "tap_link": "https://x.com/intent/post?text=if%20your%20app%20needs%20fast%20fiber%20and%20a%20flagship%20phone%20just%20to%20load%20the%20home%20screen%2C%20you%27re%20building%20for%20twitter%20screenshots%2C%20not%20actual%20shop%20owners%20in%20lagos%20https%3A%2F%2Fx.com%2Fsaad_abdulgafar%2Fstatus%2F2124970290501271761"
+        }
+      ],
+      "item_status": "unsent",
+      "tap_link": "https://x.com/intent/post?text=half%20the%20apps%20pitched%20for%20this%20market%20fall%20apart%20the%20moment%20someone%20has%202%20bars%20of%204g%20and%20a%204gb%20ram%20android.%20offline-first%20and%20tiny%20payloads%20beat%20fancy%20demos%20every%20time%20https%3A%2F%2Fx.com%2Fsaad_abdulgafar%2Fstatus%2F2124970290501271761"
+    },
+    {
+      "n": 9,
+      "section": "Backend / Databases",
+      "type": "original",
+      "send_at": "23:58",
+      "handle": "surdma",
+      "followers": null,
+      "tweet_id": null,
+      "thread_url": null,
+      "posted_at_lagos": null,
+      "posted_at_utc": null,
+      "age_when_found_min": null,
+      "age_note": "30% timeline post (Original #1) — optional, send after replies",
+      "flag_over_45": false,
+      "context": "Rotated topic (schema migrations / rollbacks per Playbook §7.3). Short, grounded Lagos backend dev observation for profile-visit conversion.",
+      "text": "running a db migration at 10pm feels calm right up until you remember the rollback script has only ever been tested on an empty local database",
+      "variants": [
+        {
+          "label": "Option 1",
+          "angle": "Primary",
+          "text": "running a db migration at 10pm feels calm right up until you remember the rollback script has only ever been tested on an empty local database",
+          "tap_link": "https://x.com/intent/post?text=running%20a%20db%20migration%20at%2010pm%20feels%20calm%20right%20up%20until%20you%20remember%20the%20rollback%20script%20has%20only%20ever%20been%20tested%20on%20an%20empty%20local%20database"
+        },
+        {
+          "label": "Option 2",
+          "angle": "Punchy",
+          "text": "everyone writes a down migration until it's time to actually run it against live production data",
+          "tap_link": "https://x.com/intent/post?text=everyone%20writes%20a%20down%20migration%20until%20it%27s%20time%20to%20actually%20run%20it%20against%20live%20production%20data"
+        },
+        {
+          "label": "Option 3",
+          "angle": "Builder",
+          "text": "the real stress test for any schema migration isn't whether it runs up cleanly, it's whether you can safely roll it back ten minutes later with live writes hitting the table",
+          "tap_link": "https://x.com/intent/post?text=the%20real%20stress%20test%20for%20any%20schema%20migration%20isn%27t%20whether%20it%20runs%20up%20cleanly%2C%20it%27s%20whether%20you%20can%20safely%20roll%20it%20back%20ten%20minutes%20later%20with%20live%20writes%20hitting%20the%20table"
+        }
+      ],
+      "item_status": "unsent",
+      "tap_link": "https://x.com/intent/post?text=running%20a%20db%20migration%20at%2010pm%20feels%20calm%20right%20up%20until%20you%20remember%20the%20rollback%20script%20has%20only%20ever%20been%20tested%20on%20an%20empty%20local%20database"
+    },
+    {
+      "n": 10,
+      "section": "AI Coding / Backend",
+      "type": "original",
+      "send_at": "00:08",
+      "handle": "surdma",
+      "followers": null,
+      "tweet_id": null,
+      "thread_url": null,
+      "posted_at_lagos": null,
+      "posted_at_utc": null,
+      "age_when_found_min": null,
+      "age_note": "30% timeline post (Original #2) — optional, send tomorrow morning if past midnight WAT",
+      "flag_over_45": false,
+      "context": "Rotated topic (agent code review & third-party API failure handling). Grounded engineering judgement without vibe-coding hype clichés.",
+      "text": "the fastest way to tell if someone actually read the code their agent wrote is asking what happens when the third-party api returns a 502",
+      "variants": [
+        {
+          "label": "Option 1",
+          "angle": "Primary",
+          "text": "the fastest way to tell if someone actually read the code their agent wrote is asking what happens when the third-party api returns a 502",
+          "tap_link": "https://x.com/intent/post?text=the%20fastest%20way%20to%20tell%20if%20someone%20actually%20read%20the%20code%20their%20agent%20wrote%20is%20asking%20what%20happens%20when%20the%20third-party%20api%20returns%20a%20502"
+        },
+        {
+          "label": "Option 2",
+          "angle": "Punchy",
+          "text": "watching an agent pass every unit test while silently swallowing a 502 from a payment provider is why code review is still a real job",
+          "tap_link": "https://x.com/intent/post?text=watching%20an%20agent%20pass%20every%20unit%20test%20while%20silently%20swallowing%20a%20502%20from%20a%20payment%20provider%20is%20why%20code%20review%20is%20still%20a%20real%20job"
+        },
+        {
+          "label": "Option 3",
+          "angle": "Builder",
+          "text": "before merging any agent-written integration, check two things: timeouts and what happens on a 502. happy-path tests never catch either",
+          "tap_link": "https://x.com/intent/post?text=before%20merging%20any%20agent-written%20integration%2C%20check%20two%20things%3A%20timeouts%20and%20what%20happens%20on%20a%20502.%20happy-path%20tests%20never%20catch%20either"
+        }
+      ],
+      "item_status": "unsent",
+      "tap_link": "https://x.com/intent/post?text=the%20fastest%20way%20to%20tell%20if%20someone%20actually%20read%20the%20code%20their%20agent%20wrote%20is%20asking%20what%20happens%20when%20the%20third-party%20api%20returns%20a%20502"
+    }
+  ],
+  "spare_replies_and_quotes": [
+    {
+      "handle": "Cointelegraph",
+      "tweet_id": "2124976505428025683",
+      "thread_url": "https://x.com/Cointelegraph/status/2124976505428025683",
+      "flag_over_45": false,
+      "context": "Citadel Securities warns market conditions resemble 2018 (1m when scouted, 12.2K views, 2 replies). Spare so we do not double-reply to @Cointelegraph.",
+      "text": "every time a desk calls a 2018 repeat it's usually after positioning is already stretched, the real tell is whether liquidity stays thin when earnings miss",
+      "tap_link": "https://x.com/intent/post?in_reply_to=2124976505428025683&text=every%20time%20a%20desk%20calls%20a%202018%20repeat%20it%27s%20usually%20after%20positioning%20is%20already%20stretched%2C%20the%20real%20tell%20is%20whether%20liquidity%20stays%20thin%20when%20earnings%20miss"
+    },
+    {
+      "handle": "WatcherGuru",
+      "tweet_id": "2124972507929145677",
+      "thread_url": "https://x.com/WatcherGuru/status/2124972507929145677",
+      "flag_over_45": false,
+      "context": "$3.3T added to US stock market today (17m old, 97K views, 107 replies — crowded reply well, spare quote option).",
+      "text": "trillions moving in a single session on headline mood swings is why trying to time macro from a timeline is a losing game",
+      "tap_link": "https://x.com/intent/post?text=trillions%20moving%20in%20a%20single%20session%20on%20headline%20mood%20swings%20is%20why%20trying%20to%20time%20macro%20from%20a%20timeline%20is%20a%20losing%20game%20https%3A%2F%2Fx.com%2FWatcherGuru%2Fstatus%2F2124972507929145677"
+    }
+  ],
+  "likes": [
+    {
+      "handle": "theo",
+      "tweet_id": "2124974048728019201",
+      "why": "Reply target #1 (AI / Dev Tools)",
+      "tap_link": "https://x.com/intent/like?tweet_id=2124974048728019201",
+      "status": "unsent"
+    },
+    {
+      "handle": "Cointelegraph",
+      "tweet_id": "2124971217169874961",
+      "why": "Reply target #2 (Crypto / Payments)",
+      "tap_link": "https://x.com/intent/like?tweet_id=2124971217169874961",
+      "status": "unsent"
+    },
+    {
+      "handle": "lyraxana",
+      "tweet_id": "2124972141388955666",
+      "why": "Reply target #3 (AI / Dev Tools)",
+      "tap_link": "https://x.com/intent/like?tweet_id=2124972141388955666",
+      "status": "unsent"
+    },
+    {
+      "handle": "levelsio",
+      "tweet_id": "2124968153512112447",
+      "why": "Reply target #4 (AI / Anti-Abuse)",
+      "tap_link": "https://x.com/intent/like?tweet_id=2124968153512112447",
+      "status": "unsent"
+    },
+    {
+      "handle": "DejiBigBag",
+      "tweet_id": "2124968491224805728",
+      "why": "Reply target #5 (Naija Tech / AI)",
+      "tap_link": "https://x.com/intent/like?tweet_id=2124968491224805728",
+      "status": "unsent"
+    },
+    {
+      "handle": "m4lkxx",
+      "tweet_id": "2124966348841173044",
+      "why": "Reply target #6 (Backend / AI Agents)",
+      "tap_link": "https://x.com/intent/like?tweet_id=2124966348841173044",
+      "status": "unsent"
+    },
+    {
+      "handle": "CoinDesk",
+      "tweet_id": "2124963581985014179",
+      "why": "Reply target #7 (Crypto / Payments)",
+      "tap_link": "https://x.com/intent/like?tweet_id=2124963581985014179",
+      "status": "unsent"
+    }
+  ],
+  "reposts": []
+}

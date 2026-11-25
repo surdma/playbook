@@ -149,16 +149,21 @@ describe("QueueView (exact 1:1 translation)", () => {
     expect(screen.getByLabelText("Loading queue items")).toBeInTheDocument();
   });
 
-  it("renders empty state when no batches exist", () => {
+  it("renders empty state when no batches exist and fires onPullQueue", async () => {
+    const user = userEvent.setup();
+    const onPullQueue = vi.fn();
     render(
       <QueueView
         items={[]}
         isLoading={false}
         hasBatch={false}
         onCopy={vi.fn()}
+        onPullQueue={onPullQueue}
       />
     );
     expect(screen.getByText(/no auravibe batches yet/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /pull fresh queue/i }));
+    expect(onPullQueue).toHaveBeenCalledTimes(1);
   });
 
   it("splits replies into main stream and originals into right aside, switches V1/V2, and fires callbacks", async () => {

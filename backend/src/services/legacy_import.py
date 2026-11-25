@@ -147,6 +147,7 @@ def import_legacy_workspace(
                 q_path,
                 report_path=rep_path if rep_path.exists() else None,
                 archive=False,
+                purge_old=False,
                 settings=cfg,
                 source_text_by_tid=source_text_by_tid,
                 display_name_by_handle=display_name_by_handle,

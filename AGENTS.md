@@ -57,12 +57,21 @@ Importing validates all fields, upserts authors/items/variants/likes, writes `us
 
 ---
 
-## 4. Installed Skills
+## 4. Installed Skills & Routing
 
 ### Local Voice, Growth & Browser Skills
-- `agent-browser`, `chrome-devtools` — CDP browser automation attached to `@surdma`'s Chrome
-- `conversation-ng`, `humanizer-ng`, `social-post-ng`, `tweet-writer`, `social`
-- `x-twitter-growth`, `wjs-x-increasing-follower`, `Twitter/X Automation`, `x-algorithm`, `twitter-algorithm-optimizer`, `x-api`, `twitter`, `twitter-reader`, `x-writer`
+- **Browser & Reading:** `agent-browser` (CDP attachment to `@surdma`'s live Chrome), `chrome-devtools`, `twitter-reader`
+- **Core Voice & Dynamic Tones:** `x-nigerian-aura` (5 human tones, pick 3 dynamically per thread/mood, reply-to-reply targeting, anti-AI tells), `conversation-ng` (thread/mood/reciprocity judgement), `social-post-ng` (standalone Nigerian-context posts), `humanizer-ng` (final anti-AI pass), `communication-review-ng` (critical draft audit)
+- **Hooks, Growth & Algorithm:** `tweet-writer`, `x-writer`, `social`, `x-algorithm`, `twitter-algorithm-optimizer`, `x-twitter-growth`, `wjs-x-increasing-follower`, `Twitter/X Automation`, `x-api`, `twitter`
+
+### Dynamic 5-Tone Drafting & Targeting Contract
+- Never use rigid `Primary / Punchy / Builder` labels. For every kept thread, read the OP **and** top replies to gauge the room's mood, decide whether to target the **OP** or a **high-signal reply inside the thread (`reply_to_reply`)**, and dynamically pick **any 3 tones out of 5**:
+  1. `Gist & Banter`
+  2. `Dry / Deadpan Wit`
+  3. `Playful Provocation`
+  4. `Raw Field Notes`
+  5. `Sharp Vernacular / Pidgin Touch`
+- Run `humanizer-ng` as the final pass before importing.
 
 ---
 

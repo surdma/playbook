@@ -9,6 +9,7 @@ LAGOS_TZ = timezone(timedelta(hours=1))
 
 WEEKDAY_AGE_CAP_MIN = 45
 WEEKEND_AGE_CAP_MIN = 60
+QUEUE_MAX_AGE_MINUTES = 60
 DEFAULT_MIN_FOLLOWERS = 800
 
 AVOID_PATTERNS: tuple[str, ...] = (
@@ -39,3 +40,42 @@ SOURCE_LABELS: dict[str, str] = {
     "crypto_web3": "Crypto / Web3",
     "for_you": "For You Discovery",
 }
+
+AURAVIBE_TONES: tuple[dict[str, str], ...] = (
+    {
+        "id": "gist_banter",
+        "label": "Gist & Banter",
+        "vibe": "Casual, conversational, slightly cheeky — like sharing gist with people who get the joke.",
+        "best_for": "Everyday observations, relatable tech/work pain, lighthearted hot takes.",
+    },
+    {
+        "id": "dry_wit",
+        "label": "Dry / Deadpan Wit",
+        "vibe": "Straight-faced understatement when something absurd or frustrating happens.",
+        "best_for": "Bugs, client requests, market swings, overhyped tools, outages.",
+    },
+    {
+        "id": "playful_provocation",
+        "label": "Playful Provocation",
+        "vibe": "Teasing an industry habit or common assumption without sounding bitter or preachy.",
+        "best_for": "Architecture choices, productivity myths, workflow habits, AI hype.",
+    },
+    {
+        "id": "raw_field_notes",
+        "label": "Raw Field Notes",
+        "vibe": "Honest, unpolished behind-the-scenes reflection right after something breaks or clicks.",
+        "best_for": "Shipping features, hard lessons, debugging sessions, payment/backend trade-offs.",
+    },
+    {
+        "id": "sharp_vernacular",
+        "label": "Sharp Vernacular / Pidgin Touch",
+        "vibe": "Natural Nigerian English with light, well-placed Pidgin or Lagos cadence where it fits.",
+        "best_for": "Cultural commentary, hustle/work realities, community threads, Naija tech banter.",
+    },
+)
+
+DEFAULT_TONE_LABELS: tuple[str, str, str] = (
+    "Raw Field Notes",
+    "Dry / Deadpan Wit",
+    "Gist & Banter",
+)

@@ -74,5 +74,5 @@ def test_normalize_draft_variants_caps_at_three() -> None:
         thread_url=None,
     )
     assert len(variants) == 3
-    assert variants[0].angle == "Primary"
+    assert variants[0].angle == "Raw Field Notes"
     assert variants[1].label == "Option 2"

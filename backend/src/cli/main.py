@@ -96,8 +96,9 @@ def batch_import(
     draft_file: Path = typer.Argument(..., exists=True, readable=True, help="Draft JSON file path"),
     report: Path | None = typer.Option(None, "--report", help="Optional Markdown report path"),
     no_archive: bool = typer.Option(False, "--no-archive", help="Keep draft file in place instead of archiving"),
+    keep_old: bool = typer.Option(False, "--keep-old", help="Keep previous batches instead of purging them"),
 ) -> None:
-    """Validate and import a drafted batch JSON into SQLite."""
+    """Validate and import a drafted batch JSON into SQLite (purges older batches by default)."""
     session_factory, cfg = _session_factory()
     try:
         with session_factory() as session:
@@ -106,6 +107,7 @@ def batch_import(
                 draft_file,
                 report_path=report,
                 archive=not no_archive,
+                purge_old=not keep_old,
                 settings=cfg,
             )
             verb = "Imported" if created else "Updated"
@@ -122,16 +124,46 @@ def batch_import(
 
 @batch_app.command("list")
 def batch_list() -> None:
-    """List all imported batches."""
-    session_factory, _ = _session_factory()
+    """List active imported batches (auto-purges queues older than 1 hour)."""
+    from src.services.pull import purge_stale_batches
+
+    session_factory, cfg = _session_factory()
     with session_factory() as session:
+        purge_stale_batches(session, settings=cfg)
         batches = BatchRepository(session).list_all()
         if not batches:
-            typer.echo("No batches imported yet.")
+            typer.echo("No active batches (queues expire after 1 hour).")
             return
         for b in batches:
             q_cnt = len([i for i in b.items if not i.kind.startswith("spare_")])
             typer.echo(f"#{b.id:<3} {b.date}  {b.slot:<12} status={b.status:<12} items={q_cnt} likes={len(b.likes)}")
+
+
+@app.command("pull")
+def pull_cmd(
+    source: str = typer.Option("cdp", "--source", help="Collector source: cdp | api | playwright"),
+    max_items: int = typer.Option(8, "--max-items", min=1, max=20, help="Max primary queue items"),
+    weekend: bool = typer.Option(False, "--weekend", help="Use weekend 60m tweet age cap"),
+) -> None:
+    """Crawl fresh X candidates, purge old queues, score/draft, and persist a new 1-hour queue."""
+    from src.services.pull import pull_live_queue
+
+    session_factory, cfg = _session_factory()
+    try:
+        with session_factory() as session:
+            res = pull_live_queue(
+                session,
+                source=source,
+                max_items=max_items,
+                weekend=weekend,
+                settings=cfg,
+            )
+            batch = res.pop("batch")
+            out = {"batch_id": batch.id, "date": batch.date, "slot": batch.slot, **res}
+        typer.echo(json.dumps(out, indent=2))
+    except AuraVibeError as exc:
+        typer.secho(str(exc), fg=typer.colors.RED, err=True)
+        raise typer.Exit(code=1) from exc
 
 
 @batch_app.command("show")

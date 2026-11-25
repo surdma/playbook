@@ -41,6 +41,8 @@ export interface SidebarProps {
   onSelectBatch: (id: number) => void;
   onRefresh: () => void;
   isRefreshing: boolean;
+  onPullQueue?: () => void;
+  isPulling?: boolean;
   activeNav: NavSection;
   onSelectNav: (nav: NavSection) => void;
   stats: SidebarStats;
@@ -60,6 +62,8 @@ function SidebarBody({
   onSelectBatch,
   onRefresh,
   isRefreshing,
+  onPullQueue,
+  isPulling = false,
   activeNav,
   onSelectNav,
   stats,
@@ -239,7 +243,7 @@ function SidebarBody({
       </div>
 
       {/* Batch Selector + Refresh */}
-      <div className="flex items-center gap-1.5 px-1 mb-4">
+      <div className="flex items-center gap-1.5 px-1 mb-2">
         <div className="flex-1 min-w-0">
           <Select
             items={
@@ -248,7 +252,7 @@ function SidebarBody({
                     label: `${b.date} · ${b.slot}`,
                     value: String(b.id),
                   }))
-                : [{ label: "No batches yet", value: null }]
+                : [{ label: "No active batch", value: null }]
             }
             value={selectedBatchId ? String(selectedBatchId) : null}
             onValueChange={(val) => {
@@ -302,6 +306,38 @@ function SidebarBody({
           </svg>
         </Button>
       </div>
+
+      {/* Primary Pull Fresh Queue CTA (crawls X & purges old queues) */}
+      {onPullQueue && (
+        <div className="px-1 mb-4">
+          <Button
+            type="button"
+            size="sm"
+            disabled={isPulling}
+            onClick={() => {
+              onPullQueue();
+              onCloseMobile();
+            }}
+            title="Crawl fresh X targets via attached Chrome CDP and purge previous queues (1h max age)"
+            className="w-full h-8 px-2.5 rounded-md bg-accent hover:bg-accent-hover text-white text-xs font-semibold shadow-none gap-1.5 [&_svg]:size-3.5"
+          >
+            <svg
+              className={cn(isPulling && "animate-spin")}
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>{isPulling ? "Pulling from X…" : "Pull Queue"}</span>
+          </Button>
+        </div>
+      )}
 
       {/* Primary Navigation */}
       <nav className="flex flex-col gap-0.5 mb-5" role="tablist" aria-label="Workspace views">

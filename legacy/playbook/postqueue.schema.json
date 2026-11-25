@@ -31,9 +31,32 @@
           "age_when_found_min": {"type": ["integer", "null"]},
           "age_note": {"type": ["string", "null"]},
           "flag_over_45": {"type": "boolean"},
+          "reply_target_type": {
+            "enum": ["op", "reply_to_reply"],
+            "description": "Whether this reply targets the original post (op) or a specific commenter's reply inside the thread (reply_to_reply)."
+          },
+          "thread_mood": {
+            "type": ["string", "null"],
+            "description": "Observed mood/energy of the thread and its top replies."
+          },
           "context": {"type": "string"},
           "text": {"type": "string"},
-          "tap_link": {"type": "string"}
+          "tap_link": {"type": "string"},
+          "variants": {
+            "type": "array",
+            "maxItems": 3,
+            "description": "Up to 3 dynamically chosen tone variants from the 5 AuraVibe tones (Gist & Banter, Dry / Deadpan Wit, Playful Provocation, Raw Field Notes, Sharp Vernacular / Pidgin Touch).",
+            "items": {
+              "type": "object",
+              "required": ["angle", "text"],
+              "properties": {
+                "label": {"type": "string"},
+                "angle": {"type": "string"},
+                "text": {"type": "string"},
+                "tap_link": {"type": "string"}
+              }
+            }
+          }
         }
       }
     },

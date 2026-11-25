@@ -1,6 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiClient } from "./client";
 import type {
+  BatchPullPayload,
+  ComposerInspectPayload,
   IntentBuildPayload,
   ItemStatus,
   LikeStatus,
@@ -14,6 +16,7 @@ export const queryKeys = {
   batchItems: (id: number) => ["batches", id, "items"] as const,
   batchReport: (id: number) => ["batches", id, "report"] as const,
   settings: ["settings"] as const,
+  composerStatus: ["composer", "status"] as const,
 };
 
 export function useHealth() {
@@ -89,6 +92,19 @@ export function useSyncBatch(batchId: number | null) {
   });
 }
 
+export function usePullBatch() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (payload: BatchPullPayload = {}) => apiClient.pullBatch(payload),
+    onSuccess: (res) => {
+      qc.invalidateQueries({ queryKey: queryKeys.batches });
+      qc.invalidateQueries({ queryKey: queryKeys.health });
+      qc.invalidateQueries({ queryKey: queryKeys.batch(res.batch.id) });
+      qc.invalidateQueries({ queryKey: queryKeys.batchItems(res.batch.id) });
+    },
+  });
+}
+
 export function useVerifyBatch(batchId: number | null) {
   const qc = useQueryClient();
   return useMutation({
@@ -156,5 +172,20 @@ export function useUpdateSettings() {
 export function useBuildIntent() {
   return useMutation({
     mutationFn: (payload: IntentBuildPayload) => apiClient.buildIntent(payload),
+  });
+}
+
+export function useComposerStatus() {
+  return useQuery({
+    queryKey: queryKeys.composerStatus,
+    queryFn: apiClient.getComposerStatus,
+    staleTime: 60_000,
+    retry: false,
+  });
+}
+
+export function useInspectComposerTarget() {
+  return useMutation({
+    mutationFn: (payload: ComposerInspectPayload) => apiClient.inspectComposerTarget(payload),
   });
 }

@@ -105,7 +105,12 @@ def enrich_items(
             except Exception:
                 link = item.tap_link
             variants = [
-                DraftVariantDTO(label="Option 1", angle="Primary", text=item.text, tap_link=link)
+                DraftVariantDTO(
+                    label="Option 1",
+                    angle="Raw Field Notes",
+                    text=item.text,
+                    tap_link=link,
+                )
             ]
 
         if item.kind == "original" and not item.tweet_id:

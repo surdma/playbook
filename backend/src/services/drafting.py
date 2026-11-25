@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 from urllib.parse import quote
 
+from src.domain.constants import DEFAULT_TONE_LABELS
 from src.domain.exceptions import InvalidActionError
 from src.domain.schemas import DraftVariantDTO
 
@@ -55,14 +56,15 @@ def normalize_draft_variants(
     out: list[DraftVariantDTO] = []
     if isinstance(raw_variants, list) and raw_variants:
         for idx, v in enumerate(raw_variants[:3]):
+            fallback_angle = DEFAULT_TONE_LABELS[min(idx, len(DEFAULT_TONE_LABELS) - 1)]
             if isinstance(v, str):
                 v_text = v.strip()
                 v_label = f"Option {idx + 1}"
-                v_angle = "Primary" if idx == 0 else "Alt"
+                v_angle = fallback_angle
             elif isinstance(v, dict):
                 v_text = str(v.get("text") or "").strip()
                 v_label = str(v.get("label") or f"Option {idx + 1}")
-                v_angle = str(v.get("angle") or ("Primary" if idx == 0 else "Alt"))
+                v_angle = str(v.get("angle") or fallback_angle)
             else:
                 continue
             if not v_text:
@@ -84,6 +86,11 @@ def normalize_draft_variants(
         except InvalidActionError:
             v_link = fallback_tap_link
         out.append(
-            DraftVariantDTO(label="Option 1", angle="Primary", text=cleaned_base, tap_link=v_link)
+            DraftVariantDTO(
+                label="Option 1",
+                angle=DEFAULT_TONE_LABELS[0],
+                text=cleaned_base,
+                tap_link=v_link,
+            )
         )
     return out

@@ -124,6 +124,7 @@ def import_batch_file(
     *,
     report_path: Path | None = None,
     archive: bool = True,
+    purge_old: bool = True,
     settings: Settings | None = None,
     source_text_by_tid: dict[str, str] | None = None,
     display_name_by_handle: dict[str, str] | None = None,
@@ -222,6 +223,15 @@ def import_batch_file(
 
     item_repo.replace_batch_likes(batch.id, likes_rows)
     used_repo.add_many(used_tids, batch_id=batch.id)
+
+    if purge_old:
+        purged_ids = batch_repo.purge_all_except(keep_batch_id=batch.id)
+        if purged_ids:
+            event_repo.record(
+                action="batches_purged",
+                batch_id=batch.id,
+                detail=f"Purged {len(purged_ids)} previous batch(es) on new import: {purged_ids}",
+            )
 
     event_repo.record(
         action="batch_imported" if created else "batch_reimported",

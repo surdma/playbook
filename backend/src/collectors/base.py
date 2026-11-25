@@ -13,6 +13,138 @@ from src.domain.constants import TWITTER_EPOCH_MS
 
 AGENT_BROWSER_BIN = shutil.which("agent-browser") or "agent-browser"
 
+# Verified semantic DOM extractor for x.com (no data-testid="tweet" or <time> dependency)
+EXTRACT_SEMANTIC_TIMELINE_JS = r"""
+(() => {
+  const parseAriaNum = (el) => {
+    if (!el) return null;
+    const aria = el.getAttribute('aria-label') || '';
+    const m = aria.match(/([\d,]+)\s+(?:repl|repost|like|view)/i);
+    if (m) return parseInt(m[1].replace(/,/g, ''), 10);
+    return el.innerText.trim() || null;
+  };
+  const articles = Array.from(document.querySelectorAll('article'));
+  return articles.slice(0, 40).map(a => {
+    const statusAnchors = Array.from(a.querySelectorAll('a[href*="/status/"]'));
+    let handle = '', tweet_id = '', url = '';
+    for (const link of statusAnchors) {
+      const m = (link.href || '').match(/^https:\/\/x\.com\/([^/]+)\/status\/(\d+)$/i);
+      if (m) {
+        handle = m[1];
+        tweet_id = m[2];
+        url = link.href;
+        break;
+      }
+    }
+    if (!tweet_id) return null;
+    const lines = (a.innerText || '').split('\n').map(s => s.trim()).filter(Boolean);
+    const isRepost = lines.length > 0 && /reposted$/i.test(lines[0]);
+    const isPromoted = lines.slice(0, 4).some(l => l === 'Ad' || l === 'Promoted');
+    const langDivs = Array.from(a.querySelectorAll('div[lang]'));
+    const text = langDivs.map(d => d.innerText.trim()).filter(Boolean).join('\n');
+    const displayName = isRepost ? (lines[1] || '') : (lines[0] || '');
+
+    const likeBtn = a.querySelector('button[aria-label*="Like"]');
+    const repostBtn = a.querySelector('button[aria-label*="Repost"]');
+    const replyBtn = a.querySelector('button[aria-label*="Repl"], a[aria-label*="Repl"]');
+    const viewsLink = a.querySelector('a[href$="/analytics"]');
+
+    let repliesVal = parseAriaNum(replyBtn);
+    if (repliesVal === null && repostBtn) {
+      const group = repostBtn.closest('[role="group"]') || repostBtn.parentElement?.parentElement;
+      if (group) {
+        const btns = Array.from(group.querySelectorAll('button, a'));
+        if (btns.length >= 1) {
+          const firstAria = btns[0].getAttribute('aria-label') || '';
+          const m = firstAria.match(/([\d,]+)/);
+          repliesVal = m ? parseInt(m[1].replace(/,/g, ''), 10) : (btns[0].innerText.trim() || '0');
+        }
+      }
+    }
+
+    const postedMs = Number((BigInt(tweet_id) >> 22n) + 1288834974657n);
+    const createdAt = new Date(postedMs).toISOString();
+
+    return {
+      url,
+      handle,
+      display_name: displayName,
+      tweet_id,
+      datetime: createdAt,
+      text,
+      is_repost: isRepost,
+      is_promoted: isPromoted,
+      metrics: {
+        reply: repliesVal ?? 0,
+        retweet: parseAriaNum(repostBtn) ?? 0,
+        like: parseAriaNum(likeBtn) ?? 0,
+        views: viewsLink ? viewsLink.innerText.trim() : '',
+      }
+    };
+  }).filter(x => x && x.tweet_id && x.text && !x.is_repost && !x.is_promoted);
+})()
+"""
+
+HOME_TIMELINE_TABS: tuple[tuple[str, str, int], ...] = (
+    ("home_following", "Following", 2),
+    ("home_tech_founders", "Tech Founders", 2),
+    ("home_for_you", "For you", 1),
+)
+
+LIVE_SEARCH_QUERIES: tuple[tuple[str, str], ...] = (
+    (
+        "naija_tech",
+        "(Nigeria OR Lagos OR Naija) (tech OR developer OR backend OR fintech OR AI OR startup) -filter:replies -filter:retweets",
+    ),
+    (
+        "ai_dev_seeds",
+        "(from:karpathy OR from:sama OR from:OpenAI OR from:AnthropicAI OR from:levelsio OR from:dhh OR from:ThePrimeagen OR from:theo OR from:rauchg OR from:swyx OR from:cursor_ai OR from:simonw OR from:googledevs OR from:github) -filter:replies -filter:retweets",
+    ),
+    (
+        "backend_ai",
+        '(backend OR "system design" OR postgres OR webhook OR "coding agent" OR "vibe coding" OR "claude code") min_faves:10 lang:en -filter:replies -filter:retweets',
+    ),
+    (
+        "crypto_web3",
+        "(from:Cointelegraph OR from:WatcherGuru OR from:CoinDesk OR from:vitalikbuterin OR from:brian_armstrong OR from:WuBlockchain) -filter:replies -filter:retweets",
+    ),
+)
+
+
+def normalize_extracted_tweet(
+    row: dict[str, Any],
+    *,
+    source: str,
+    now: datetime,
+) -> dict[str, Any]:
+    """Normalize a raw JS-extracted tweet card into the canonical candidate dict."""
+    tid = str(row.get("tweet_id") or "")
+    handle = str(row.get("handle") or "")
+    metrics = row.get("metrics") or {}
+    created_at = row.get("datetime") or row.get("created_at")
+    if not created_at and tid:
+        dt = snowflake_to_utc(tid)
+        created_at = dt.isoformat() if dt else None
+    display_name = str(row.get("display_name") or "").strip() or extract_display_name(
+        row.get("user_header"), handle
+    )
+    views_num = parse_metric_num(metrics.get("views"))
+    return {
+        "tweet_id": tid,
+        "url": row.get("url") or (f"https://x.com/{handle}/status/{tid}" if handle and tid else ""),
+        "handle": handle,
+        "display_name": display_name,
+        "created_at": created_at,
+        "age_min": compute_age_minutes(created_at, tid, now=now),
+        "text": clean_tweet_text(row.get("text")),
+        "replies": parse_metric_num(metrics.get("reply")),
+        "retweets": parse_metric_num(metrics.get("retweet")),
+        "likes": parse_metric_num(metrics.get("like")),
+        "views": views_num,
+        "impressions": views_num,
+        "source": str(row.get("source") or source),
+    }
+
 
 def snowflake_to_utc(tweet_id: str | int | None) -> datetime | None:
     """Convert an X snowflake ID to a timezone-aware UTC datetime."""
